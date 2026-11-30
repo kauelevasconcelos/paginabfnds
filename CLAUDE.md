@@ -378,6 +378,38 @@ endereço). Página nova, sem página no WordPress. O endereço antigo `cronogra
   - `/robots.txt` é o gerenciado da Cloudflare (`Allow: /`, não chega ao Worker); a página continua `noindex, nofollow`.
   - Prévia de link: WhatsApp, facebookexternalhit e Telegram recebem 200 com o HTML.
 
+## LP de inscrição dos influencers "Seja o Próximo Professor Alouder" (no ar desde 30/11/2026, PROVISÓRIA)
+
+**`https://influencer.aloud.com.br/`** (LP) e **`/obrigado`**. Pasta **`professor-alouder/`** (LP v3 e obrigado v2 recebidos
+prontos no zip "05 LP inscricao"; kit visual em `professor-alouder/design/`, caminhos relativos). Inscrições de 01 a 20/12/2026.
+
+- **Tudo o que é provisório fica em `professor-alouder/config.js`** (`window.PA_CONFIG`, cada valor com `// TODO`),
+  carregado no topo do `<head>` das duas páginas: `SITE_URL` (subdomínio provisório), `GTM_ID` (`GTM-56D2T4ST`, o mesmo
+  da MGM: a confirmar), `AC_FORM_U`/`AC_FORM_ID` (`"PENDENTE"`: o form do AC ainda não existe), `AC_FIELDS` (@ do Instagram
+  `"PENDENTE"`; página de captura 293; UTMs 281–285), `PAGINA_CAPTURA` (`professor-alouder/`), `GOOGLE_FORMS_URL` e
+  `GOOGLE_FORMS_ENTRY` (todos `PENDENTE`). Trocar = editar só esse arquivo e publicar (sem cache longo: vale na hora).
+- **Envio (2 forms iguais, `#form-hero` e `#form-fim`):** valida nome, e-mail, WhatsApp BR (máscara, +55 fixo) e @ (aceita o
+  link do perfil) → `dataLayer` `inscricao_iniciada` (não usar "Lead") → AC em segundo plano por **JSONP** (`proc.php?…&jsonp=true`,
+  como o embed do AC; phone + campos 41–43 + UTMs + 293 + @) → Google Forms pré-preenchido na mesma aba. Espera no máximo 3,5 s
+  pelo GTM e pelo AC: erro ou falta de resposta não prende o candidato. Com AC `PENDENTE`: pula (aviso no console). Com Forms
+  `PENDENTE`: mostra "A inscrição completa (passo 2) ainda está sendo configurada" e não sai da página. Botão travado durante
+  o envio (sem duplicado) e liberado ao voltar do Forms pelo "voltar" do navegador.
+- O obrigado (`/obrigado`) não é destino do envio: é para o link na mensagem de confirmação do Google Forms. O botão
+  "Mandar para alguém" compartilha `SITE_URL/?utm_source=indicacao&utm_medium=obrigado&utm_campaign=prof-alouder26`.
+- `noindex, nofollow` mantido nas duas até o subdomínio definitivo (TODO no `<head>` da LP).
+- **Worker `professor-alouder-router`** (`workers/professor-alouder-router/`, `node test.mjs` 25 casos): custom domain
+  `influencer.aloud.com.br` (criado por `wrangler deploy` em 30/11/2026, versão `d7d104e7`; o Worker não existia e não tem
+  outras rotas). `/`, `/index.html` → `pages.dev/professor-alouder/` com a query string; `/obrigado[/|/index.html]` →
+  `…/obrigado/`; `/config.js`, `/design/tokens.css`, `/design/(fonts|img|icons)/<arq>` (inexistente → 404); o resto → 404.
+  O nome do subdomínio está só no `wrangler.jsonc` e no `SITE_URL`. **Trocar o subdomínio:** mudar os dois, `wrangler deploy`
+  (cria o novo) e apagar o antigo em Workers → professor-alouder-router → Domínios (apaga DNS e certificado).
+- **Zona aloud.com.br injeta no HTML** (fora do código): Cloudflare **Zaraz com Google Ads 311446904** (conversion +
+  viewthroughconversion em toda visita), Web Analytics (`/cdn-cgi/rum`), detecção de bots (`/cdn-cgi/challenge-platform`) e um
+  link oculto `/cdn-cgi/content`. Vale também para o `indica.`. Para tirar o Zaraz só daqui: regra de gatilho no Zaraz por host.
+- Testado em 30/11/2026 (Chrome headless, GTM/pixels/Google Ads bloqueados no resolvedor; AC e Forms simulados em servidor
+  local, nenhum lead real enviado): 390 e 1440 px sem overflow, fontes e imagens ok, botão do form na 1ª tela (822/844 e
+  849/900), payload do AC e URL do Forms corretos com UTMs.
+
 ## Números das redes do Matheus (bloco de números; atualizado em 27/11/2026)
 
 Números usados em 27/11/2026: **Instagram +5 mi seguidores** (real: 5,1 mi) e **YouTube +1,4 mi inscritos** (real: 1,41 mi).
