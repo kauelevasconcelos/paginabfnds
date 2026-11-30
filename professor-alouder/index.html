@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="config.js"></script><!-- configuração única (subdomínio, GTM, AC, Google Forms): ver config.js -->
+<script>
+window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:"lp-professor-alouder-v3"});
+(function(c){var id=c&&c.GTM_ID;if(!id)return;window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+encodeURIComponent(id);document.head.appendChild(s);})(window.PA_CONFIG);
+</script>
+<title>Seja o Próximo Professor Alouder · Aloud</title>
+<meta name="description" content="Vaga para professor de inglês na Aloud: grave um reel contando uma situação que você viveu em inglês e se inscreva. Inscrições de 01 a 20/12/2026.">
+<meta name="robots" content="noindex, nofollow"><!-- TODO: tirar o noindex quando o subdomínio definitivo for aprovado -->
+<!--
+  D-029 v3 · LP de inscrição · P-005 "Seja o Próximo Influenciador Professor Alouder"
+  Sistema visual: kit D-030 (design/tokens.css). v1 guardada em lp-professor-alouder-v1.html.
+  Público principal: A · candidatos. Secundário: B · audiência (loop "manda pra um professor de inglês", decisão de 18/11 · v8).
+  Publicação (30/11/2026): GTM pelo config.js; formulário curto → ActiveCampaign em segundo plano → Google Forms pré-preenchido.
+  page_version: lp-professor-alouder-v3
+-->
+<link rel="preload" href="design/fonts/Zodiak-Black.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="design/fonts/Switzer-Regular.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="design/tokens.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--ciano)}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
+.wrap{max-width:var(--largura);margin:0 auto;padding:0 var(--margem)}
+.ph{color:#ffb347}
+.tag-exemplo{position:fixed;left:8px;bottom:8px;z-index:60;background:#333;color:#bbb;font-size:11px;padding:4px 8px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{padding:var(--s8) 0}
+.sec-alt{background:#181818}
+.h2{margin:var(--s2) 0 var(--s4)}
+.apoio{font-size:var(--corpo)}
+.h3{font-size:20px;font-weight:700;line-height:1.3;margin-bottom:var(--s2)}
+.btn{text-decoration:none;font-size:17px;cursor:pointer;font-family:var(--f-texto);text-align:center;line-height:1.25;padding-top:10px;padding-bottom:10px}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:var(--r-pilula);border:2px solid var(--card-borda);color:var(--branco);font-weight:700;text-decoration:none;font-size:17px;background:transparent;cursor:pointer;font-family:var(--f-texto)}
+.btn-sec:hover{border-color:var(--ciano)}
+.link{background:none;border:0;color:var(--cinza-claro);font:600 16px var(--f-texto);text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.micro{font-size:var(--pequeno);color:var(--cinza)}
+
+/* ===== Topo + hero ===== */
+.topo{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.topo img{height:30px;width:auto}
+.topo .rotulo{color:var(--cinza)}
+.hero{position:relative;padding:0 0 var(--s8)}
+.hero.grid-bg{background-size:44px 44px}
+.hero-in{display:grid;gap:20px}
+.hero .txt{display:flex;flex-direction:column;gap:var(--s4)}
+.datas{display:flex;flex-wrap:wrap;gap:8px}
+.cta-linha{display:flex;flex-direction:column;gap:10px;margin-top:var(--s1)}
+.cta-linha .btn{width:100%}
+.foto{position:relative;width:100%;max-width:260px;justify-self:center}
+.visor img{display:block}
+.foto .selo{position:absolute;width:96px;left:-34px;bottom:-14px}
+.selo .gira{transform-origin:135px 135px;animation:gira 24s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.visor .rec i{animation:pisca 1.6s steps(1) infinite}
+@keyframes pisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.selo .gira,.visor .rec i{animation:none}html{scroll-behavior:auto}}
+
+/* ===== Cards e listas ===== */
+.grade{display:grid;gap:var(--s3);margin-top:var(--s6)}
+.card{padding:var(--s5)}
+.card .ico{width:44px;height:44px;margin-bottom:var(--s3)}
+.card p{color:var(--cinza-claro)}
+.chk{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s5)}
+.chk li{position:relative;padding-left:36px;color:var(--cinza-claro)}
+.chk li b{color:var(--branco)}
+.chk li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border-radius:50%;background:var(--ciano) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.sobre{display:grid;gap:var(--s6)}
+.razoes{display:grid;gap:var(--s3)}
+.razao{display:flex;gap:var(--s4);padding:var(--s5)}
+.razao .n{font-family:var(--f-titulo);font-weight:900;font-size:28px;color:var(--ciano);line-height:1;min-width:24px}
+.razao p{color:var(--cinza-claro)}
+.razao b{display:block;color:var(--branco);margin-bottom:2px}
+.passos{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s6);counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:var(--s3);padding:var(--s5)}
+.passos li::before{content:counter(p);font-family:var(--f-titulo);font-weight:900;font-size:46px;line-height:1;color:var(--ciano)}
+.passos p{color:var(--cinza-claro)}
+.alerta{margin-top:var(--s4);color:var(--cinza-claro);border-left:3px solid var(--ciano);padding:2px 0 2px 14px}
+.alerta b{color:var(--branco)}
+.ex{margin-top:var(--s3);font-style:italic;color:var(--branco)}
+.ex span{display:block;font-style:normal;color:var(--ciano);font-size:16px}
+/* CTA intermediário */
+.cta-bloco{margin-top:var(--s6);display:flex;flex-direction:column;gap:var(--s3);align-items:stretch}
+.cta-bloco .micro{text-align:center}
+/* critérios em lista (lê bem no mobile) */
+.crit{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s6)}
+.crit li{display:grid;grid-template-columns:1fr auto;gap:4px var(--s4);padding:var(--s5)}
+.crit .nome{font-weight:700}
+.crit .peso{font-family:var(--f-titulo);font-weight:900;font-size:28px;color:var(--ciano);line-height:1;grid-row:span 2;align-self:center}
+.crit .desc{color:var(--cinza-claro)}
+.notas{display:grid;gap:var(--s3);margin-top:var(--s5)}
+.notas p{padding:var(--s4) var(--s5);color:var(--cinza-claro)}
+.notas b{color:var(--branco)}
+.crono{list-style:none;display:grid;margin-top:var(--s6)}
+.crono li{position:relative;padding:0 0 var(--s6) 40px}
+.crono li::before{content:"";position:absolute;left:6px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--ciano)}
+.crono li::after{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--linha)}
+.crono li:last-child::after{display:none}
+.crono .d{font-family:var(--f-titulo);font-weight:900;font-size:30px;line-height:1.1}
+.crono .d small{font-family:var(--f-texto);font-weight:600;font-size:16px;color:var(--cinza);margin-left:6px}
+.crono p{color:var(--cinza-claro)}
+
+/* ===== Formulário curto: padrão das LPs atuais (pc-lpm-bf26v11) + @ do Instagram ===== */
+.f{display:flex;flex-direction:column;gap:8px;width:100%;max-width:470px}
+.hero-in>*{min-width:0}
+.pre{margin-top:4px;font-size:18px;font-weight:700;letter-spacing:-.2px;color:var(--branco)}
+.fc{display:flex;flex-direction:column;gap:4px}
+.f label{display:block;font-size:14px;font-weight:500;color:var(--cinza-claro)}
+.f input{width:100%;min-height:48px;padding:6px 16px;background:#fff;border:1px solid #69727D;border-radius:4px;font-family:inherit;font-size:16px;color:#333;outline:0}
+.f input::placeholder{color:#7A7A7A}
+.f input:focus{border-color:var(--ciano);box-shadow:0 0 0 3px rgba(0,255,255,.35)}
+.tel{display:flex;align-items:stretch;background:#fff;border:1px solid #69727D;border-radius:4px}
+.tel:focus-within{border-color:var(--ciano);box-shadow:0 0 0 3px rgba(0,255,255,.35)}
+.tel span{display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1px solid #ddd;color:#333;font-size:16px;white-space:nowrap}
+.tel input{border:0;min-height:46px}
+.tel input:focus{box-shadow:none}
+.erro-c{display:none;font-size:14px;font-weight:600;color:var(--erro)}
+.fc.invalido .erro-c{display:block}
+.fc.invalido input,.fc.invalido .tel{border-color:var(--erro)}
+.f button{margin-top:6px;min-height:60px;padding:16px 24px;border:0;border-radius:4px;background:var(--ciano);color:#000;font-family:inherit;font-size:18px;font-weight:800;letter-spacing:.3px;line-height:1.2;text-transform:uppercase;cursor:pointer;transition:filter .2s}
+.f button:hover{filter:brightness(.94)}
+.f button:focus-visible{outline:3px solid var(--branco);outline-offset:3px}
+.depois{font-size:14px;color:var(--cinza);text-align:center}
+.demo{display:none;padding:14px;border-radius:8px;background:#1c1c1c;border:1px solid var(--ciano-escuro);font-size:14px;color:var(--cinza-claro);word-break:break-all}
+.demo.on{display:block}
+.demo b{color:var(--branco);word-break:normal}
+.demo[data-tipo=erro]{border-left-color:var(--erro)}
+.demo[data-tipo=ok]{border-left-color:var(--ciano)}
+.f button:disabled{cursor:wait;filter:brightness(.8)}
+
+/* ===== v3 ===== */
+/* D-030: uma forma = uma função. Todo botão de ação no retangular da v11; contorno retangular no secundário; pílula só nas datas */
+.btn{border-radius:4px;min-height:60px;font-size:18px;letter-spacing:.3px;color:#000;box-shadow:none}
+.btn-sec{border-radius:4px;min-height:60px;text-transform:uppercase;letter-spacing:.3px;font-size:16px;font-weight:800}
+.fixo .btn{min-height:56px;border-radius:4px}
+.passos-txt{font-size:15px;color:var(--cinza-claro);line-height:1.45;margin-top:-2px}
+.depois a{color:var(--cinza-claro)}
+.tel input[name=whatsapp]{flex:1;min-width:0}
+.oculto{display:none!important}
+.f{scroll-margin-top:16px}
+.projeto .h2,.projeto .apoio{max-width:820px}
+.selo-fim{width:120px;margin:0 auto var(--s5)}
+.demo{border:1px solid var(--card-borda);border-left:4px solid var(--ciano-escuro);color:var(--branco)}
+/* D-047 · bloco de remuneração */
+.remun{margin-top:var(--s5);padding:var(--s5)}
+.remun .h3{font-size:22px}
+.remun-sub{color:var(--cinza-claro);margin-bottom:var(--s4)}
+.remun-sub b{color:var(--branco)}
+.remun-grid{display:grid;gap:var(--s3)}
+.stat{display:flex;flex-direction:column;gap:2px;padding:var(--s4);border:1px solid var(--card-borda);border-radius:12px;background:#151515}
+.stat-rot{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ciano)}
+.stat-val{font-family:var(--f-titulo);font-weight:900;font-size:30px;line-height:1.15}
+.stat-desc{color:var(--cinza-claro);font-size:16px}
+.remun-regras{margin-top:var(--s4)}
+.remun-nota{margin-top:var(--s3);font-size:14px;color:var(--cinza)}
+@media (min-width:960px){.remun-grid{grid-template-columns:repeat(3,1fr)}.remun{padding:var(--s6)}}
+/* Como funciona a inscrição */
+.etapas{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s6);counter-reset:e}
+.etapas li{counter-increment:e;display:grid;grid-template-columns:52px 1fr;gap:var(--s3);padding:var(--s5)}
+.etapas li::before{content:counter(e);font-family:var(--f-titulo);font-weight:900;font-size:46px;line-height:1;color:var(--ciano)}
+.etapas p{color:var(--cinza-claro)}
+.fecha .f{margin:0 auto;text-align:left}
+
+/* ===== FAQ e regulamento ===== */
+.faq{display:grid;gap:var(--s3);margin-top:var(--s6);max-width:820px}
+.faq details{padding:var(--s4) var(--s5)}
+.faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:var(--s4);min-height:32px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--ciano);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:var(--s3);color:var(--cinza-claro)}
+.reg{max-width:860px;margin-top:var(--s5);padding:0 var(--s5)}
+.reg>summary{cursor:pointer;list-style:none;padding:var(--s5) 0;font-weight:700;display:flex;justify-content:space-between;gap:var(--s4)}
+.reg>summary::-webkit-details-marker{display:none}
+.reg>summary::after{content:"Abrir";color:var(--ciano);font-size:16px}
+.reg[open]>summary::after{content:"Fechar"}
+.reg-txt{padding-bottom:var(--s5);color:var(--cinza-claro);font-size:17px}
+.reg-txt p{margin-bottom:var(--s3)}
+.reg-txt b{color:var(--branco)}
+.reg-txt ul{margin:0 0 var(--s3) 20px}
+
+/* ===== Fechamento, rodapé, botão fixo ===== */
+.fecha{text-align:center}
+.fecha .apoio{margin:0 auto var(--s5)}
+.fecha .btn{width:100%;max-width:420px}
+.fecha .micro{margin-top:var(--s3)}
+.ft{padding:var(--s6) 20px 96px;text-align:center;font-size:14px;color:var(--cinza);border-top:1px solid var(--linha)}
+.ft p{margin-bottom:6px}
+.ft a{color:var(--cinza)}
+.ft strong{display:block;margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-claro)}
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(20,20,20,.94);border-top:1px solid var(--linha);transform:translateY(110%);transition:transform .25s}
+.fixo.on{transform:none}
+.fixo .btn{width:100%;min-height:52px}
+
+/* 1ª tela do mobile: o subtítulo sai (as pílulas ficam em 2 linhas, tamanho do kit: D-030 resposta 1), para o botão do formulário caber (mesma solução das LPs atuais, D-015/D-017) */
+@media (max-width:599px){
+  .hero .sub{display:none}
+  /* v3: o texto "Inscrição em 2 passos" vai para logo abaixo do botão e o rótulo do topo sai, para o botão caber na 1ª tela */
+  .hero .txt>.rotulo{display:none}
+  /* pílulas: 3 em 2 linhas a 15 px (aceito pelo Design), para o botão continuar na 1ª tela */
+  .hero .pilula{font-size:15px;padding:5px 13px}
+  #form-hero .passos-txt{order:20;margin-top:2px}
+  #form-hero .depois{order:21}
+  #form-hero .demo{order:22}
+  .hero .txt{gap:12px}
+}
+@media (min-width:600px){
+  .opcoes.cols{grid-template-columns:1fr 1fr}
+  .campos-2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s4)}
+  .cta-bloco{flex-direction:row;align-items:center;flex-wrap:wrap}
+  .cta-bloco .micro{text-align:left}
+}
+@media (min-width:960px){
+  /* D-030 item 1: respiro entre o logo e o rótulo do hero */
+  .hero .txt{padding-top:64px}
+  /* D-030 item 9: dicas em 2×2 */
+  .grade.g4{grid-template-columns:repeat(2,1fr)!important}
+  /* D-030 item 10: 5º critério ocupa as 2 colunas */
+  .selo-fim{width:150px}
+  /* 1ª dobra do desktop: título menor e formulário em 2 colunas, para o botão caber em 900 px de altura */
+  .hero .h1{font-size:64px}
+  .f{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;max-width:600px}
+  .f .pre,.f .passos-txt,.f button,.f .depois,.f .demo{grid-column:1/-1}
+  .hero .hero-in{grid-template-columns:1.35fr .65fr}
+  /* pílulas: as 3 numa linha a 16 px */
+  .hero .datas{flex-wrap:nowrap}
+  .hero .pilula{font-size:16px;padding:5px 14px;white-space:nowrap}
+  .hero .f{max-width:660px}
+  section{padding:var(--s9) 0}
+  .hero{padding-bottom:var(--s9)}
+  .hero-in{grid-template-columns:1.1fr .9fr;align-items:center;gap:var(--s7)}
+  .foto{max-width:480px}
+  .foto .selo{width:160px;left:auto;right:-36px;bottom:-40px}
+  .cta-linha{flex-direction:row;align-items:center;gap:18px}
+  .grade.g3{grid-template-columns:repeat(3,1fr)}
+  .grade.g2{grid-template-columns:repeat(2,1fr)}
+  .grade.g4{grid-template-columns:repeat(4,1fr)}
+  .sobre{grid-template-columns:1fr 1fr;align-items:start;gap:var(--s7)}
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .passos li{grid-template-columns:1fr;gap:var(--s2)}
+  .crit{grid-template-columns:repeat(2,1fr)}
+  .crono{grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+  .crono li{padding:36px 0 0}
+  .crono li::before{left:0;top:0}
+  .crono li::after{left:24px;right:-24px;top:7px;bottom:auto;width:auto;height:2px}
+  .fixo{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO (esboço D-030) ===== -->
+<!-- ===== HERO: título + formulário curto (padrão das LPs atuais) + visor ===== -->
+<header class="hero grid-bg" id="topo">
+  <div class="wrap">
+    <div class="topo"><img src="design/img/logo-branco.svg" alt="Aloud" width="98" height="30"><span class="rotulo">Seleção aberta</span></div>
+    <div class="hero-in">
+      <div class="txt" id="inscricao">
+        <span class="rotulo">Seja o Próximo Professor Alouder</span>
+        <h1 class="h1">Procura-se o próximo <em class="c">professor</em> da&nbsp;Aloud</h1>
+        <p class="apoio sub">Conte uma situação que você viveu em inglês. A próxima aula da Aloud pode ser sua.</p>
+        <div class="datas"><span class="pilula">Inscrições até 20/12, 23h59</span><span class="pilula">Resultado 30/12</span><span class="pilula">Presencial · Curitiba e Região</span></div>
+        <form class="f" id="form-hero" data-form-curto novalidate>
+          <p class="pre">Inscrição em 2 passos</p>
+          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
+          <div class="fc"><label for="hero-nome">Nome completo</label><input id="hero-nome" name="nome" type="text" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
+          <div class="fc"><label for="hero-email">E-mail</label><input id="hero-email" name="email" type="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
+          <div class="fc"><label for="hero-tel">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input id="hero-tel" name="whatsapp" type="tel" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
+          <div class="fc"><label for="hero-ig">Seu @ no Instagram</label><input id="hero-ig" name="instagram" type="text" placeholder="@seunome" autocapitalize="off" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="campaign_id">
+          <input type="hidden" name="page_version" value="lp-professor-alouder-v3">
+          <button type="submit">Continuar para a inscrição</button>
+          <p class="depois">Ao continuar, você concorda com a <a href="https://matheuswerner.com.br/politicas-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados são usados só neste processo seletivo.</p>
+          <div class="demo" role="status"></div>
+        </form>
+      </div>
+      <div class="foto">
+        <div class="visor"><img src="design/img/matheus-pb.png" alt="Matheus, professor da Aloud, apontando para a câmera" width="640" height="725"><span class="v-b"></span><span class="rec"><i></i>REC</span></div>
+        <svg class="selo" viewBox="0 0 270 270" role="img" aria-label="Selo Professor Alouder, seleção 2026, seja o próximo">
+          <defs><path id="circ" d="M135,135 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs>
+          <circle cx="135" cy="135" r="132" fill="#00ffff"/><circle cx="135" cy="135" r="82" fill="none" stroke="#141414" stroke-width="3"/>
+          <g class="gira"><text font-family="Switzer, sans-serif" font-weight="800" font-size="25" letter-spacing="3.2" fill="#141414"><textPath href="#circ">PROFESSOR ALOUDER · SELEÇÃO 2026 · </textPath></text></g>
+          <text x="135" y="128" text-anchor="middle" font-family="Zodiak, serif" font-weight="900" font-size="54" fill="#141414">seja</text>
+          <text x="135" y="162" text-anchor="middle" font-family="Zodiak, serif" font-weight="900" font-size="25" fill="#141414">o próximo</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===== O PROJETO ===== -->
+<section class="sec-alt" id="projeto">
+  <div class="wrap projeto">
+    <p class="rotulo">O projeto</p>
+    <h2 class="h2">A Aloud procura um criador de conteúdo que <em class="c">ensine</em> inglês.</h2>
+    <p class="apoio">A Aloud está contratando um criador de conteúdo, professor de inglês, para ensinar inglês em vídeo no seu perfil, com a estrutura da Aloud e o Matheus do lado. A escolha é em público: quem quer a vaga se inscreve com um reel contando uma história em inglês, uma banca da Aloud escolhe os finalistas, que vêm à Aloud, em Curitiba, para uma entrevista com o Matheus na 2ª etapa, em 11/01, e quem acompanha já conhece o novo professor quando ele estreia.</p>
+  </div>
+</section>
+
+<!-- ===== QUEM A GENTE PROCURA ===== -->
+<section id="requisitos">
+  <div class="wrap">
+    <p class="rotulo">Quem a gente procura</p>
+    <h2 class="h2">Fala inglês e gosta de <em class="c">ensinar</em>?</h2>
+    <p class="apoio">Não importa o tamanho do seu perfil hoje: importa como você ensina.</p>
+    <div class="grade g3">
+      <div class="card"><img class="ico" src="design/icons/fala.svg" alt="" width="44" height="44"><h3 class="h3">Inglês C2 ou fluente</h3><p>Você se comunica com segurança em inglês e consegue explicar o que sabe.</p></div>
+      <div class="card"><img class="ico" src="design/icons/lampada.svg" alt="" width="44" height="44"><h3 class="h3">Explica de um jeito simples</h3><p>Transforma uma situação real numa frase ou expressão que qualquer pessoa entende.</p></div>
+      <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">Fica à vontade na câmera</h3><p>Grava no celular, com naturalidade e com o seu jeito de falar.</p></div>
+    </div>
+    <ul class="chk">
+      <li><b>Professor(a) de inglês ou formação na área</b> (ex.: Letras-Inglês, licenciatura, tradução)</li>
+      <li><b>Inglês nível C2 ou fluente</b></li>
+      <li><b>Trabalho presencial em Curitiba e Região</b> (se você não mora aqui, precisa topar se mudar caso seja aprovado)</li>
+      <li><b>18 anos ou mais</b></li>
+      <li><b>Até 10 mil seguidores</b> no Instagram na data da inscrição</li>
+      <li><b>Perfil aberto</b> (público) até o resultado</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== O QUE VOCÊ GANHA ===== -->
+<section class="sec-alt" id="ganhos">
+  <div class="wrap">
+    <p class="rotulo">O que você ganha</p>
+    <h2 class="h2">O seu perfil. E a Aloud do seu <em class="c">lado</em>.</h2>
+    <div class="grade g2">
+      <div class="card"><h3 class="h3">Conteúdo no seu perfil</h3><p>Você ensina inglês em vídeo no seu perfil, com a estrutura de criação da Aloud e o Matheus do lado.</p></div>
+      <div class="card"><h3 class="h3">Carteira assinada</h3><p>Contratação CLT, com salário fixo, comissão sobre as suas vendas, férias, 13º, plano de saúde sem coparticipação e mais benefícios.</p></div>
+      <div class="card"><h3 class="h3">O Matheus como mentor</h3><p>Do roteiro à câmera, você aprende com quem já faz isso todos os dias.</p></div>
+      <div class="card"><h3 class="h3">Uma escola com +62 mil alunos</h3><p>Método, time e alunos de verdade, desde o primeiro post.</p></div>
+    </div>
+    <div class="remun card" id="remuneracao">
+      <h3 class="h3">Quanto você ganha</h3>
+      <p class="remun-sub">Contratação <b>CLT</b>, 8 horas por dia, presencial no escritório da Aloud.</p>
+      <div class="remun-grid">
+        <div class="stat"><span class="stat-rot">Salário fixo</span><span class="stat-val">R$ 4.863</span><span class="stat-desc">por mês</span></div>
+        <div class="stat"><span class="stat-rot">Comissionamento</span><span class="stat-val">% sobre as vendas</span><span class="stat-desc">feitas pelo seu link ou cupom pessoal</span></div>
+        <div class="stat"><span class="stat-rot">Bonificações e benefícios</span><span class="stat-val">Férias e 13º</span><span class="stat-desc">+ plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass</span></div>
+      </div>
+      <ul class="chk remun-regras">
+        <li>A comissão vale para as vendas feitas pelo <b>seu link ou cupom pessoal</b>, e é paga conforme o calendário de pagamentos da Aloud.</li>
+        <li>As vendas de anúncios publicados no seu perfil <b>também geram comissão</b>.</li>
+        <li>Fazem parte do trabalho os conteúdos para o YouTube e os outros canais da Aloud.</li>
+      </ul>
+      <p class="remun-nota">Valor bruto, antes de INSS e IR.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 PASSOS ===== -->
+<section id="como-participar">
+  <div class="wrap">
+    <p class="rotulo">Como participar</p>
+    <h2 class="h2">3 <em class="c">passos</em></h2>
+    <ol class="passos">
+      <li class="card"><div><h3 class="h3">Grave um reel no seu perfil</h3><p>Com o perfil aberto, conte uma situação que você viveu em inglês e por que quer ser professor da Aloud. De 60 a 180 segundos (1 a 3 minutos), com a sua própria voz.</p></div></li>
+      <li class="card"><div><h3 class="h3">Marque a @aloud.ingles e o @mathjerke</h3><p>Marque as duas contas no reel e use a <b>#ProximoAlouder</b> na legenda.</p></div></li>
+      <li class="card"><div><h3 class="h3">Faça a inscrição</h3><p>Comece aqui nesta página e complete a inscrição com o link do reel e o seu currículo, até 20/12, às 23h59.</p></div></li>
+    </ol>
+    <p class="alerta"><b>Sem as duas marcações (@aloud.ingles e @mathjerke), o vídeo não vale.</b> Não precisa convidar nenhuma das duas contas como colaboradora: a marcação basta.</p>
+    <div class="cta-bloco">
+      <a class="btn" href="#form-hero">Já gravei, quero me inscrever</a>
+      <a class="btn-sec" href="#dicas">Ainda não gravei, ver as dicas</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DICAS ===== -->
+<section class="sec-alt" id="dicas">
+  <div class="wrap">
+    <p class="rotulo">Dicas do Matheus</p>
+    <h2 class="h2">O que faz um reel chamar a <em class="c">atenção</em></h2>
+    <div class="grade g4">
+      <div class="card"><img class="ico" src="design/icons/claquete.svg" alt="" width="44" height="44"><h3 class="h3">1. Comece pela história, não pelo currículo</h3><p>Os primeiros segundos decidem. Abra com a situação: onde você estava e o que aconteceu em inglês. O currículo vai na inscrição.</p><p class="ex">"Eu estava no aeroporto e o voo foi cancelado…"</p></div>
+      <div class="card"><img class="ico" src="design/icons/lampada.svg" alt="" width="44" height="44"><h3 class="h3">2. Mostre como você explica</h3><p>Ensine uma coisa que você aprendeu naquela situação: uma frase, uma expressão, um erro que você não comete mais.</p><p class="ex">"Could you say that again?"<span>Pode repetir?</span></p></div>
+      <div class="card"><img class="ico" src="design/icons/voce.svg" alt="" width="44" height="44"><h3 class="h3">3. Seja você</h3><p>Não precisa de estúdio nem de roteiro decorado. Celular, boa luz, som limpo e o seu jeito de falar.</p></div>
+      <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">4. Confira antes de enviar</h3><p>Perfil aberto · @aloud.ingles e @mathjerke marcados · #ProximoAlouder · inscrição completa enviada.</p></div>
+    </div>
+    <div class="cta-bloco">
+      <a class="btn" href="#form-hero">Já gravei, quero me inscrever</a>
+      <span class="micro">A inscrição leva cerca de 10 minutos no total. Tenha em mãos o link do reel e o do currículo.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO VAMOS ESCOLHER ===== -->
+<section id="criterios">
+  <div class="wrap">
+    <p class="rotulo">Como vamos escolher</p>
+    <h2 class="h2">O que conta na <em class="c">avaliação</em></h2>
+    <p class="apoio">Os vídeos são avaliados por uma banca da Aloud (RH e Marketing), com estes critérios, os mesmos do regulamento.</p>
+    <ul class="crit">
+      <li class="card"><span class="nome">Comunicação em vídeo</span><span class="peso">25%</span><span class="desc">Clareza, presença, naturalidade e capacidade de prender a atenção nos primeiros segundos</span></li>
+      <li class="card"><span class="nome">Inglês</span><span class="peso">25%</span><span class="desc">Pronúncia, fluência e correção</span></li>
+      <li class="card"><span class="nome">Didática</span><span class="peso">20%</span><span class="desc">Explica de forma simples e útil (ex.: a frase ou expressão da história)</span></li>
+      <li class="card"><span class="nome">Engajamento</span><span class="peso">15%</span><span class="desc">Curtidas, comentários e compartilhamentos do reel, em relação ao tamanho do perfil. Engajamento comprado desclassifica</span></li>
+      <li class="card"><span class="nome">História e autenticidade</span><span class="peso">10%</span><span class="desc">A situação vivida, como é contada e o porquê de querer ensinar</span></li>
+      <li class="card"><span class="nome">Afinidade com a Aloud</span><span class="peso">5%</span><span class="desc">Alinhamento com a forma de ensinar da Aloud e capacidade de criar conteúdo com frequência</span></li>
+    </ul>
+    <div class="notas">
+      <p class="card"><b>O engajamento do seu reel também conta.</b> Depois de publicar, compartilhe o seu reel: curtidas, comentários e compartilhamentos valem 15% da nota, em relação ao tamanho do perfil.</p>
+      <p class="card"><b>Na 2ª etapa, em 11/01, os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</b> Participar, ser avaliado ou ser entrevistado não garante contratação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CRONOGRAMA ===== -->
+<section class="sec-alt" id="cronograma">
+  <div class="wrap">
+    <p class="rotulo">Cronograma</p>
+    <h2 class="h2">As <em class="c">datas</em></h2>
+    <ol class="crono">
+      <li><p class="d">01/12 <small>terça</small></p><p>Abertura das inscrições.</p></li>
+      <li><p class="d">20/12 <small>domingo, 23h59</small></p><p>Fim das inscrições (horário de Brasília). O reel precisa estar publicado e a inscrição completa enviada até aqui.</p></li>
+      <li><p class="d">30/12 <small>quarta, até 12h</small></p><p>Resultado da 1ª etapa: os finalistas, aqui e no @aloud.ingles.</p></li>
+      <li><p class="d">11/01 <small>segunda, 2027</small></p><p>2ª etapa: os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA A INSCRIÇÃO ===== -->
+<section class="sec-alt" id="como-inscrever">
+  <div class="wrap">
+    <p class="rotulo">Inscrição</p>
+    <h2 class="h2">Como funciona a <em class="c">inscrição</em></h2>
+    <ol class="etapas">
+      <li class="card"><div><h3 class="h3">Seus dados aqui</h3><p>Nome, e-mail, WhatsApp e o seu @ do Instagram, aqui nesta página.</p></div></li>
+      <li class="card"><div><h3 class="h3">Inscrição completa</h3><p>Cerca de 10 minutos. Tenha em mãos o link do seu reel e o link do seu currículo: LinkedIn ou Google Docs com acesso “qualquer pessoa com o link pode ver”. Lá você também confirma as regras e as autorizações.</p></div></li>
+    </ol>
+    <p class="alerta"><b>A inscrição só vale depois que você envia a inscrição completa</b>, até 20/12, às 23h59.</p>
+    <div class="cta-bloco"><a class="btn" href="#form-hero">Começar minha inscrição</a></div>
+  </div>
+</section>
+
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="wrap">
+    <p class="rotulo">Perguntas frequentes</p>
+    <h2 class="h2">Dúvidas <em class="c">comuns</em></h2>
+    <div class="faq">
+      <details class="card"><summary>Meu perfil é fechado. Posso participar?</summary><p>Só com o perfil aberto. Abra o perfil antes de publicar o reel e deixe aberto até o resultado, em 30/12. Com o perfil fechado, a gente não consegue ver o vídeo e a inscrição não vale.</p></details>
+      <details class="card"><summary>Preenchi os meus dados aqui. Já estou inscrito(a)?</summary><p>Ainda não. Depois dos seus dados aqui, você completa a inscrição com o link do reel e o currículo. A inscrição só vale depois que você envia a inscrição completa, até 20/12, às 23h59.</p></details>
+      <details class="card"><summary>Posso mandar mais de um vídeo?</summary><p>Vale uma inscrição por pessoa. Se você enviar a inscrição mais de uma vez, vale a última enviada.</p></details>
+      <details class="card"><summary>Não moro em Curitiba. Posso participar?</summary><p>Sim, desde que você tope se mudar para Curitiba e Região caso seja aprovado(a). O trabalho é presencial.</p></details>
+      <details class="card"><summary>Preciso ter experiência dando aula?</summary><p>É preciso ser professor(a) de inglês ou ter formação na área (ex.: Letras-Inglês, licenciatura, tradução).</p></details>
+      <details class="card"><summary>Preciso de certificado de inglês?</summary><p>Não. O nível exigido é C2 ou fluente, e o certificado não é obrigatório na inscrição.</p></details>
+      <details class="card"><summary>Quando é a 2ª etapa?</summary><p>Na 2ª etapa, em 11/01, os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</p></details>
+      <details class="card"><summary>Quanto ganha quem for contratado?</summary><p>A contratação é CLT, 8 horas por dia, presencial no escritório. Salário fixo de R$ 4.863 por mês + comissão (% sobre as vendas feitas pelo seu link ou cupom pessoal), além de férias, 13º e benefícios: plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass. As vendas de anúncios publicados no seu perfil também geram comissão. <a href="#remuneracao">Ver o resumo</a></p></details>
+      <details class="card"><summary>Vou criar conteúdo em qual perfil?</summary><p>No seu perfil, com a estrutura de criação da Aloud. As condições de uso do perfil e de imagem constam do contrato.</p></details>
+      <details class="card"><summary>Preciso convidar a @aloud.ingles ou o @mathjerke como colaboradores?</summary><p>Não precisa convidar nenhuma das duas contas como colaboradora. Basta marcar a @aloud.ingles e o @mathjerke no reel e usar a #ProximoAlouder. Durante a seleção, as duas contas não aceitam convites de collab.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REGULAMENTO RESUMIDO (D-025 §5) ===== -->
+<section class="sec-alt" id="regulamento">
+  <div class="wrap">
+    <p class="rotulo">Regulamento</p>
+    <h2 class="h2">Regulamento <em class="c">resumido</em></h2>
+    <details class="reg card" id="reg-det">
+      <summary>Seja o Próximo Influenciador Professor Alouder · Regulamento resumido</summary>
+      <div class="reg-txt">
+        <p><b>1. O que é.</b> Processo seletivo da Aloud para contratar um criador de conteúdo, professor de inglês, que vai ensinar inglês em vídeo no próprio perfil do Instagram, com a estrutura da Aloud. Não é sorteio nem concurso com prêmio: é uma seleção para uma possível contratação.</p>
+        <p><b>2. Quem pode participar.</b> Pessoas com 18 anos ou mais, professoras de inglês ou com formação na área, com inglês nível C2 ou fluente, que morem em Curitiba e Região ou topem se mudar para Curitiba e Região caso sejam aprovadas (o trabalho é presencial), com perfil aberto no Instagram e até 10 mil seguidores na data da inscrição.</p>
+        <p><b>3. Como participar.</b> (a) Publicar um reel no próprio perfil contando uma situação que viveu em inglês e por que quer ser professor da Aloud, com duração de 60 a 180 segundos (1 a 3 minutos), gravado e falado pela própria pessoa; (b) marcar a @aloud.ingles e o @mathjerke no reel (sem as duas marcações, a inscrição não vale) e usar #ProximoAlouder; (c) completar a inscrição oficial com o link do reel e o currículo. Uma inscrição por pessoa (vale a última enviada).</p>
+        <p><b>4. Prazos.</b> Inscrições de 01/12/2026 a 20/12/2026, às 23h59 (horário de Brasília). Resultado da 1ª etapa (vídeos) em 30/12/2026, até 12h, nesta página e no @aloud.ingles: são divulgados os finalistas, com autorização. A 2ª etapa acontece em 11/01/2027, presencial, na Aloud, em Curitiba.</p>
+        <p><b>5. Etapas.</b> (1) Triagem dos requisitos; (2) 1ª etapa: avaliação dos reels por uma banca da Aloud (RH e Marketing), pelos critérios abaixo; (3) 2ª etapa, em 11/01/2027, presencial, na Aloud, em Curitiba: entrevista com o Matheus, que avalia os finalistas; as demais avaliações da 2ª etapa são informadas aos finalistas; (4) resultado.</p>
+        <p><b>6. Critérios de avaliação do reel.</b></p>
+        <ul>
+          <li>Comunicação em vídeo (clareza, presença, naturalidade, capacidade de prender a atenção nos primeiros segundos): <b>25%</b></li>
+          <li>Inglês (pronúncia, fluência e correção): <b>25%</b></li>
+          <li>Didática (explica de forma simples e útil, ex.: a frase ou expressão da história): <b>20%</b></li>
+          <li>Engajamento (curtidas, comentários e compartilhamentos do reel, em relação ao tamanho do perfil, lidos 72 horas depois da publicação de cada reel): <b>15%</b></li>
+          <li>História e autenticidade (a situação vivida, como é contada e o porquê de querer ensinar): <b>10%</b></li>
+          <li>Afinidade com a Aloud e potencial de conteúdo (alinhamento com a forma de ensinar da Aloud e capacidade de criar conteúdo com frequência): <b>5%</b></li>
+        </ul>
+        <p>O engajamento é medido como taxa, em relação ao tamanho do perfil, para não favorecer perfis maiores. Engajamento ou seguidores comprados desclassificam.</p>
+        <p><b>7. O que a pessoa selecionada recebe.</b> Proposta de contratação CLT, 8 horas por dia, presencial no escritório da Aloud, para ensinar inglês e criar conteúdo em vídeo no próprio perfil, com a estrutura da Aloud e o Matheus do lado. Remuneração: salário fixo de R$ 4.863 por mês; comissão (% sobre as vendas feitas pelo link ou cupom pessoal), paga conforme o calendário de pagamentos da Aloud (inclusive as vendas de anúncios publicados no perfil da pessoa contratada); férias, 13º e benefícios (plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass). Valores brutos, nos termos do contrato.</p>
+        <p><b>8. Importante.</b> Participar, ser avaliado(a) ou ser entrevistado(a) <b>não garante contratação</b>. A contratação depende da assinatura do contrato. A Aloud pode não selecionar ninguém se nenhuma inscrição atender aos critérios, ou selecionar mais de uma pessoa.</p>
+        <p><b>9. Uso do vídeo.</b> O reel continua sendo do autor. A Aloud só reposta ou usa trechos com a autorização opcional dada na inscrição.</p>
+        <p><b>10. Dados pessoais.</b> Tratados conforme a LGPD, só para este processo seletivo. Nenhum contato será armazenado após a conclusão do processo.</p>
+        <p><b>11. Desclassificação.</b> Perfil fechado, reel apagado, falta de uma das marcações (@aloud.ingles ou @mathjerke), mais de 10 mil seguidores, engajamento ou seguidores comprados, vídeo de terceiros, informação falsa ou conteúdo ofensivo, discriminatório ou político.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ===== FECHAMENTO: mesmo formulário curto + selo (D-030 item 13) ===== -->
+<section class="fecha" id="fim">
+  <div class="wrap">
+    <svg class="selo selo-fim" viewBox="0 0 270 270" role="img" aria-label="Selo Professor Alouder, seleção 2026, seja o próximo">
+          <defs><path id="circ2" d="M135,135 m-104,0 a104,104 0 1,1 208,0 a104,104 0 1,1 -208,0"/></defs>
+          <circle cx="135" cy="135" r="132" fill="#00ffff"/><circle cx="135" cy="135" r="82" fill="none" stroke="#141414" stroke-width="3"/>
+          <g class="gira"><text font-family="Switzer, sans-serif" font-weight="800" font-size="25" letter-spacing="3.2" fill="#141414"><textPath href="#circ2">PROFESSOR ALOUDER · SELEÇÃO 2026 · </textPath></text></g>
+          <text x="135" y="128" text-anchor="middle" font-family="Zodiak, serif" font-weight="900" font-size="54" fill="#141414">seja</text>
+          <text x="135" y="162" text-anchor="middle" font-family="Zodiak, serif" font-weight="900" font-size="25" fill="#141414">o próximo</text>
+        </svg>
+    <h2 class="h2">A próxima aula da Aloud pode ser <em class="c">sua</em></h2>
+    <p class="apoio">Grave o seu reel, marque a @aloud.ingles e o @mathjerke e faça a sua inscrição até 20/12, às 23h59.</p>
+    <form class="f" id="form-fim" data-form-curto novalidate>
+          <p class="pre">Inscrição em 2 passos</p>
+          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
+          <div class="fc"><label for="fim-nome">Nome completo</label><input id="fim-nome" name="nome" type="text" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
+          <div class="fc"><label for="fim-email">E-mail</label><input id="fim-email" name="email" type="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
+          <div class="fc"><label for="fim-tel">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input id="fim-tel" name="whatsapp" type="tel" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
+          <div class="fc"><label for="fim-ig">Seu @ no Instagram</label><input id="fim-ig" name="instagram" type="text" placeholder="@seunome" autocapitalize="off" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="campaign_id">
+          <input type="hidden" name="page_version" value="lp-professor-alouder-v3">
+          <button type="submit">Continuar para a inscrição</button>
+          <p class="depois">Ao continuar, você concorda com a <a href="https://matheuswerner.com.br/politicas-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados são usados só neste processo seletivo.</p>
+          <div class="demo" role="status"></div>
+        </form>
+    <p class="micro">Conhece um professor de inglês? Manda esta página pra essa pessoa.</p>
+  </div>
+</section>
+</main>
+
+
+<footer class="ft">
+  <p><a href="https://matheuswerner.com.br/termos-de-uso/">Termos de uso</a> e <a href="https://matheuswerner.com.br/politicas-de-privacidade/">políticas de privacidade</a></p>
+  <p>Aloud Idiomas LTDA | © Copyright 2026</p>
+  <p>CNPJ: 53.424.357/0001-63 | WhatsApp: (41) 3797-1035 | <a href="mailto:suporte@aloud.com.br">suporte@aloud.com.br</a></p>
+  <strong>Desenvolvido por Aloud</strong>
+</footer>
+
+<div class="fixo" id="fixo"><a class="btn" href="#form-hero">Quero me inscrever</a></div>
+
+<script>
+/* =====================================================================
+   Envio do formulário curto (os 2 forms: #form-hero e #form-fim)
+   Valores (AC, Google Forms, subdomínio, GTM) ficam em config.js. Nada para trocar aqui.
+   Ordem no envio válido:
+     1. evento "inscricao_iniciada" no dataLayer (GTM). Não usar "Lead" (D-028 §3.2);
+     2. lead no ActiveCampaign em segundo plano (JSONP do proc.php, como o embed do AC);
+        com AC_FORM_ID "PENDENTE" é pulado (aviso no console);
+     3. Google Forms pré-preenchido na mesma aba.
+   O passo 3 espera os passos 1 e 2 terminarem, no máximo ESPERA_MS: uma falha do GTM ou do AC nunca prende o candidato.
+   ===================================================================== */
+(function(){
+  "use strict";
+  var C=window.PA_CONFIG||{};
+  var ESPERA_MS=3500;
+  var pendente=function(v){return !v||String(v).indexOf("PENDENTE")!==-1;};
+  var qs=new URLSearchParams(location.search);
+  var UTM=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","campaign_id"];
+  var RE={
+    email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
+    whats:/^\(?\d{2}\)?\s?9?\d{4}-?\d{4}$/,
+    insta:/^@?[A-Za-z0-9._]{1,30}$/
+  };
+  var regras={
+    nome:function(v){return v.trim().length>=2;},
+    email:function(v){return RE.email.test(v.trim());},
+    whatsapp:function(v){return RE.whats.test(v.trim());},
+    instagram:function(v){return RE.insta.test(v.trim());}
+  };
+
+  function dadosDe(f){
+    var el=f.elements;
+    return {nome:el.nome.value.trim(),email:el.email.value.trim(),whatsapp:"+55 "+el.whatsapp.value.trim(),
+      tel:el.whatsapp.value.replace(/\D/g,""),instagram:el.instagram.value.trim(),
+      utm_source:el.utm_source.value,utm_medium:el.utm_medium.value,utm_campaign:el.utm_campaign.value,
+      utm_content:el.utm_content.value,utm_term:el.utm_term.value};
+  }
+
+  function urlForms(d){
+    var E=C.GOOGLE_FORMS_ENTRY||{},partes=["usp=pp_url"];
+    Object.keys(E).forEach(function(k){if(d[k]&&!pendente(E[k]))partes.push(E[k]+"="+encodeURIComponent(d[k]));});
+    return C.GOOGLE_FORMS_URL+"?"+partes.join("&");
+  }
+
+  /* ActiveCampaign em segundo plano: GET com jsonp=true (o mesmo que o embed oficial do AC usa).
+     O AC responde chamando _show_thank_you (gravou) ou _show_error. Termina sempre: sucesso, erro ou tempo esgotado. */
+  function enviaAC(d){
+    return new Promise(function(fim){
+      if(pendente(C.AC_FORM_ID)||pendente(C.AC_FORM_U)){
+        console.warn("[professor-alouder] AC_FORM_ID/AC_FORM_U = PENDENTE em config.js: envio ao ActiveCampaign pulado. Seguindo para o Google Forms.");
+        return fim("pulado");
+      }
+      var F=C.AC_FIELDS||{},p=new URLSearchParams({u:C.AC_FORM_U,f:C.AC_FORM_ID,s:"",c:"0",m:"0",act:"sub",v:"2",jsonp:"true",
+        fullname:d.nome,email:d.email,phone:"+55"+d.tel,"field[41]":d.tel,"field[42]":"br","field[43]":"55"});
+      ["utm_source","utm_campaign","utm_medium","utm_term","utm_content"].forEach(function(k){if(d[k]&&!pendente(F[k]))p.set("field["+F[k]+"]",d[k]);});
+      if(!pendente(F.pagina_captura)&&C.PAGINA_CAPTURA)p.set("field["+F.pagina_captura+"]",C.PAGINA_CAPTURA);
+      if(pendente(F.instagram))console.warn("[professor-alouder] AC_FIELDS.instagram = PENDENTE em config.js: o @ não vai para o ActiveCampaign.");
+      else p.set("field["+F.instagram+"]",d.instagram);
+      var feito=false,s=document.createElement("script");
+      function termina(r){if(feito)return;feito=true;clearTimeout(t);fim(r);}
+      window._show_thank_you=function(){termina("ok");};
+      window._show_error=function(id,msg){console.error("[professor-alouder] ActiveCampaign recusou o envio:",msg);termina("erro");};
+      var t=setTimeout(function(){console.warn("[professor-alouder] ActiveCampaign sem resposta em "+ESPERA_MS+" ms. Seguindo.");termina("tempo");},ESPERA_MS);
+      s.onerror=function(){console.error("[professor-alouder] Falha de rede no envio ao ActiveCampaign.");termina("erro");};
+      s.src=C.AC_URL+"?"+p.toString();
+      document.head.appendChild(s);
+    });
+  }
+
+  /* GTM: evento com eventCallback, para não se perder na troca de página. Sem GTM carregado, termina na hora. */
+  function eventoGTM(){
+    return new Promise(function(fim){
+      var feito=false;function termina(){if(!feito){feito=true;fim();}}
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:"inscricao_iniciada",campaign_id:"prof-alouder26",eventCallback:termina,eventTimeout:1500});
+      if(!window.google_tag_manager)termina();
+      setTimeout(termina,1800);
+    });
+  }
+
+  function status(f,tipo,html){var d=f.querySelector(".demo");d.innerHTML=html;d.setAttribute("data-tipo",tipo);d.classList.add("on");}
+
+  var liberaTodos=[];
+  document.querySelectorAll("form[data-form-curto]").forEach(function(f){
+    /* UTMs da URL em campos ocultos (sem cookie, sem storage) */
+    UTM.forEach(function(k){var v=qs.get(k);if(v)f.elements[k].value=v.slice(0,200);});
+    function fc(el){return el.closest(".fc");}
+    function valida(el){var ok=regras[el.name](el.value,f);fc(el).classList.toggle("invalido",!ok);return ok;}
+    ["nome","email","whatsapp","instagram"].forEach(function(n){
+      var el=f.elements[n];
+      el.addEventListener("blur",function(){if(el.value!=="")valida(el);});
+      el.addEventListener("input",function(){if(fc(el).classList.contains("invalido"))valida(el);});
+    });
+    var wa=f.elements.whatsapp;
+    wa.addEventListener("input",function(){
+      var d=wa.value.replace(/\D/g,"").slice(0,11);
+      if(d.length>6)wa.value="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);
+      else if(d.length>2)wa.value="("+d.slice(0,2)+") "+d.slice(2);
+      else wa.value=d;
+    });
+    var ig=f.elements.instagram;
+    ig.addEventListener("blur",function(){var v=ig.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[\/?].*$/,"");if(v&&v[0]!=="@")v="@"+v;ig.value=v;if(v)valida(ig);});
+
+    var botao=f.querySelector("button"),textoBotao=botao.textContent,enviando=false;
+    function libera(){enviando=false;botao.disabled=false;botao.textContent=textoBotao;}
+    liberaTodos.push(function(){libera();f.querySelector(".demo").classList.remove("on");});
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(enviando)return; /* evita envio duplicado (duplo clique, Enter repetido) */
+      ig.dispatchEvent(new Event("blur")); /* normaliza o @ também quando o envio é por Enter */
+      var primeiro=null;
+      ["nome","email","whatsapp","instagram"].forEach(function(n){if(!valida(f.elements[n])&&!primeiro)primeiro=f.elements[n];});
+      if(primeiro){status(f,"erro","Confira os campos marcados em vermelho.");primeiro.focus();return;}
+
+      enviando=true;botao.disabled=true;botao.textContent="Enviando…";
+      status(f,"info","Enviando os seus dados…");
+      var d=dadosDe(f);
+      Promise.all([eventoGTM(),enviaAC(d)]).then(function(){
+        if(pendente(C.GOOGLE_FORMS_URL)){
+          console.warn("[professor-alouder] GOOGLE_FORMS_URL = PENDENTE em config.js: o Google Forms não foi aberto.");
+          status(f,"erro","A inscrição completa (passo 2) ainda está sendo configurada. Tente de novo em instantes.");
+          libera();
+          return;
+        }
+        status(f,"ok","<b>Dados recebidos!</b> Abrindo o passo 2 da inscrição…");
+        location.assign(urlForms(d));
+      });
+    });
+  });
+  /* Voltar do Google Forms pelo botão "voltar" do navegador: a página pode vir do cache com o botão travado */
+  window.addEventListener("pageshow",function(ev){if(ev.persisted)liberaTodos.forEach(function(fn){fn();});});
+
+  /* botão fixo no mobile: some no hero, perto dos CTAs e no formulário do fim (1 botão primário por tela) */
+  var fixo=document.getElementById("fixo");
+  if("IntersectionObserver" in window){
+    var vis=new Set();
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)vis.add(e.target);else vis.delete(e.target);});fixo.classList.toggle("on",vis.size===0);});
+    [document.getElementById("topo"),document.getElementById("fim")].concat(Array.prototype.slice.call(document.querySelectorAll(".cta-bloco"))).forEach(function(el){io.observe(el);});
+  }
+  document.querySelectorAll('a[href="#regulamento"]').forEach(function(a){a.addEventListener("click",function(){document.getElementById("reg-det").open=true;});});
+})();
+</script>
+</body>
+</html>

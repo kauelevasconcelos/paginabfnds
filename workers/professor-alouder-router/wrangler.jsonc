@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.160.0/config-schema.json",
+  "name": "professor-alouder-router",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  // conta das zonas cronogramadosfluentes.com.br e aloud.com.br
+  "account_id": "1674537158620e3e2821c20c2f1dd48a",
+  // LP de inscrição dos influencers ("Seja o Próximo Professor Alouder"), pasta professor-alouder/ do Pages.
+  // TODO: subdomínio PROVISÓRIO (30/11/2026). Ao trocar o nome: mudar aqui E o SITE_URL em professor-alouder/config.js.
+  // Mesmo modelo do pc-lpm-mgm-router: o custom domain é criado pela API, um de cada vez; esta lista é o registro do estado.
+  // Para publicar código novo sem mexer no domínio: `npx wrangler@4 versions upload` + `versions deploy <id>@100% -y`.
+  "routes": [
+    { "pattern": "influencer.aloud.com.br", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
