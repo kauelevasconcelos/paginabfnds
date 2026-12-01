@@ -15,7 +15,7 @@ window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:"lp-pr
   D-029 v3 · LP de inscrição · P-005 "Seja o Próximo Influenciador Professor Alouder"
   Sistema visual: kit D-030 (design/tokens.css). v1 guardada em lp-professor-alouder-v1.html.
   Público principal: A · candidatos. Secundário: B · audiência (loop "manda pra um professor de inglês", decisão de 18/11 · v8).
-  Publicação (30/11/2026): GTM pelo config.js; formulário curto → ActiveCampaign em segundo plano → Google Forms pré-preenchido.
+  Publicação (30/11/2026): GTM pelo config.js; 2 formulários com POST direto ao ActiveCampaign (form 118, desde 01/12/2026).
   page_version: lp-professor-alouder-v3
 -->
 <link rel="preload" href="design/fonts/Zodiak-Black.otf" as="font" type="font/otf" crossorigin>
@@ -142,7 +142,7 @@ section{padding:var(--s8) 0}
 .fixo .btn{min-height:56px;border-radius:4px}
 .passos-txt{font-size:15px;color:var(--cinza-claro);line-height:1.45;margin-top:-2px}
 .depois a{color:var(--cinza-claro)}
-.tel input[name=whatsapp]{flex:1;min-width:0}
+.tel input[name=phone]{flex:1;min-width:0}
 .oculto{display:none!important}
 .f{scroll-margin-top:16px}
 .projeto .h2,.projeto .apoio{max-width:820px}
@@ -206,9 +206,9 @@ section{padding:var(--s8) 0}
   .hero .txt>.rotulo{display:none}
   /* pílulas: 3 em 2 linhas a 15 px (aceito pelo Design), para o botão continuar na 1ª tela */
   .hero .pilula{font-size:15px;padding:5px 13px}
-  #form-hero .passos-txt{order:20;margin-top:2px}
-  #form-hero .depois{order:21}
-  #form-hero .demo{order:22}
+  .f-hero .passos-txt{order:20;margin-top:2px}
+  .f-hero .depois{order:21}
+  .f-hero .demo{order:22}
   .hero .txt{gap:12px}
 }
 @media (min-width:600px){
@@ -267,15 +267,20 @@ section{padding:var(--s8) 0}
         <h1 class="h1">Procura-se o próximo <em class="c">professor</em> da&nbsp;Aloud</h1>
         <p class="apoio sub">Conte uma situação que você viveu em inglês. A próxima aula da Aloud pode ser sua.</p>
         <div class="datas"><span class="pilula">Inscrições até 20/12, 23h59</span><span class="pilula">Resultado 30/12</span><span class="pilula">Presencial · Curitiba e Região</span></div>
-        <form class="f" id="form-hero" data-form-curto novalidate>
+        <form class="f ef f-hero" method="POST" action="https://aloud.activehosted.com/proc.php" id="118" data-form-curto novalidate>
+          <input type="hidden" name="u" value="118" />
+          <input type="hidden" name="f" value="118" />
+          <input type="hidden" name="s" />
+          <input type="hidden" name="c" value="0" />
+          <input type="hidden" name="m" value="0" />
+          <input type="hidden" name="act" value="sub" />
+          <input type="hidden" name="v" value="2" />
           <p class="pre">Inscrição em 2 passos</p>
           <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
-          <div class="fc"><label for="hero-nome">Nome completo</label><input id="hero-nome" name="nome" type="text" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
-          <div class="fc"><label for="hero-email">E-mail</label><input id="hero-email" name="email" type="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
-          <div class="fc"><label for="hero-tel">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input id="hero-tel" name="whatsapp" type="tel" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
-          <div class="fc"><label for="hero-ig">Seu @ no Instagram</label><input id="hero-ig" name="instagram" type="text" placeholder="@seunome" autocapitalize="off" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
-          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="campaign_id">
-          <input type="hidden" name="page_version" value="lp-professor-alouder-v3">
+          <div class="fc"><label for="form-field-nome-1">Nome completo</label><input type="text" name="fullname" id="form-field-nome-1" data-name="fullname" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
+          <div class="fc"><label for="form-field-email-1">E-mail</label><input type="email" name="email" id="form-field-email-1" data-name="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
+          <div class="fc"><label for="form-field-telefone-1">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input type="tel" name="phone" id="form-field-telefone-1" data-name="phone" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
+          <div class="fc"><label for="form-field-instagram-1">Seu @ no Instagram</label><input type="text" name="field[304]" id="form-field-instagram-1" data-name="instagram" placeholder="@seunome" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
           <button type="submit">Continuar para a inscrição</button>
           <p class="depois">Ao continuar, você concorda com a <a href="https://matheuswerner.com.br/politicas-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados são usados só neste processo seletivo.</p>
           <div class="demo" role="status"></div>
@@ -368,7 +373,7 @@ section{padding:var(--s8) 0}
     </ol>
     <p class="alerta"><b>Sem as duas marcações (@aloud.ingles e @mathjerke), o vídeo não vale.</b> Não precisa convidar nenhuma das duas contas como colaboradora: a marcação basta.</p>
     <div class="cta-bloco">
-      <a class="btn" href="#form-hero">Já gravei, quero me inscrever</a>
+      <a class="btn" href="#118">Já gravei, quero me inscrever</a>
       <a class="btn-sec" href="#dicas">Ainda não gravei, ver as dicas</a>
     </div>
   </div>
@@ -386,7 +391,7 @@ section{padding:var(--s8) 0}
       <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">4. Confira antes de enviar</h3><p>Perfil aberto · @aloud.ingles e @mathjerke marcados · #ProximoAlouder · inscrição completa enviada.</p></div>
     </div>
     <div class="cta-bloco">
-      <a class="btn" href="#form-hero">Já gravei, quero me inscrever</a>
+      <a class="btn" href="#118">Já gravei, quero me inscrever</a>
       <span class="micro">A inscrição leva cerca de 10 minutos no total. Tenha em mãos o link do reel e o do currículo.</span>
     </div>
   </div>
@@ -437,7 +442,7 @@ section{padding:var(--s8) 0}
       <li class="card"><div><h3 class="h3">Inscrição completa</h3><p>Cerca de 10 minutos. Tenha em mãos o link do seu reel e o link do seu currículo: LinkedIn ou Google Docs com acesso “qualquer pessoa com o link pode ver”. Lá você também confirma as regras e as autorizações.</p></div></li>
     </ol>
     <p class="alerta"><b>A inscrição só vale depois que você envia a inscrição completa</b>, até 20/12, às 23h59.</p>
-    <div class="cta-bloco"><a class="btn" href="#form-hero">Começar minha inscrição</a></div>
+    <div class="cta-bloco"><a class="btn" href="#118">Começar minha inscrição</a></div>
   </div>
 </section>
 
@@ -508,15 +513,20 @@ section{padding:var(--s8) 0}
         </svg>
     <h2 class="h2">A próxima aula da Aloud pode ser <em class="c">sua</em></h2>
     <p class="apoio">Grave o seu reel, marque a @aloud.ingles e o @mathjerke e faça a sua inscrição até 20/12, às 23h59.</p>
-    <form class="f" id="form-fim" data-form-curto novalidate>
+    <form class="f ef" method="POST" action="https://aloud.activehosted.com/proc.php" id="118-2" data-form-curto novalidate>
+          <input type="hidden" name="u" value="118" />
+          <input type="hidden" name="f" value="118" />
+          <input type="hidden" name="s" />
+          <input type="hidden" name="c" value="0" />
+          <input type="hidden" name="m" value="0" />
+          <input type="hidden" name="act" value="sub" />
+          <input type="hidden" name="v" value="2" />
           <p class="pre">Inscrição em 2 passos</p>
           <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
-          <div class="fc"><label for="fim-nome">Nome completo</label><input id="fim-nome" name="nome" type="text" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
-          <div class="fc"><label for="fim-email">E-mail</label><input id="fim-email" name="email" type="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
-          <div class="fc"><label for="fim-tel">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input id="fim-tel" name="whatsapp" type="tel" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
-          <div class="fc"><label for="fim-ig">Seu @ no Instagram</label><input id="fim-ig" name="instagram" type="text" placeholder="@seunome" autocapitalize="off" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
-          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="campaign_id">
-          <input type="hidden" name="page_version" value="lp-professor-alouder-v3">
+          <div class="fc"><label for="form-field-nome-2">Nome completo</label><input type="text" name="fullname" id="form-field-nome-2" data-name="fullname" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
+          <div class="fc"><label for="form-field-email-2">E-mail</label><input type="email" name="email" id="form-field-email-2" data-name="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
+          <div class="fc"><label for="form-field-telefone-2">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input type="tel" name="phone" id="form-field-telefone-2" data-name="phone" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
+          <div class="fc"><label for="form-field-instagram-2">Seu @ no Instagram</label><input type="text" name="field[304]" id="form-field-instagram-2" data-name="instagram" placeholder="@seunome" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><span class="erro-c">Digite só o seu @, por exemplo: @seunome</span></div>
           <button type="submit">Continuar para a inscrição</button>
           <p class="depois">Ao continuar, você concorda com a <a href="https://matheuswerner.com.br/politicas-de-privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>. Seus dados são usados só neste processo seletivo.</p>
           <div class="demo" role="status"></div>
@@ -534,75 +544,52 @@ section{padding:var(--s8) 0}
   <strong>Desenvolvido por Aloud</strong>
 </footer>
 
-<div class="fixo" id="fixo"><a class="btn" href="#form-hero">Quero me inscrever</a></div>
+<div class="fixo" id="fixo"><a class="btn" href="#118">Quero me inscrever</a></div>
 
 <script>
 /* =====================================================================
-   Envio do formulário curto (os 2 forms: #form-hero e #form-fim)
-   Valores (AC, Google Forms, subdomínio, GTM) ficam em config.js. Nada para trocar aqui.
-   Ordem no envio válido:
-     1. evento "inscricao_iniciada" no dataLayer (GTM). Não usar "Lead" (D-028 §3.2);
-     2. lead no ActiveCampaign em segundo plano (JSONP do proc.php, como o embed do AC);
-        com AC_FORM_ID "PENDENTE" é pulado (aviso no console);
-     3. Google Forms pré-preenchido na mesma aba.
-   O passo 3 espera os passos 1 e 2 terminarem, no máximo ESPERA_MS: uma falha do GTM ou do AC nunca prende o candidato.
+   Envio dos 2 formulários (#118 no topo e #118-2 no fim): POST normal ao ActiveCampaign (form 118),
+   como nas outras LPs. Depois do envio, o próprio AC redireciona para o obrigado configurado no form 118.
+   Campos: fullname, email, phone (+55…, E.164), field[304] (@ do Instagram, fixo no HTML),
+   field[41] (número sem DDI), field[42] "br", field[43] "55",
+   UTMs e página de captura nos IDs de AC_FIELDS do config.js (281–285 + 293).
+   Ordem no envio válido: evento "inscricao_iniciada" no dataLayer (não usar "Lead", D-028 §3.2) → POST ao AC
+   (espera o GTM no máximo 1,8 s).
    ===================================================================== */
 (function(){
   "use strict";
-  var C=window.PA_CONFIG||{};
-  var ESPERA_MS=3500;
+  var C=window.PA_CONFIG||{},F=C.AC_FIELDS||{};
   var pendente=function(v){return !v||String(v).indexOf("PENDENTE")!==-1;};
   var qs=new URLSearchParams(location.search);
-  var UTM=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","campaign_id"];
+  var qsRef=new URLSearchParams((document.referrer.split("?")[1])||"");
   var RE={
     email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
     whats:/^\(?\d{2}\)?\s?9?\d{4}-?\d{4}$/,
     insta:/^@?[A-Za-z0-9._]{1,30}$/
   };
   var regras={
-    nome:function(v){return v.trim().length>=2;},
+    fullname:function(v){return v.trim().length>=2;},
     email:function(v){return RE.email.test(v.trim());},
-    whatsapp:function(v){return RE.whats.test(v.trim());},
+    phone:function(v){return RE.whats.test(v.trim());},
     instagram:function(v){return RE.insta.test(v.trim());}
   };
+  var CAMPOS=["fullname","email","phone","instagram"];
 
-  function dadosDe(f){
-    var el=f.elements;
-    return {nome:el.nome.value.trim(),email:el.email.value.trim(),whatsapp:"+55 "+el.whatsapp.value.trim(),
-      tel:el.whatsapp.value.replace(/\D/g,""),instagram:el.instagram.value.trim(),
-      utm_source:el.utm_source.value,utm_medium:el.utm_medium.value,utm_campaign:el.utm_campaign.value,
-      utm_content:el.utm_content.value,utm_term:el.utm_term.value};
+  function oculto(f,id){
+    var n="field["+id+"]",el=f.querySelector('input[name="'+n+'"]');
+    if(!el){el=document.createElement("input");el.type="hidden";el.name=n;f.appendChild(el);}
+    return el;
   }
 
-  function urlForms(d){
-    var E=C.GOOGLE_FORMS_ENTRY||{},partes=["usp=pp_url"];
-    Object.keys(E).forEach(function(k){if(d[k]&&!pendente(E[k]))partes.push(E[k]+"="+encodeURIComponent(d[k]));});
-    return C.GOOGLE_FORMS_URL+"?"+partes.join("&");
-  }
-
-  /* ActiveCampaign em segundo plano: GET com jsonp=true (o mesmo que o embed oficial do AC usa).
-     O AC responde chamando _show_thank_you (gravou) ou _show_error. Termina sempre: sucesso, erro ou tempo esgotado. */
-  function enviaAC(d){
-    return new Promise(function(fim){
-      if(pendente(C.AC_FORM_ID)||pendente(C.AC_FORM_U)){
-        console.warn("[professor-alouder] AC_FORM_ID/AC_FORM_U = PENDENTE em config.js: envio ao ActiveCampaign pulado. Seguindo para o Google Forms.");
-        return fim("pulado");
-      }
-      var F=C.AC_FIELDS||{},p=new URLSearchParams({u:C.AC_FORM_U,f:C.AC_FORM_ID,s:"",c:"0",m:"0",act:"sub",v:"2",jsonp:"true",
-        fullname:d.nome,email:d.email,phone:"+55"+d.tel,"field[41]":d.tel,"field[42]":"br","field[43]":"55"});
-      ["utm_source","utm_campaign","utm_medium","utm_term","utm_content"].forEach(function(k){if(d[k]&&!pendente(F[k]))p.set("field["+F[k]+"]",d[k]);});
-      if(!pendente(F.pagina_captura)&&C.PAGINA_CAPTURA)p.set("field["+F.pagina_captura+"]",C.PAGINA_CAPTURA);
-      if(pendente(F.instagram))console.warn("[professor-alouder] AC_FIELDS.instagram = PENDENTE em config.js: o @ não vai para o ActiveCampaign.");
-      else p.set("field["+F.instagram+"]",d.instagram);
-      var feito=false,s=document.createElement("script");
-      function termina(r){if(feito)return;feito=true;clearTimeout(t);fim(r);}
-      window._show_thank_you=function(){termina("ok");};
-      window._show_error=function(id,msg){console.error("[professor-alouder] ActiveCampaign recusou o envio:",msg);termina("erro");};
-      var t=setTimeout(function(){console.warn("[professor-alouder] ActiveCampaign sem resposta em "+ESPERA_MS+" ms. Seguindo.");termina("tempo");},ESPERA_MS);
-      s.onerror=function(){console.error("[professor-alouder] Falha de rede no envio ao ActiveCampaign.");termina("erro");};
-      s.src=C.AC_URL+"?"+p.toString();
-      document.head.appendChild(s);
+  /* UTMs para o AC (mesma lógica das outras LPs): URL → URL do referrer; utm_source sem nada = domínio do referrer ou "direto" */
+  function preencheUtm(f){
+    ["source","medium","campaign","content","term"].forEach(function(k){
+      var id=F["utm_"+k];if(pendente(id))return;
+      var v=qs.get("utm_"+k)||qsRef.get("utm_"+k)||"";
+      if(k==="source"&&!v){try{v=document.referrer?new URL(document.referrer).hostname:"direto";}catch(e){v="direto";}}
+      oculto(f,id).value=v.slice(0,200);
     });
+    if(!pendente(F.pagina_captura)&&C.PAGINA_CAPTURA)oculto(f,F.pagina_captura).value=C.PAGINA_CAPTURA;
   }
 
   /* GTM: evento com eventCallback, para não se perder na troca de página. Sem GTM carregado, termina na hora. */
@@ -620,52 +607,51 @@ section{padding:var(--s8) 0}
 
   var liberaTodos=[];
   document.querySelectorAll("form[data-form-curto]").forEach(function(f){
-    /* UTMs da URL em campos ocultos (sem cookie, sem storage) */
-    UTM.forEach(function(k){var v=qs.get(k);if(v)f.elements[k].value=v.slice(0,200);});
-    function fc(el){return el.closest(".fc");}
-    function valida(el){var ok=regras[el.name](el.value,f);fc(el).classList.toggle("invalido",!ok);return ok;}
-    ["nome","email","whatsapp","instagram"].forEach(function(n){
-      var el=f.elements[n];
-      el.addEventListener("blur",function(){if(el.value!=="")valida(el);});
-      el.addEventListener("input",function(){if(fc(el).classList.contains("invalido"))valida(el);});
+    var el={};CAMPOS.forEach(function(n){el[n]=f.querySelector('[data-name="'+n+'"]');});
+    preencheUtm(f);
+    function fc(x){return x.closest(".fc");}
+    function valida(n){var ok=regras[n](el[n].value);fc(el[n]).classList.toggle("invalido",!ok);return ok;}
+    CAMPOS.forEach(function(n){
+      el[n].addEventListener("blur",function(){if(el[n].value!=="")valida(n);});
+      el[n].addEventListener("input",function(){if(fc(el[n]).classList.contains("invalido"))valida(n);});
     });
-    var wa=f.elements.whatsapp;
-    wa.addEventListener("input",function(){
+    var wa=el.phone;
+    function mascara(){
       var d=wa.value.replace(/\D/g,"").slice(0,11);
       if(d.length>6)wa.value="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);
       else if(d.length>2)wa.value="("+d.slice(0,2)+") "+d.slice(2);
       else wa.value=d;
-    });
-    var ig=f.elements.instagram;
-    ig.addEventListener("blur",function(){var v=ig.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[\/?].*$/,"");if(v&&v[0]!=="@")v="@"+v;ig.value=v;if(v)valida(ig);});
+    }
+    wa.addEventListener("input",mascara);
+    var ig=el.instagram;
+    ig.addEventListener("blur",function(){var v=ig.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i,"").replace(/[\/?].*$/,"");if(v&&v[0]!=="@")v="@"+v;ig.value=v;if(v)valida("instagram");});
 
     var botao=f.querySelector("button"),textoBotao=botao.textContent,enviando=false;
     function libera(){enviando=false;botao.disabled=false;botao.textContent=textoBotao;}
-    liberaTodos.push(function(){libera();f.querySelector(".demo").classList.remove("on");});
+    liberaTodos.push(function(){
+      libera();f.querySelector(".demo").classList.remove("on");
+      if(/^\+55/.test(wa.value)){wa.value=wa.value.slice(3);mascara();} /* volta do AC pelo "voltar": tira o +55 do envio */
+    });
     f.addEventListener("submit",function(e){
       e.preventDefault();
       if(enviando)return; /* evita envio duplicado (duplo clique, Enter repetido) */
       ig.dispatchEvent(new Event("blur")); /* normaliza o @ também quando o envio é por Enter */
       var primeiro=null;
-      ["nome","email","whatsapp","instagram"].forEach(function(n){if(!valida(f.elements[n])&&!primeiro)primeiro=f.elements[n];});
+      CAMPOS.forEach(function(n){if(!valida(n)&&!primeiro)primeiro=el[n];});
       if(primeiro){status(f,"erro","Confira os campos marcados em vermelho.");primeiro.focus();return;}
 
       enviando=true;botao.disabled=true;botao.textContent="Enviando…";
       status(f,"info","Enviando os seus dados…");
-      var d=dadosDe(f);
-      Promise.all([eventoGTM(),enviaAC(d)]).then(function(){
-        if(pendente(C.GOOGLE_FORMS_URL)){
-          console.warn("[professor-alouder] GOOGLE_FORMS_URL = PENDENTE em config.js: o Google Forms não foi aberto.");
-          status(f,"erro","A inscrição completa (passo 2) ainda está sendo configurada. Tente de novo em instantes.");
-          libera();
-          return;
-        }
-        status(f,"ok","<b>Dados recebidos!</b> Abrindo o passo 2 da inscrição…");
-        location.assign(urlForms(d));
-      });
+      var dig=wa.value.replace(/\D/g,"");
+      preencheUtm(f);
+      oculto(f,41).value=dig;
+      oculto(f,42).value="br";
+      oculto(f,43).value="55";
+      wa.value="+55"+dig; /* E.164, como nas outras LPs */
+      eventoGTM().then(function(){HTMLFormElement.prototype.submit.call(f);});
     });
   });
-  /* Voltar do Google Forms pelo botão "voltar" do navegador: a página pode vir do cache com o botão travado */
+  /* Voltar do AC pelo botão "voltar" do navegador: a página pode vir do cache com o botão travado */
   window.addEventListener("pageshow",function(ev){if(ev.persisted)liberaTodos.forEach(function(fn){fn();});});
 
   /* botão fixo no mobile: some no hero, perto dos CTAs e no formulário do fim (1 botão primário por tela) */

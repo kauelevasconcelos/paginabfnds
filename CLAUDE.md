@@ -34,6 +34,7 @@ Telefone com intl-tel-input + máscara/validação por país (campos AC 41-43) e
 | v136, v137 | 2 / 1 | 113 / 113 |
 | BF26 V25, V26, V27 (`/pc-lpm-bf26v25/` … `v27/`) | 1 cada (`#116`) | 116 / 116 |
 | BF26 V25b, V26b, V27b (`/pc-lpm-bf26v25b/` … `v27b/`) | 1 cada (`#116`) | 116 / 116 |
+| Professor Alouder (`influencer.aloud.com.br`, pasta `professor-alouder/`) | 2 (`#118`, `#118-2`; @ do Instagram no field 304) | 118 / 118 |
 
 As BF26 (V4, V8, V11, V22–V24, V25–V27) usam o padrão próprio das BF26 (scripts da V4: campos 41–43 e UTMs
 281–285 + 293, sem os campos 357–370) e o mesmo form AC 116 das páginas no WordPress. Depois do envio, o
@@ -385,15 +386,19 @@ prontos no zip "05 LP inscricao"; kit visual em `professor-alouder/design/`, cam
 
 - **Tudo o que é provisório fica em `professor-alouder/config.js`** (`window.PA_CONFIG`, cada valor com `// TODO`),
   carregado no topo do `<head>` das duas páginas: `SITE_URL` (subdomínio provisório), `GTM_ID` (`GTM-56D2T4ST`, o mesmo
-  da MGM: a confirmar), `AC_FORM_U`/`AC_FORM_ID` (`"PENDENTE"`: o form do AC ainda não existe), `AC_FIELDS` (@ do Instagram
-  `"PENDENTE"`; página de captura 293; UTMs 281–285), `PAGINA_CAPTURA` (`professor-alouder/`), `GOOGLE_FORMS_URL` e
-  `GOOGLE_FORMS_ENTRY` (todos `PENDENTE`). Trocar = editar só esse arquivo e publicar (sem cache longo: vale na hora).
-- **Envio (2 forms iguais, `#form-hero` e `#form-fim`):** valida nome, e-mail, WhatsApp BR (máscara, +55 fixo) e @ (aceita o
-  link do perfil) → `dataLayer` `inscricao_iniciada` (não usar "Lead") → AC em segundo plano por **JSONP** (`proc.php?…&jsonp=true`,
-  como o embed do AC; phone + campos 41–43 + UTMs + 293 + @) → Google Forms pré-preenchido na mesma aba. Espera no máximo 3,5 s
-  pelo GTM e pelo AC: erro ou falta de resposta não prende o candidato. Com AC `PENDENTE`: pula (aviso no console). Com Forms
-  `PENDENTE`: mostra "A inscrição completa (passo 2) ainda está sendo configurada" e não sai da página. Botão travado durante
-  o envio (sem duplicado) e liberado ao voltar do Forms pelo "voltar" do navegador.
+  da MGM: a confirmar), `AC_FIELDS` (UTMs 281–285 e página de captura 293, usados pelo script) e `PAGINA_CAPTURA`
+  (`professor-alouder/`). `AC_FORM_U`/`AC_FORM_ID` (118) e `AC_FIELDS.instagram` (304) ficam lá só como registro: estão fixos
+  no HTML dos forms. `GOOGLE_FORMS_*` não é mais usado (ver abaixo). Trocar = editar e publicar (sem cache longo: vale na hora).
+- **Envio (desde 01/12/2026): form AC 118, POST normal do navegador**, como as outras LPs (form passado pelo time; antes era
+  JSONP em segundo plano + Google Forms pré-preenchido, que saiu). 2 forms iguais, `#118` (topo, classe `f-hero` para o CSS)
+  e `#118-2` (fim), com o visual de antes (mesmos rótulos, placeholders, +55 fixo e botão "Continuar para a inscrição").
+  Campos: `fullname`, `email`, `phone` (enviado em E.164 `+55…`), `field[304]` (@ do Instagram, normalizado com `@`; aceita
+  o link do perfil), 41 (número sem DDI), 42 `br`, 43 `55`, UTMs 281–285 (URL → URL do referrer; source sem nada = domínio
+  do referrer ou `direto`) e 293 `professor-alouder/`. Valida no navegador → `dataLayer` `inscricao_iniciada` (não usar
+  "Lead"; espera o GTM no máximo 1,8 s) → POST. Depois do envio, o AC redireciona para o obrigado configurado no **form 118**
+  (conferir no AC: o texto "Inscrição em 2 passos" da LP pressupõe que o passo 2 venha depois). Botão travado durante o envio.
+  Testado em 01/12/2026 (Chrome headless, POST ao AC interceptado e respondido localmente, GTM/pixels bloqueados; nenhum lead
+  real): os 2 forms mandam os campos acima, envio vazio não sai, 390 e 1440 px sem overflow, botão na 1ª tela (822/844, 849/900).
 - O obrigado (`/obrigado`) não é destino do envio: é para o link na mensagem de confirmação do Google Forms. O botão
   "Mandar para alguém" compartilha `SITE_URL/?utm_source=indicacao&utm_medium=obrigado&utm_campaign=prof-alouder26`.
 - `noindex, nofollow` mantido nas duas até o subdomínio definitivo (TODO no `<head>` da LP).

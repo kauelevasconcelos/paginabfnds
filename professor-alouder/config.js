@@ -12,13 +12,14 @@ window.PA_CONFIG = {
   /* Google Tag Manager. Vazio = não carrega o GTM. */
   GTM_ID: "GTM-56D2T4ST", // TODO: é o mesmo container da MGM (indica.aloud.com.br); confirmar ou trocar por um próprio
 
-  /* ActiveCampaign: envio em segundo plano (antes de abrir o Google Forms).
-     AC_FORM_ID "PENDENTE" = o envio ao AC é pulado, com aviso no console, e a página segue para o Forms. */
+  /* ActiveCampaign: os 2 forms da LP fazem POST direto ao AC (form 118, desde 01/12/2026).
+     u/f (118) e o campo do @ (field[304]) estão FIXOS no HTML dos forms (index.html); os valores abaixo são só registro.
+     Os IDs de UTM e da página de captura abaixo SÃO usados pelo script da LP. */
   AC_URL: "https://aloud.activehosted.com/proc.php",
-  AC_FORM_U: "PENDENTE", // TODO: "u" do form do AC (ex.: "116")
-  AC_FORM_ID: "PENDENTE", // TODO: "f" do form do AC (ex.: "116")
+  AC_FORM_U: "118",
+  AC_FORM_ID: "118",
   AC_FIELDS: {
-    instagram: "PENDENTE", // TODO: ID do campo "@ do Instagram" no AC (ex.: "371"). PENDENTE = o @ não vai ao AC
+    instagram: "304",      // fixo no HTML (name="field[304]")
     pagina_captura: "293", // TODO: ID do campo "Página de captura" (293 nas outras LPs); confirmar no form novo
     utm_source: "281",     // padrão das LPs (281–285 + 293)
     utm_campaign: "282",
@@ -29,7 +30,9 @@ window.PA_CONFIG = {
   /* Valor gravado no campo "Página de captura" (na raiz do subdomínio o caminho é só "/"). */
   PAGINA_CAPTURA: "professor-alouder/", // TODO: confirmar o valor que o time usa nos relatórios
 
-  /* Google Forms (passo 2 da inscrição), aberto na mesma aba com os dados pré-preenchidos.
+  /* Google Forms: NÃO É MAIS USADO PELA LP desde 01/12/2026 (o envio virou POST direto ao AC 118, que
+     redireciona para o obrigado configurado no form). Mantido só como registro.
+     Antes: passo 2 da inscrição, aberto na mesma aba com os dados pré-preenchidos.
      Como pegar: no Forms, menu ⋮ → "Obter link pré-preenchido" → preencher com valores de teste → "Copiar link".
      O link vem assim: https://docs.google.com/forms/d/e/<ID>/viewform?usp=pp_url&entry.123=NOME&entry.456=EMAIL…
        - GOOGLE_FORMS_URL = a parte até "/viewform"
