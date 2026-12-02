@@ -383,6 +383,10 @@ endereço). Página nova, sem página no WordPress. O endereço antigo `cronogra
 
 **`https://influencer.aloud.com.br/`** (LP) e **`/obrigado`**. Pasta **`professor-alouder/`** (LP v3 e obrigado v2 recebidos
 prontos no zip "05 LP inscricao"; kit visual em `professor-alouder/design/`, caminhos relativos). Inscrições de 01 a 20/12/2026.
+**LP v4 no ar desde 02/12/2026** (`page_version` `lp-professor-alouder-v4`; arquivo recebido já com GTM e form 118): a inscrição
+passou de reel no Instagram com marcações para **vídeo de 25 s a 1 min com uma dica de inglês, enviado por link** (Drive ou
+YouTube não listado), critérios 35/30/25/10 sem engajamento, sem "C2" e sem "perfil aberto", "+70 mil alunos". O obrigado
+ainda fala em reel/perfil aberto/engajamento (pendente).
 
 - **Tudo o que é provisório fica em `professor-alouder/config.js`** (`window.PA_CONFIG`, cada valor com `// TODO`),
   carregado no topo do `<head>` das duas páginas: `SITE_URL` (subdomínio provisório), `GTM_ID` (`GTM-56D2T4ST`, o mesmo

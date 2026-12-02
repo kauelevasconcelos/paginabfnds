@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="config.js"></script><!-- configuração única (subdomínio, GTM, AC, Google Forms): ver config.js -->
 <script>
-window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:"lp-professor-alouder-v3"});
+window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:"lp-professor-alouder-v4"});
 (function(c){var id=c&&c.GTM_ID;if(!id)return;window.dataLayer.push({"gtm.start":new Date().getTime(),event:"gtm.js"});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtm.js?id="+encodeURIComponent(id);document.head.appendChild(s);})(window.PA_CONFIG);
 </script>
 <title>Seja o Próximo Professor Alouder · Aloud</title>
-<meta name="description" content="Vaga para professor de inglês na Aloud: grave um reel contando uma situação que você viveu em inglês e se inscreva. Inscrições de 01 a 20/12/2026.">
+<meta name="description" content="Vaga para professor de inglês na Aloud: grave uma dica de inglês de até 1 minuto e se inscreva. Inscrições de 01 a 20/12/2026.">
 <meta name="robots" content="noindex, nofollow"><!-- TODO: tirar o noindex quando o subdomínio definitivo for aprovado -->
 <!--
   D-029 v3 · LP de inscrição · P-005 "Seja o Próximo Influenciador Professor Alouder"
@@ -252,10 +252,13 @@ section{padding:var(--s8) 0}
   .crono li::after{left:24px;right:-24px;top:7px;bottom:auto;width:auto;height:2px}
   .fixo{display:none}
 }
+
+/* D-072: conteúdo dos cards alinhado ao topo (3 passos) e centralizado em bloco (critérios), com textos de tamanhos diferentes */
+.passos li{align-content:start}
+.crit li{align-content:center}
 </style>
 </head>
 <body>
-
 <!-- ===== HERO (esboço D-030) ===== -->
 <!-- ===== HERO: título + formulário curto (padrão das LPs atuais) + visor ===== -->
 <header class="hero grid-bg" id="topo">
@@ -265,7 +268,7 @@ section{padding:var(--s8) 0}
       <div class="txt" id="inscricao">
         <span class="rotulo">Seja o Próximo Professor Alouder</span>
         <h1 class="h1">Procura-se o próximo <em class="c">professor</em> da&nbsp;Aloud</h1>
-        <p class="apoio sub">Conte uma situação que você viveu em inglês. A próxima aula da Aloud pode ser sua.</p>
+        <p class="apoio sub">Grave uma dica de inglês de até 1 minuto. A próxima aula da Aloud pode ser sua.</p>
         <div class="datas"><span class="pilula">Inscrições até 20/12, 23h59</span><span class="pilula">Resultado 30/12</span><span class="pilula">Presencial · Curitiba e Região</span></div>
         <form class="f ef f-hero" method="POST" action="https://aloud.activehosted.com/proc.php" id="118" data-form-curto novalidate>
           <input type="hidden" name="u" value="118" />
@@ -276,7 +279,7 @@ section{padding:var(--s8) 0}
           <input type="hidden" name="act" value="sub" />
           <input type="hidden" name="v" value="2" />
           <p class="pre">Inscrição em 2 passos</p>
-          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
+          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu vídeo e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
           <div class="fc"><label for="form-field-nome-1">Nome completo</label><input type="text" name="fullname" id="form-field-nome-1" data-name="fullname" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
           <div class="fc"><label for="form-field-email-1">E-mail</label><input type="email" name="email" id="form-field-email-1" data-name="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
           <div class="fc"><label for="form-field-telefone-1">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input type="tel" name="phone" id="form-field-telefone-1" data-name="phone" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
@@ -306,7 +309,7 @@ section{padding:var(--s8) 0}
   <div class="wrap projeto">
     <p class="rotulo">O projeto</p>
     <h2 class="h2">A Aloud procura um criador de conteúdo que <em class="c">ensine</em> inglês.</h2>
-    <p class="apoio">A Aloud está contratando um criador de conteúdo, professor de inglês, para ensinar inglês em vídeo no seu perfil, com a estrutura da Aloud e o Matheus do lado. A escolha é em público: quem quer a vaga se inscreve com um reel contando uma história em inglês, uma banca da Aloud escolhe os finalistas, que vêm à Aloud, em Curitiba, para uma entrevista com o Matheus na 2ª etapa, em 11/01, e quem acompanha já conhece o novo professor quando ele estreia.</p>
+    <p class="apoio">A Aloud está contratando um criador de conteúdo, professor de inglês, para ensinar inglês em vídeo no seu perfil, com a estrutura da Aloud e o Matheus do lado. Para se inscrever, você grava um vídeo curto ensinando uma dica de inglês. Uma banca da Aloud escolhe os finalistas, que vêm à Aloud, em Curitiba, para uma entrevista com o Matheus na 2ª etapa, em 11/01.</p>
   </div>
 </section>
 
@@ -317,17 +320,15 @@ section{padding:var(--s8) 0}
     <h2 class="h2">Fala inglês e gosta de <em class="c">ensinar</em>?</h2>
     <p class="apoio">Não importa o tamanho do seu perfil hoje: importa como você ensina.</p>
     <div class="grade g3">
-      <div class="card"><img class="ico" src="design/icons/fala.svg" alt="" width="44" height="44"><h3 class="h3">Inglês C2 ou fluente</h3><p>Você se comunica com segurança em inglês e consegue explicar o que sabe.</p></div>
+      <div class="card"><img class="ico" src="design/icons/fala.svg" alt="" width="44" height="44"><h3 class="h3">Ensina inglês</h3><p>Você dá aula de inglês ou tem formação na área e consegue explicar o que sabe.</p></div>
       <div class="card"><img class="ico" src="design/icons/lampada.svg" alt="" width="44" height="44"><h3 class="h3">Explica de um jeito simples</h3><p>Transforma uma situação real numa frase ou expressão que qualquer pessoa entende.</p></div>
       <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">Fica à vontade na câmera</h3><p>Grava no celular, com naturalidade e com o seu jeito de falar.</p></div>
     </div>
     <ul class="chk">
       <li><b>Professor(a) de inglês ou formação na área</b> (ex.: Letras-Inglês, licenciatura, tradução)</li>
-      <li><b>Inglês nível C2 ou fluente</b></li>
       <li><b>Trabalho presencial em Curitiba e Região</b> (se você não mora aqui, precisa topar se mudar caso seja aprovado)</li>
       <li><b>18 anos ou mais</b></li>
       <li><b>Até 10 mil seguidores</b> no Instagram na data da inscrição</li>
-      <li><b>Perfil aberto</b> (público) até o resultado</li>
     </ul>
   </div>
 </section>
@@ -341,7 +342,7 @@ section{padding:var(--s8) 0}
       <div class="card"><h3 class="h3">Conteúdo no seu perfil</h3><p>Você ensina inglês em vídeo no seu perfil, com a estrutura de criação da Aloud e o Matheus do lado.</p></div>
       <div class="card"><h3 class="h3">Carteira assinada</h3><p>Contratação CLT, com salário fixo, comissão sobre as suas vendas, férias, 13º, plano de saúde sem coparticipação e mais benefícios.</p></div>
       <div class="card"><h3 class="h3">O Matheus como mentor</h3><p>Do roteiro à câmera, você aprende com quem já faz isso todos os dias.</p></div>
-      <div class="card"><h3 class="h3">Uma escola com +62 mil alunos</h3><p>Método, time e alunos de verdade, desde o primeiro post.</p></div>
+      <div class="card"><h3 class="h3">Uma escola com +70 mil alunos</h3><p>Método, time e alunos de verdade, desde o primeiro post.</p></div>
     </div>
     <div class="remun card" id="remuneracao">
       <h3 class="h3">Quanto você ganha</h3>
@@ -353,7 +354,6 @@ section{padding:var(--s8) 0}
       </div>
       <ul class="chk remun-regras">
         <li>A comissão vale para as vendas feitas pelo <b>seu link ou cupom pessoal</b>, e é paga conforme o calendário de pagamentos da Aloud.</li>
-        <li>As vendas de anúncios publicados no seu perfil <b>também geram comissão</b>.</li>
         <li>Fazem parte do trabalho os conteúdos para o YouTube e os outros canais da Aloud.</li>
       </ul>
       <p class="remun-nota">Valor bruto, antes de INSS e IR.</p>
@@ -367,11 +367,11 @@ section{padding:var(--s8) 0}
     <p class="rotulo">Como participar</p>
     <h2 class="h2">3 <em class="c">passos</em></h2>
     <ol class="passos">
-      <li class="card"><div><h3 class="h3">Grave um reel no seu perfil</h3><p>Com o perfil aberto, conte uma situação que você viveu em inglês e por que quer ser professor da Aloud. De 60 a 180 segundos (1 a 3 minutos), com a sua própria voz.</p></div></li>
-      <li class="card"><div><h3 class="h3">Marque a @aloud.ingles e o @mathjerke</h3><p>Marque as duas contas no reel e use a <b>#ProximoAlouder</b> na legenda.</p></div></li>
-      <li class="card"><div><h3 class="h3">Faça a inscrição</h3><p>Comece aqui nesta página e complete a inscrição com o link do reel e o seu currículo, até 20/12, às 23h59.</p></div></li>
+      <li class="card"><div><h3 class="h3">Grave uma dica de inglês</h3><p>Ensine uma dica de inglês do jeito que você ensinaria no Instagram. De 25 segundos a 1 minuto, gravado no celular, com a sua própria voz.</p></div></li>
+      <li class="card"><div><h3 class="h3">Suba o vídeo e libere o link</h3><p>Suba o vídeo no Google Drive ou no YouTube (como não listado), com acesso <b>“qualquer pessoa com o link pode ver”</b>.</p></div></li>
+      <li class="card"><div><h3 class="h3">Faça a inscrição</h3><p>Comece aqui nesta página e complete a inscrição com o link do vídeo e o seu currículo, até 20/12, às 23h59.</p></div></li>
     </ol>
-    <p class="alerta"><b>Sem as duas marcações (@aloud.ingles e @mathjerke), o vídeo não vale.</b> Não precisa convidar nenhuma das duas contas como colaboradora: a marcação basta.</p>
+    <p class="alerta"><b>Não precisa postar no Instagram.</b> O vídeo fica só com a banca da Aloud. Confira se o link abre para qualquer pessoa: se a banca não conseguir assistir, a inscrição não vale.</p>
     <div class="cta-bloco">
       <a class="btn" href="#118">Já gravei, quero me inscrever</a>
       <a class="btn-sec" href="#dicas">Ainda não gravei, ver as dicas</a>
@@ -383,16 +383,16 @@ section{padding:var(--s8) 0}
 <section class="sec-alt" id="dicas">
   <div class="wrap">
     <p class="rotulo">Dicas do Matheus</p>
-    <h2 class="h2">O que faz um reel chamar a <em class="c">atenção</em></h2>
+    <h2 class="h2">O que faz uma dica chamar a <em class="c">atenção</em></h2>
     <div class="grade g4">
-      <div class="card"><img class="ico" src="design/icons/claquete.svg" alt="" width="44" height="44"><h3 class="h3">1. Comece pela história, não pelo currículo</h3><p>Os primeiros segundos decidem. Abra com a situação: onde você estava e o que aconteceu em inglês. O currículo vai na inscrição.</p><p class="ex">"Eu estava no aeroporto e o voo foi cancelado…"</p></div>
-      <div class="card"><img class="ico" src="design/icons/lampada.svg" alt="" width="44" height="44"><h3 class="h3">2. Mostre como você explica</h3><p>Ensine uma coisa que você aprendeu naquela situação: uma frase, uma expressão, um erro que você não comete mais.</p><p class="ex">"Could you say that again?"<span>Pode repetir?</span></p></div>
+      <div class="card"><img class="ico" src="design/icons/claquete.svg" alt="" width="44" height="44"><h3 class="h3">1. Comece pela dica, não pela apresentação</h3><p>Os primeiros segundos decidem. Abra com o erro, a dúvida ou a frase. Quem você é e o seu currículo vão na inscrição.</p><p class="ex">"Você ainda fala “I am agree”?"</p></div>
+      <div class="card"><img class="ico" src="design/icons/lampada.svg" alt="" width="44" height="44"><h3 class="h3">2. Uma dica só, com exemplo</h3><p>Escolha uma coisa só: uma expressão, um erro comum ou uma diferença de pronúncia. Mostre como se usa numa frase.</p><p class="ex">"I agree."<span>Eu concordo.</span></p></div>
       <div class="card"><img class="ico" src="design/icons/voce.svg" alt="" width="44" height="44"><h3 class="h3">3. Seja você</h3><p>Não precisa de estúdio nem de roteiro decorado. Celular, boa luz, som limpo e o seu jeito de falar.</p></div>
-      <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">4. Confira antes de enviar</h3><p>Perfil aberto · @aloud.ingles e @mathjerke marcados · #ProximoAlouder · inscrição completa enviada.</p></div>
+      <div class="card"><img class="ico" src="design/icons/camera.svg" alt="" width="44" height="44"><h3 class="h3">4. Confira antes de enviar</h3><p>De 25 segundos a 1 minuto · link aberto para “qualquer pessoa com o link” · inscrição completa enviada.</p></div>
     </div>
     <div class="cta-bloco">
       <a class="btn" href="#118">Já gravei, quero me inscrever</a>
-      <span class="micro">A inscrição leva cerca de 10 minutos no total. Tenha em mãos o link do reel e o do currículo.</span>
+      <span class="micro">A inscrição leva cerca de 10 minutos no total. Tenha em mãos o link do vídeo e o do currículo.</span>
     </div>
   </div>
 </section>
@@ -404,15 +404,12 @@ section{padding:var(--s8) 0}
     <h2 class="h2">O que conta na <em class="c">avaliação</em></h2>
     <p class="apoio">Os vídeos são avaliados por uma banca da Aloud (RH e Marketing), com estes critérios, os mesmos do regulamento.</p>
     <ul class="crit">
-      <li class="card"><span class="nome">Comunicação em vídeo</span><span class="peso">25%</span><span class="desc">Clareza, presença, naturalidade e capacidade de prender a atenção nos primeiros segundos</span></li>
-      <li class="card"><span class="nome">Inglês</span><span class="peso">25%</span><span class="desc">Pronúncia, fluência e correção</span></li>
-      <li class="card"><span class="nome">Didática</span><span class="peso">20%</span><span class="desc">Explica de forma simples e útil (ex.: a frase ou expressão da história)</span></li>
-      <li class="card"><span class="nome">Engajamento</span><span class="peso">15%</span><span class="desc">Curtidas, comentários e compartilhamentos do reel, em relação ao tamanho do perfil. Engajamento comprado desclassifica</span></li>
-      <li class="card"><span class="nome">História e autenticidade</span><span class="peso">10%</span><span class="desc">A situação vivida, como é contada e o porquê de querer ensinar</span></li>
-      <li class="card"><span class="nome">Afinidade com a Aloud</span><span class="peso">5%</span><span class="desc">Alinhamento com a forma de ensinar da Aloud e capacidade de criar conteúdo com frequência</span></li>
+      <li class="card"><span class="nome">Inglês</span><span class="peso">35%</span><span class="desc">Pronúncia e fluência</span></li>
+      <li class="card"><span class="nome">Comunicação em vídeo</span><span class="peso">30%</span><span class="desc">Clareza, presença, naturalidade e capacidade de prender a atenção nos primeiros segundos</span></li>
+      <li class="card"><span class="nome">Didática</span><span class="peso">25%</span><span class="desc">A dica é útil, certa e fácil de entender</span></li>
+      <li class="card"><span class="nome">Afinidade com a Aloud</span><span class="peso">10%</span><span class="desc">Alinhamento com a forma de ensinar da Aloud e potencial de virar conteúdo</span></li>
     </ul>
     <div class="notas">
-      <p class="card"><b>O engajamento do seu reel também conta.</b> Depois de publicar, compartilhe o seu reel: curtidas, comentários e compartilhamentos valem 15% da nota, em relação ao tamanho do perfil.</p>
       <p class="card"><b>Na 2ª etapa, em 11/01, os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</b> Participar, ser avaliado ou ser entrevistado não garante contratação.</p>
     </div>
   </div>
@@ -425,7 +422,7 @@ section{padding:var(--s8) 0}
     <h2 class="h2">As <em class="c">datas</em></h2>
     <ol class="crono">
       <li><p class="d">01/12 <small>terça</small></p><p>Abertura das inscrições.</p></li>
-      <li><p class="d">20/12 <small>domingo, 23h59</small></p><p>Fim das inscrições (horário de Brasília). O reel precisa estar publicado e a inscrição completa enviada até aqui.</p></li>
+      <li><p class="d">20/12 <small>domingo, 23h59</small></p><p>Fim das inscrições (horário de Brasília). O link do vídeo e a inscrição completa precisam ser enviados até aqui.</p></li>
       <li><p class="d">30/12 <small>quarta, até 12h</small></p><p>Resultado da 1ª etapa: os finalistas, aqui e no @aloud.ingles.</p></li>
       <li><p class="d">11/01 <small>segunda, 2027</small></p><p>2ª etapa: os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</p></li>
     </ol>
@@ -439,7 +436,7 @@ section{padding:var(--s8) 0}
     <h2 class="h2">Como funciona a <em class="c">inscrição</em></h2>
     <ol class="etapas">
       <li class="card"><div><h3 class="h3">Seus dados aqui</h3><p>Nome, e-mail, WhatsApp e o seu @ do Instagram, aqui nesta página.</p></div></li>
-      <li class="card"><div><h3 class="h3">Inscrição completa</h3><p>Cerca de 10 minutos. Tenha em mãos o link do seu reel e o link do seu currículo: LinkedIn ou Google Docs com acesso “qualquer pessoa com o link pode ver”. Lá você também confirma as regras e as autorizações.</p></div></li>
+      <li class="card"><div><h3 class="h3">Inscrição completa</h3><p>Cerca de 10 minutos. Tenha em mãos o link do seu vídeo (Google Drive ou YouTube não listado) e o link do seu currículo (LinkedIn ou Google Docs), os dois com acesso “qualquer pessoa com o link pode ver”. Lá você também confirma as regras e as autorizações.</p></div></li>
     </ol>
     <p class="alerta"><b>A inscrição só vale depois que você envia a inscrição completa</b>, até 20/12, às 23h59.</p>
     <div class="cta-bloco"><a class="btn" href="#118">Começar minha inscrição</a></div>
@@ -453,16 +450,16 @@ section{padding:var(--s8) 0}
     <p class="rotulo">Perguntas frequentes</p>
     <h2 class="h2">Dúvidas <em class="c">comuns</em></h2>
     <div class="faq">
-      <details class="card"><summary>Meu perfil é fechado. Posso participar?</summary><p>Só com o perfil aberto. Abra o perfil antes de publicar o reel e deixe aberto até o resultado, em 30/12. Com o perfil fechado, a gente não consegue ver o vídeo e a inscrição não vale.</p></details>
-      <details class="card"><summary>Preenchi os meus dados aqui. Já estou inscrito(a)?</summary><p>Ainda não. Depois dos seus dados aqui, você completa a inscrição com o link do reel e o currículo. A inscrição só vale depois que você envia a inscrição completa, até 20/12, às 23h59.</p></details>
+      <details class="card"><summary>Preciso postar o vídeo no Instagram?</summary><p>Não. Você grava, sobe o vídeo no Google Drive ou no YouTube (como não listado) e cola o link na inscrição, com acesso “qualquer pessoa com o link pode ver”. O vídeo fica só com a banca da Aloud.</p></details>
+      <details class="card"><summary>Preenchi os meus dados aqui. Já estou inscrito(a)?</summary><p>Ainda não. Depois dos seus dados aqui, você completa a inscrição com o link do vídeo e o currículo. A inscrição só vale depois que você envia a inscrição completa, até 20/12, às 23h59.</p></details>
       <details class="card"><summary>Posso mandar mais de um vídeo?</summary><p>Vale uma inscrição por pessoa. Se você enviar a inscrição mais de uma vez, vale a última enviada.</p></details>
       <details class="card"><summary>Não moro em Curitiba. Posso participar?</summary><p>Sim, desde que você tope se mudar para Curitiba e Região caso seja aprovado(a). O trabalho é presencial.</p></details>
       <details class="card"><summary>Preciso ter experiência dando aula?</summary><p>É preciso ser professor(a) de inglês ou ter formação na área (ex.: Letras-Inglês, licenciatura, tradução).</p></details>
-      <details class="card"><summary>Preciso de certificado de inglês?</summary><p>Não. O nível exigido é C2 ou fluente, e o certificado não é obrigatório na inscrição.</p></details>
+      <details class="card"><summary>Preciso de certificado de inglês?</summary><p>Não. O seu inglês aparece no vídeo: pronúncia e fluência são o que mais conta na avaliação.</p></details>
       <details class="card"><summary>Quando é a 2ª etapa?</summary><p>Na 2ª etapa, em 11/01, os finalistas vêm à Aloud, em Curitiba, para uma entrevista com o Matheus.</p></details>
-      <details class="card"><summary>Quanto ganha quem for contratado?</summary><p>A contratação é CLT, 8 horas por dia, presencial no escritório. Salário fixo de R$ 4.863 por mês + comissão (% sobre as vendas feitas pelo seu link ou cupom pessoal), além de férias, 13º e benefícios: plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass. As vendas de anúncios publicados no seu perfil também geram comissão. <a href="#remuneracao">Ver o resumo</a></p></details>
+      <details class="card"><summary>Quanto ganha quem for contratado?</summary><p>A contratação é CLT, 8 horas por dia, presencial no escritório. Salário fixo de R$ 4.863 por mês + comissão (% sobre as vendas feitas pelo seu link ou cupom pessoal), além de férias, 13º e benefícios: plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass. <a href="#remuneracao">Ver o resumo</a></p></details>
       <details class="card"><summary>Vou criar conteúdo em qual perfil?</summary><p>No seu perfil, com a estrutura de criação da Aloud. As condições de uso do perfil e de imagem constam do contrato.</p></details>
-      <details class="card"><summary>Preciso convidar a @aloud.ingles ou o @mathjerke como colaboradores?</summary><p>Não precisa convidar nenhuma das duas contas como colaboradora. Basta marcar a @aloud.ingles e o @mathjerke no reel e usar a #ProximoAlouder. Durante a seleção, as duas contas não aceitam convites de collab.</p></details>
+      <details class="card"><summary>Que dica eu gravo?</summary><p>Uma dica que você ensinaria a um aluno: uma expressão, um erro comum de quem fala português, uma diferença de pronúncia. Uma dica só, de 25 segundos a 1 minuto.</p></details>
     </div>
   </div>
 </section>
@@ -476,25 +473,22 @@ section{padding:var(--s8) 0}
       <summary>Seja o Próximo Influenciador Professor Alouder · Regulamento resumido</summary>
       <div class="reg-txt">
         <p><b>1. O que é.</b> Processo seletivo da Aloud para contratar um criador de conteúdo, professor de inglês, que vai ensinar inglês em vídeo no próprio perfil do Instagram, com a estrutura da Aloud. Não é sorteio nem concurso com prêmio: é uma seleção para uma possível contratação.</p>
-        <p><b>2. Quem pode participar.</b> Pessoas com 18 anos ou mais, professoras de inglês ou com formação na área, com inglês nível C2 ou fluente, que morem em Curitiba e Região ou topem se mudar para Curitiba e Região caso sejam aprovadas (o trabalho é presencial), com perfil aberto no Instagram e até 10 mil seguidores na data da inscrição.</p>
-        <p><b>3. Como participar.</b> (a) Publicar um reel no próprio perfil contando uma situação que viveu em inglês e por que quer ser professor da Aloud, com duração de 60 a 180 segundos (1 a 3 minutos), gravado e falado pela própria pessoa; (b) marcar a @aloud.ingles e o @mathjerke no reel (sem as duas marcações, a inscrição não vale) e usar #ProximoAlouder; (c) completar a inscrição oficial com o link do reel e o currículo. Uma inscrição por pessoa (vale a última enviada).</p>
+        <p><b>2. Quem pode participar.</b> Pessoas com 18 anos ou mais, professoras de inglês ou com formação na área, que morem em Curitiba e Região ou topem se mudar para Curitiba e Região caso sejam aprovadas (o trabalho é presencial), com perfil no Instagram de até 10 mil seguidores na data da inscrição.</p>
+        <p><b>3. Como participar.</b> (a) Gravar um vídeo de 25 segundos a 1 minuto ensinando uma dica de inglês, gravado e falado pela própria pessoa; (b) subir o vídeo no Google Drive ou no YouTube (como não listado), com acesso “qualquer pessoa com o link pode ver” (não é preciso publicar no Instagram); (c) completar a inscrição oficial com o link do vídeo e o currículo. Uma inscrição por pessoa (vale a última enviada).</p>
         <p><b>4. Prazos.</b> Inscrições de 01/12/2026 a 20/12/2026, às 23h59 (horário de Brasília). Resultado da 1ª etapa (vídeos) em 30/12/2026, até 12h, nesta página e no @aloud.ingles: são divulgados os finalistas, com autorização. A 2ª etapa acontece em 11/01/2027, presencial, na Aloud, em Curitiba.</p>
-        <p><b>5. Etapas.</b> (1) Triagem dos requisitos; (2) 1ª etapa: avaliação dos reels por uma banca da Aloud (RH e Marketing), pelos critérios abaixo; (3) 2ª etapa, em 11/01/2027, presencial, na Aloud, em Curitiba: entrevista com o Matheus, que avalia os finalistas; as demais avaliações da 2ª etapa são informadas aos finalistas; (4) resultado.</p>
-        <p><b>6. Critérios de avaliação do reel.</b></p>
+        <p><b>5. Etapas.</b> (1) Triagem dos requisitos; (2) 1ª etapa: avaliação dos vídeos por uma banca da Aloud (RH e Marketing), pelos critérios abaixo; (3) 2ª etapa, em 11/01/2027, presencial, na Aloud, em Curitiba: entrevista com o Matheus, que avalia os finalistas; as demais avaliações da 2ª etapa são informadas aos finalistas; (4) resultado.</p>
+        <p><b>6. Critérios de avaliação do vídeo.</b></p>
         <ul>
-          <li>Comunicação em vídeo (clareza, presença, naturalidade, capacidade de prender a atenção nos primeiros segundos): <b>25%</b></li>
-          <li>Inglês (pronúncia, fluência e correção): <b>25%</b></li>
-          <li>Didática (explica de forma simples e útil, ex.: a frase ou expressão da história): <b>20%</b></li>
-          <li>Engajamento (curtidas, comentários e compartilhamentos do reel, em relação ao tamanho do perfil, lidos 72 horas depois da publicação de cada reel): <b>15%</b></li>
-          <li>História e autenticidade (a situação vivida, como é contada e o porquê de querer ensinar): <b>10%</b></li>
-          <li>Afinidade com a Aloud e potencial de conteúdo (alinhamento com a forma de ensinar da Aloud e capacidade de criar conteúdo com frequência): <b>5%</b></li>
+          <li>Inglês (pronúncia e fluência): <b>35%</b></li>
+          <li>Comunicação em vídeo (clareza, presença, naturalidade, capacidade de prender a atenção nos primeiros segundos): <b>30%</b></li>
+          <li>Didática (a dica é útil, certa e fácil de entender): <b>25%</b></li>
+          <li>Afinidade com a Aloud e potencial de conteúdo (alinhamento com a forma de ensinar da Aloud e potencial de a dica virar conteúdo): <b>10%</b></li>
         </ul>
-        <p>O engajamento é medido como taxa, em relação ao tamanho do perfil, para não favorecer perfis maiores. Engajamento ou seguidores comprados desclassificam.</p>
-        <p><b>7. O que a pessoa selecionada recebe.</b> Proposta de contratação CLT, 8 horas por dia, presencial no escritório da Aloud, para ensinar inglês e criar conteúdo em vídeo no próprio perfil, com a estrutura da Aloud e o Matheus do lado. Remuneração: salário fixo de R$ 4.863 por mês; comissão (% sobre as vendas feitas pelo link ou cupom pessoal), paga conforme o calendário de pagamentos da Aloud (inclusive as vendas de anúncios publicados no perfil da pessoa contratada); férias, 13º e benefícios (plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass). Valores brutos, nos termos do contrato.</p>
+        <p><b>7. O que a pessoa selecionada recebe.</b> Proposta de contratação CLT, 8 horas por dia, presencial no escritório da Aloud, para ensinar inglês e criar conteúdo em vídeo no próprio perfil, com a estrutura da Aloud e o Matheus do lado. Remuneração: salário fixo de R$ 4.863 por mês; comissão (% sobre as vendas feitas pelo link ou cupom pessoal), paga conforme o calendário de pagamentos da Aloud; férias, 13º e benefícios (plano de saúde sem coparticipação, plano odontológico, curso de inglês, vale-transporte, vale-alimentação e TotalPass). Valores brutos, nos termos do contrato.</p>
         <p><b>8. Importante.</b> Participar, ser avaliado(a) ou ser entrevistado(a) <b>não garante contratação</b>. A contratação depende da assinatura do contrato. A Aloud pode não selecionar ninguém se nenhuma inscrição atender aos critérios, ou selecionar mais de uma pessoa.</p>
-        <p><b>9. Uso do vídeo.</b> O reel continua sendo do autor. A Aloud só reposta ou usa trechos com a autorização opcional dada na inscrição.</p>
+        <p><b>9. Uso do vídeo.</b> O vídeo continua sendo do autor. A Aloud usa o vídeo só para avaliar a inscrição e só publica trechos com a autorização opcional dada na inscrição.</p>
         <p><b>10. Dados pessoais.</b> Tratados conforme a LGPD, só para este processo seletivo. Nenhum contato será armazenado após a conclusão do processo.</p>
-        <p><b>11. Desclassificação.</b> Perfil fechado, reel apagado, falta de uma das marcações (@aloud.ingles ou @mathjerke), mais de 10 mil seguidores, engajamento ou seguidores comprados, vídeo de terceiros, informação falsa ou conteúdo ofensivo, discriminatório ou político.</p>
+        <p><b>11. Desclassificação.</b> Link do vídeo sem acesso liberado ou vídeo apagado antes do resultado, mais de 10 mil seguidores, vídeo de terceiros, informação falsa ou conteúdo ofensivo, discriminatório ou político.</p>
       </div>
     </details>
   </div>
@@ -512,7 +506,7 @@ section{padding:var(--s8) 0}
           <text x="135" y="162" text-anchor="middle" font-family="Zodiak, serif" font-weight="900" font-size="25" fill="#141414">o próximo</text>
         </svg>
     <h2 class="h2">A próxima aula da Aloud pode ser <em class="c">sua</em></h2>
-    <p class="apoio">Grave o seu reel, marque a @aloud.ingles e o @mathjerke e faça a sua inscrição até 20/12, às 23h59.</p>
+    <p class="apoio">Grave a sua dica de inglês e faça a sua inscrição até 20/12, às 23h59.</p>
     <form class="f ef" method="POST" action="https://aloud.activehosted.com/proc.php" id="118-2" data-form-curto novalidate>
           <input type="hidden" name="u" value="118" />
           <input type="hidden" name="f" value="118" />
@@ -522,7 +516,7 @@ section{padding:var(--s8) 0}
           <input type="hidden" name="act" value="sub" />
           <input type="hidden" name="v" value="2" />
           <p class="pre">Inscrição em 2 passos</p>
-          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu reel e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
+          <p class="passos-txt">Primeiro, os seus dados de contato. Depois, você completa a inscrição com o link do seu vídeo e o currículo (cerca de 10 minutos). A inscrição só vale depois do passo 2.</p>
           <div class="fc"><label for="form-field-nome-2">Nome completo</label><input type="text" name="fullname" id="form-field-nome-2" data-name="fullname" placeholder="Digite seu nome completo" autocomplete="name" required><span class="erro-c">Digite o seu nome.</span></div>
           <div class="fc"><label for="form-field-email-2">E-mail</label><input type="email" name="email" id="form-field-email-2" data-name="email" inputmode="email" placeholder="Digite seu melhor e-mail" autocomplete="email" required><span class="erro-c">Digite um e-mail válido, por exemplo: nome@email.com</span></div>
           <div class="fc"><label for="form-field-telefone-2">WhatsApp</label><div class="tel"><span>🇧🇷 +55</span><input type="tel" name="phone" id="form-field-telefone-2" data-name="phone" inputmode="tel" placeholder="(41) 98765-4321" autocomplete="tel-national" required></div><span class="erro-c">Digite o número com DDD, por exemplo: (41) 91234-5678</span></div>
