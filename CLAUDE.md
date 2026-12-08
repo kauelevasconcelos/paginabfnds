@@ -514,5 +514,7 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **⚠️ O `GTM-56D2T4ST` está publicado vazio** (versão 1, 0 tags, conferido em 08/12/2026): as LPs não medem nada pelo GTM
   até o container ser configurado.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
-- **TODOs (constante `CONFIG` do build):** `FORM_ID`, indexação, vídeo do manifesto e mídia das 5 histórias (placeholders do
-  Figma; autorização das histórias pendente), sem exit pop-up.
+- **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
+  raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)
+  e as fotos 320×400 da v22 (copiadas para `pc-lpm-ofan27v1/img/hist-*`). O vídeo só carrega no clique (youtube-nocookie).
+- **TODOs (constante `CONFIG` do build):** indexação, vídeo do manifesto, sem exit pop-up.

@@ -44,12 +44,13 @@ const CONFIG = {
   videoManifesto: '',
   // Histórias: video = id do YouTube, foto = arquivo em pc-lpm-ofan27v1/img (sem hash). Vazios = placeholder do Figma.
   // TODO: autorização das histórias (Filipe). A v80 já usa vídeos destes alunos (ids em v80/index.html, data-yt).
+  // vídeos e fotos dos depoimentos: os mesmos das outras LPs (vídeos do YouTube da BF26 V4/v80/v136; fotos 320×400 da v22)
   historias: [
-    { nome: 'Christian', k: 'Carreira', t: 'Ele conquistou o emprego dos sonhos', video: '', foto: '' },
-    { nome: 'Georgia', k: 'Morar fora', t: 'Ela fez pós nos EUA e agora é professora em solo americano', video: '', foto: '' },
-    { nome: 'Julyandro', k: 'Entrevistas em inglês', t: 'Ele fez 4 entrevistas de emprego em inglês e desbloqueou sua fala', video: '', foto: '' },
-    { nome: 'Cleiton', k: 'Vaga fora do país', t: 'Ele foi aprovado numa entrevista de emprego na Noruega', video: '', foto: '' },
-    { nome: 'Lueinny', k: 'Vaga fora do país', t: 'Ela foi aprovada numa entrevista de emprego em Abu Dhabi', video: '', foto: '' },
+    { nome: 'Christian', k: 'Carreira', t: 'Ele conquistou o emprego dos sonhos', video: 'R4WuD2NHO4I', foto: 'hist-christian' },
+    { nome: 'Georgia', k: 'Morar fora', t: 'Ela fez pós nos EUA e agora é professora em solo americano', video: 'Mpqsd1_4Kg8', foto: 'hist-georgia' },
+    { nome: 'Julyandro', k: 'Entrevistas em inglês', t: 'Ele fez 4 entrevistas de emprego em inglês e desbloqueou sua fala', video: 'g1t658g2Cz8', foto: 'hist-julyandro' },
+    { nome: 'Cleiton', k: 'Vaga fora do país', t: 'Ele foi aprovado numa entrevista de emprego na Noruega', video: 'BoDwbtnmFVY', foto: 'hist-cleiton' },
+    { nome: 'Lueinny', k: 'Vaga fora do país', t: 'Ela foi aprovada numa entrevista de emprego em Abu Dhabi', video: 'qw11V7SRJNU', foto: 'hist-lueinny' },
   ],
 };
 
@@ -275,7 +276,7 @@ function Prova({ usados }) {
 /* Histórias: cada card recebe video/foto; sem eles fica o placeholder do Figma (fundo #1c1c1c + play) */
 function Historias({ usados }) {
   const cards = CONFIG.historias.map((h, i) => {
-    const foto = h.foto ? `<img src="${asset(h.foto)}" alt="Foto de ${esc(h.nome)}, aluna(o) da Aloud" loading="lazy" decoding="async" width="228" height="300">` : '';
+    const foto = h.foto ? `<img src="${asset(h.foto)}" alt="${esc(h.nome)}" loading="lazy" decoding="async" width="320" height="400">` : '';
     const play = h.video
       ? `<button class="hcard__play" type="button" data-video="${esc(h.video)}" aria-label="Assistir à história de ${esc(h.nome)}">${icon('play-ciano', '', usados)}</button>`
       : `<span class="hcard__play" aria-hidden="true">${icon('play-ciano', '', usados)}</span>`;
