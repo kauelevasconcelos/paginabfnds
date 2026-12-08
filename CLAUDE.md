@@ -454,9 +454,13 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 | Pasta | Modelo | Frame | Endereço |
 |---|---|---|---|
 | `pc-lpm-ofan27v1/` | A · dobra contínua | `2104:57` | https://hub.aloud.com.br/pc-lpm-ofan27v1/ |
-| `pc-lpm-ofan27v2/` | B · dobra contínua | `2107:1338` | https://hub.aloud.com.br/pc-lpm-ofan27v2/ |
-| `pc-lpm-ofan27v3/` | A · dobra única | `2107:1228` | https://hub.aloud.com.br/pc-lpm-ofan27v3/ |
+| `pc-lpm-ofan27v2/` | A · dobra única | `2107:1228` | https://hub.aloud.com.br/pc-lpm-ofan27v2/ |
+| `pc-lpm-ofan27v3/` | B · dobra contínua | `2107:1338` | https://hub.aloud.com.br/pc-lpm-ofan27v3/ |
 | `pc-lpm-ofan27v4/` | B · dobra única | `2107:2656` | https://hub.aloud.com.br/pc-lpm-ofan27v4/ |
+
+- **v2 e v3 trocadas em 08/12/2026** (endereços já programados nas campanhas): até então a v2 era a B contínua e a v3 a A única.
+  Cada endereço serve o conteúdo direto (sem redirect). `page_version`, canonical e og:url saem do slug (`PAGES` do build) e a
+  página de captura (293/370) do `location.pathname`, então todos seguem o endereço. O obrigado não usa nenhum dos dois.
 
 - **Domínio `hub.aloud.com.br`**: domínio personalizado do projeto Pages `paginabfnds-v1` (CNAME `hub` → `paginabfnds-v1.pages.dev`,
   branch `main`), sem Worker. Como é o Pages inteiro, **todo o repositório publicado abre também em `hub.`** (ex.: `/v80/`),
@@ -477,7 +481,7 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Fontes com subconjunto** (08/12/2026, `subset-font`/harfbuzz, recursos OpenType mantidos): só U+0020–007E, U+00A0–00FF,
   U+0152–0153, U+2013–2014, U+2018–201E, U+2022, U+2026, U+20AC e U+2122 (Switzer 92 → 54 KB nos 5 pesos). Texto novo com
   caractere fora disso aparece na fonte do sistema: gerar o subconjunto de novo a partir dos originais do Fontshare (novo hash).
-- **Ajustes do Figma de 08/12/2026:** a A · dobra única (v3) ganhou a faixa do topo (mesmo `Faixa()` da B; no desktop o header
+- **Ajustes do Figma de 08/12/2026:** a A · dobra única (hoje a v2) ganhou a faixa do topo (mesmo `Faixa()` da B; no desktop o header
   fica a 24px da faixa e a dobra tem 909px, para o frame seguir com 1036px). Na A · contínua (v1), "Como entrar" (node `2104:479`,
   1042px) tem cards de 553px com mockup no rodapé, cortado pela borda do card: imagens exportadas do Figma em 1x/2x
   (`mock-form`, `mock-conversa`, `mock-ipad`, AVIF + WebP, `loading="lazy"`), centralizadas na timeline do celular (220px, iPad 300px).
@@ -486,7 +490,8 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e
-  `/pc-lpm-an27vN/*` para `/pc-lpm-ofan27vN/`.
+  `/pc-lpm-an27vN/*` para a pasta com o mesmo conteúdo: an27v1 → ofan27v1, an27v2 (B contínua) → ofan27v3, an27v3 (A única) →
+  ofan27v2, an27v4 → ofan27v4. Os caminhos `pc-lpm-ofan27*` não têm redirect.
 - **Form AC 119** (08/12/2026; `CONFIG.ac` do build). Campos iguais aos do 105 da v80: `fullname`, `email`, `phone` (E.164),
   41–43, UTMs 281–285 + 293 e 357–361 + 370 (os campos personalizados são da conta, não do form: o embed do 119 só lista
   nome, telefone e e-mail, igual ao do 105). Hidden `u` = `6B1851939CEBA` e `or` = `f721b188-…` copiados do embed oficial

@@ -55,8 +55,9 @@ const CONFIG = {
 
 const PAGES = [
   { slug: 'pc-lpm-ofan27v1', modelo: 'A', continua: true },
-  { slug: 'pc-lpm-ofan27v2', modelo: 'B', continua: true },
-  { slug: 'pc-lpm-ofan27v3', modelo: 'A', continua: false },
+  // 08/12/2026: v2 e v3 trocadas (endereços das campanhas): v2 = A dobra única, v3 = B dobra contínua
+  { slug: 'pc-lpm-ofan27v2', modelo: 'A', continua: false },
+  { slug: 'pc-lpm-ofan27v3', modelo: 'B', continua: true },
   { slug: 'pc-lpm-ofan27v4', modelo: 'B', continua: false },
 ];
 

@@ -17,9 +17,9 @@
 # OFAN 27: endereços antigos do preview (an27) → novos (ofan27), com e sem a barra final
 /pc-lpm-an27v1  /pc-lpm-ofan27v1/  301
 /pc-lpm-an27v1/*  /pc-lpm-ofan27v1/:splat  301
-/pc-lpm-an27v2  /pc-lpm-ofan27v2/  301
-/pc-lpm-an27v2/*  /pc-lpm-ofan27v2/:splat  301
-/pc-lpm-an27v3  /pc-lpm-ofan27v3/  301
-/pc-lpm-an27v3/*  /pc-lpm-ofan27v3/:splat  301
+/pc-lpm-an27v2  /pc-lpm-ofan27v3/  301
+/pc-lpm-an27v2/*  /pc-lpm-ofan27v3/:splat  301
+/pc-lpm-an27v3  /pc-lpm-ofan27v2/  301
+/pc-lpm-an27v3/*  /pc-lpm-ofan27v2/:splat  301
 /pc-lpm-an27v4  /pc-lpm-ofan27v4/  301
 /pc-lpm-an27v4/*  /pc-lpm-ofan27v4/:splat  301
