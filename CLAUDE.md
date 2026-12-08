@@ -442,3 +442,25 @@ O bloco de 3 números (`.nums` / `.num`: "+62 mil ALUNOS" · item do meio · "+1
 Branches que não são o `main` geram `https://<branch>.paginabfnds-v1.pages.dev`. Os assets usam caminhos
 absolutos do domínio (`/pc-le-cdf-vNN/img/...`, `/pc-lpm-bf26vNN/img/...`), por isso o `_redirects` reescreve
 esses caminhos no preview (hoje v80, v111, BF26 V25–V27 e V25b–V27b). As `dsi-pv-vNN` não precisam (pasta = caminho).
+
+## OFAN 27 · Oferta de Ano Novo (4 LPs, em preview desde 08/12/2026, PROVISÓRIO)
+
+Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: não edite os `index.html`; mude
+`scripts/build-ofan27.js` (componentes + config + textos), `_shared/ofan27/ofan27.css` (tokens do Figma; `fl(min,max)` vira
+`clamp()` de 390 a 1440px), `_shared/ofan27/ofan27.js` ou `_shared/ofan27/svg/` e rode `node scripts/build-ofan27.js`
+(`--check` só confere).
+
+| Pasta | Modelo | Frame |
+|---|---|---|
+| `pc-lpm-an27v1/` | A · dobra contínua | `2104:57` |
+| `pc-lpm-an27v2/` | B · dobra contínua | `2107:1338` |
+| `pc-lpm-an27v3/` | A · dobra única | `2107:1228` |
+| `pc-lpm-an27v4/` | B · dobra única | `2107:2656` |
+
+- Pasta = caminho (como as `dsi-pv-vNN`): sem `_redirects`. Imagens e fontes só em `pc-lpm-an27v1/img|fonts` (hash no nome,
+  cache de 1 ano no `_headers`), usadas pelas 4 páginas por `/pc-lpm-an27v1/…`: não apague a v1 sem ver as outras.
+- Form: POST nativo ao AC, campos 41–43, telefone E.164, UTMs 281–285 + 293 e 357–361 + 370 (padrão v136/v137), BR +55 fixo
+  (sem intl-tel-input). Testado em 08/12/2026 com o POST interceptado localmente e GTM/pixels bloqueados (nenhum lead real).
+- **TODOs (constante `CONFIG` do build):** form do AC (provisório: 105/105 da v80), GTM (provisório: `GTM-P9ZJRS9R`),
+  `noindex, nofollow`, domínio/rotas (não há Worker nem rota: só pages.dev e preview), vídeo do manifesto e mídia das 5
+  histórias (placeholders do Figma; autorização das histórias pendente), sem exit pop-up.

@@ -1,0 +1,207 @@
+/* OFAN 27 · comportamento comum das 4 LPs (fonte única: rode `node scripts/build-ofan27.js` depois de editar). */
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  root.classList.remove('no-js');
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- UTMs para o ActiveCampaign (mesma lógica da v136/v137: campos 281-293 e 357-370) ---------- */
+  var CONJUNTOS_UTM = [
+    { source: 281, medium: 283, campaign: 282, content: 285, term: 284, paginaCaptura: 293 },
+    { source: 357, medium: 359, campaign: 358, content: 361, term: 360, paginaCaptura: 370 }
+  ];
+  function hidden(form, name) {
+    var el = form.querySelector('input[name="' + name + '"]');
+    if (!el) { el = doc.createElement('input'); el.type = 'hidden'; el.name = name; form.appendChild(el); }
+    return el;
+  }
+  function preencherUtms() {
+    var url = new URLSearchParams(location.search);
+    var ref = new URLSearchParams((doc.referrer.split('?')[1]) || '');
+    var refHost = '';
+    try { refHost = doc.referrer ? new URL(doc.referrer).hostname : ''; } catch (e) {}
+    var pagina = location.pathname.replace(/^\//, '');
+    doc.querySelectorAll('form.pm').forEach(function (form) {
+      CONJUNTOS_UTM.forEach(function (c) {
+        Object.keys(c).forEach(function (k) {
+          var v;
+          if (k === 'source') v = url.get('utm_source') || (doc.referrer ? (ref.get('utm_source') || refHost) : 'direto');
+          else if (k === 'paginaCaptura') v = pagina;
+          else v = url.get('utm_' + k) || ref.get('utm_' + k) || '';
+          hidden(form, 'field[' + c[k] + ']').value = v;
+        });
+      });
+    });
+  }
+  preencherUtms();
+  window.addEventListener('load', preencherUtms);
+
+  /* ---------- Formulário de pré-matrícula ---------- */
+  var MSG = {
+    nome: 'Digite o seu nome.',
+    email: 'Confira o e-mail: ex. seuemail@email.com.',
+    tel: 'Faltam dígitos: use DDD + 9 números.',
+    telInvalido: 'Confira o número: use DDD + celular com 9.',
+    rede: 'Sem conexão com a internet. Confira e tente de novo.'
+  };
+  var RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function mascara(d) {
+    d = d.slice(0, 11);
+    if (!d) return '';
+    if (d.length <= 2) return '(' + d;
+    if (d.length <= 7) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function validar(input) {
+    var v = input.value.trim(), tipo = input.getAttribute('data-v');
+    if (tipo === 'nome') return v.length >= 2 ? '' : MSG.nome;
+    if (tipo === 'email') return RE_EMAIL.test(v) ? '' : MSG.email;
+    if (tipo === 'tel') {
+      var d = v.replace(/\D/g, '');
+      if (d.length < 11) return MSG.tel;
+      if (+d.slice(0, 2) < 11 || d.charAt(2) !== '9') return MSG.telInvalido;
+      return '';
+    }
+    return '';
+  }
+  function mostrar(input, msg) {
+    var f = input.closest('.pm__f'), err = f.querySelector('.pm__err');
+    f.classList.toggle('erro', !!msg);
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    err.textContent = msg; err.hidden = !msg;
+  }
+
+  doc.querySelectorAll('form.pm').forEach(function (form) {
+    var campos = form.querySelectorAll('[data-v]');
+    var btn = form.querySelector('.pm__btn'), btnTxt = btn.querySelector('.txt');
+    var aviso = form.querySelector('.pm__aviso');
+    var tel = form.querySelector('[data-v="tel"]');
+
+    tel.addEventListener('input', function () {
+      var pos = tel.selectionStart, antes = tel.value.length;
+      tel.value = mascara(tel.value.replace(/\D/g, ''));
+      if (pos != null && doc.activeElement === tel) {
+        var p = pos + (tel.value.length - antes);
+        try { tel.setSelectionRange(p, p); } catch (e) {}
+      }
+      if (tel.closest('.pm__f').classList.contains('erro')) mostrar(tel, validar(tel));
+    });
+    campos.forEach(function (c) {
+      c.addEventListener('blur', function () { if (c.value.trim() || c.dataset.tocado) mostrar(c, validar(c)); c.dataset.tocado = '1'; });
+      c.addEventListener('input', function () { if (c !== tel && c.closest('.pm__f').classList.contains('erro')) mostrar(c, validar(c)); });
+    });
+    form.querySelector('[data-v="email"]').addEventListener('change', preencherUtms);
+
+    form.addEventListener('submit', function (e) {
+      var primeiro = null;
+      campos.forEach(function (c) { var m = validar(c); mostrar(c, m); if (m && !primeiro) primeiro = c; });
+      if (primeiro) { e.preventDefault(); primeiro.focus(); return; }
+      if (btn.getAttribute('aria-busy') === 'true') { e.preventDefault(); return; }
+      if (navigator.onLine === false) { e.preventDefault(); aviso.textContent = MSG.rede; aviso.hidden = false; return; }
+      aviso.hidden = true;
+      // telefone em E.164 + campos extras do AC (41 = número sem DDI, 42 = país, 43 = DDI)
+      var d = tel.value.replace(/\D/g, '');
+      hidden(form, 'phone').value = '+55' + d;
+      hidden(form, 'field[41]').value = d;
+      hidden(form, 'field[42]').value = 'br';
+      hidden(form, 'field[43]').value = '55';
+      preencherUtms();
+      btn.setAttribute('aria-busy', 'true');
+      btnTxt.textContent = 'Enviando…';
+      // envio nativo (POST do navegador ao AC); se nada acontecer em 15 s, libera o botão de novo
+      setTimeout(function () { reset(); aviso.textContent = 'Não foi possível enviar. Confira a internet e tente de novo.'; aviso.hidden = false; }, 15000);
+    });
+    function reset() { btn.removeAttribute('aria-busy'); btnTxt.textContent = btn.getAttribute('data-txt'); }
+    window.addEventListener('pageshow', function (ev) { if (ev.persisted) reset(); });
+  });
+
+  /* ---------- Botões que levam ao formulário ---------- */
+  doc.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#pre-matricula"]');
+    if (!a) return;
+    var alvo = doc.getElementById('pre-matricula');
+    if (!alvo) return;
+    e.preventDefault();
+    alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'center' });
+    var campo = alvo.querySelector('input[data-v]');
+    if (campo) setTimeout(function () { campo.focus({ preventScroll: true }); }, reduz ? 0 : 450);
+    if (history.replaceState) history.replaceState(null, '', '#pre-matricula');
+  });
+
+  /* ---------- FAQ (accordion acessível) ---------- */
+  doc.querySelectorAll('.faq__btn').forEach(function (b) {
+    var it = b.closest('.faq__it'), r = doc.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click', function () {
+      var abrir = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      it.classList.toggle('aberto', abrir);
+      if (reduz) { r.hidden = !abrir; r.style.height = ''; return; }
+      if (abrir) {
+        r.hidden = false; var h = r.scrollHeight; r.style.height = '0px';
+        requestAnimationFrame(function () { r.style.height = h + 'px'; });
+        r.addEventListener('transitionend', function fim() { r.style.height = ''; r.removeEventListener('transitionend', fim); });
+      } else {
+        r.style.height = r.scrollHeight + 'px';
+        requestAnimationFrame(function () { r.style.height = '0px'; });
+        r.addEventListener('transitionend', function fim() { r.hidden = true; r.style.height = ''; r.removeEventListener('transitionend', fim); });
+      }
+    });
+  });
+
+  /* ---------- Vídeos (carregam só no clique). data-video = id do YouTube ou URL de .mp4 ---------- */
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-video]');
+    if (!b) return;
+    var alvo = b.closest('[data-video-alvo]') || b.parentNode, v = b.getAttribute('data-video'), el;
+    if (/\.mp4(\?|$)/i.test(v)) {
+      el = doc.createElement('video'); el.src = v; el.controls = true; el.autoplay = true; el.playsInline = true;
+    } else {
+      el = doc.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v) + '?autoplay=1&rel=0&playsinline=1';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen = true;
+      el.title = b.getAttribute('aria-label') || 'Vídeo';
+    }
+    alvo.appendChild(el);
+    b.remove();
+  });
+
+  /* ---------- Carrossel das histórias (scroll-snap + indicadores) ---------- */
+  doc.querySelectorAll('[data-carrossel]').forEach(function (trilho) {
+    var cards = trilho.children, pontos = doc.querySelector(trilho.getAttribute('data-pontos'));
+    if (!pontos) return;
+    for (var i = 0; i < cards.length; i++) (function (i) {
+      var b = doc.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', 'Mostrar história ' + (i + 1) + ' de ' + cards.length);
+      b.addEventListener('click', function () { trilho.scrollTo({ left: cards[i].offsetLeft - trilho.offsetLeft - parseFloat(getComputedStyle(trilho).scrollPaddingLeft || 0), behavior: reduz ? 'auto' : 'smooth' }); });
+      pontos.appendChild(b);
+    })(i);
+    function marcar() {
+      var x = trilho.scrollLeft, melhor = 0, dist = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var d = Math.abs(cards[i].offsetLeft - trilho.offsetLeft - x - parseFloat(getComputedStyle(trilho).scrollPaddingLeft || 0));
+        if (d < dist) { dist = d; melhor = i; }
+      }
+      if (trilho.scrollLeft + trilho.clientWidth >= trilho.scrollWidth - 4) melhor = cards.length - 1;
+      [].forEach.call(pontos.children, function (p, j) { p.setAttribute('aria-current', j === melhor ? 'true' : 'false'); });
+    }
+    trilho.addEventListener('scroll', function () { requestAnimationFrame(marcar); }, { passive: true });
+    marcar();
+  });
+
+  /* ---------- CTA fixo (páginas contínuas, celular): aparece depois da hero; some com o form ou o fechamento à vista ---------- */
+  var fixo = doc.querySelector('.cta-fixo');
+  if (fixo && 'IntersectionObserver' in window) {
+    var heroFora = false, bloqueio = new Set();
+    var hero = doc.querySelector('.hero'), esconder = doc.querySelectorAll('#pre-matricula, .fech');
+    function atualizar() {
+      var on = heroFora && bloqueio.size === 0;
+      fixo.classList.toggle('on', on);
+      fixo.setAttribute('aria-hidden', on ? 'false' : 'true');
+      var a = fixo.querySelector('a'); if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1');
+    }
+    new IntersectionObserver(function (es) { es.forEach(function (en) { heroFora = !en.isIntersecting && en.boundingClientRect.top < 0; }); atualizar(); }).observe(hero);
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) bloqueio.add(en.target); else bloqueio.delete(en.target); }); atualizar(); });
+    esconder.forEach(function (el) { io.observe(el); });
+  }
+})();
