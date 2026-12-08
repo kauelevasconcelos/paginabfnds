@@ -220,16 +220,20 @@
       var abrir = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
       it.classList.toggle('aberto', abrir);
+      clearTimeout(r._fim);
       if (reduz) { r.hidden = !abrir; r.style.height = ''; return; }
-      if (abrir) {
-        r.hidden = false; var h = r.scrollHeight; r.style.height = '0px';
-        requestAnimationFrame(function () { r.style.height = h + 'px'; });
-        r.addEventListener('transitionend', function fim() { r.style.height = ''; r.removeEventListener('transitionend', fim); });
-      } else {
-        r.style.height = r.scrollHeight + 'px';
-        requestAnimationFrame(function () { r.style.height = '0px'; });
-        r.addEventListener('transitionend', function fim() { r.hidden = true; r.style.height = ''; r.removeEventListener('transitionend', fim); });
-      }
+      // parte da altura atual (inclusive no meio de uma animação) e termina por timer, não por transitionend
+      // (que não dispara quando a altura não muda e deixava o item "aberto" sem resposta em cliques rápidos)
+      var atual = r.hidden ? 0 : r.getBoundingClientRect().height;
+      r.hidden = false;
+      r.style.height = atual + 'px';
+      var alvo = abrir ? r.scrollHeight : 0;
+      void r.offsetHeight; // aplica a altura de partida antes da de chegada
+      r.style.height = alvo + 'px';
+      r._fim = setTimeout(function () {
+        if (b.getAttribute('aria-expanded') === 'true') { r.hidden = false; r.style.height = ''; }
+        else { r.hidden = true; r.style.height = ''; }
+      }, 320);
     });
   });
 
