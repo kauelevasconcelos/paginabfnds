@@ -443,24 +443,32 @@ Branches que não são o `main` geram `https://<branch>.paginabfnds-v1.pages.dev
 absolutos do domínio (`/pc-le-cdf-vNN/img/...`, `/pc-lpm-bf26vNN/img/...`), por isso o `_redirects` reescreve
 esses caminhos no preview (hoje v80, v111, BF26 V25–V27 e V25b–V27b). As `dsi-pv-vNN` não precisam (pasta = caminho).
 
-## OFAN 27 · Oferta de Ano Novo (4 LPs, em preview desde 08/12/2026, PROVISÓRIO)
+## OFAN 27 · Oferta de Ano Novo (4 LPs em https://hub.aloud.com.br desde 08/12/2026, PROVISÓRIO)
 
 Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: não edite os `index.html`; mude
 `scripts/build-ofan27.js` (componentes + config + textos), `_shared/ofan27/ofan27.css` (tokens do Figma; `fl(min,max)` vira
 `clamp()` de 390 a 1440px), `_shared/ofan27/ofan27.js` ou `_shared/ofan27/svg/` e rode `node scripts/build-ofan27.js`
 (`--check` só confere).
 
-| Pasta | Modelo | Frame |
-|---|---|---|
-| `pc-lpm-an27v1/` | A · dobra contínua | `2104:57` |
-| `pc-lpm-an27v2/` | B · dobra contínua | `2107:1338` |
-| `pc-lpm-an27v3/` | A · dobra única | `2107:1228` |
-| `pc-lpm-an27v4/` | B · dobra única | `2107:2656` |
+| Pasta | Modelo | Frame | Endereço |
+|---|---|---|---|
+| `pc-lpm-ofan27v1/` | A · dobra contínua | `2104:57` | https://hub.aloud.com.br/pc-lpm-ofan27v1/ |
+| `pc-lpm-ofan27v2/` | B · dobra contínua | `2107:1338` | https://hub.aloud.com.br/pc-lpm-ofan27v2/ |
+| `pc-lpm-ofan27v3/` | A · dobra única | `2107:1228` | https://hub.aloud.com.br/pc-lpm-ofan27v3/ |
+| `pc-lpm-ofan27v4/` | B · dobra única | `2107:2656` | https://hub.aloud.com.br/pc-lpm-ofan27v4/ |
 
-- Pasta = caminho (como as `dsi-pv-vNN`): sem `_redirects`. Imagens e fontes só em `pc-lpm-an27v1/img|fonts` (hash no nome,
-  cache de 1 ano no `_headers`), usadas pelas 4 páginas por `/pc-lpm-an27v1/…`: não apague a v1 sem ver as outras.
-- Form: POST nativo ao AC, campos 41–43, telefone E.164, UTMs 281–285 + 293 e 357–361 + 370 (padrão v136/v137), BR +55 fixo
-  (sem intl-tel-input). Testado em 08/12/2026 com o POST interceptado localmente e GTM/pixels bloqueados (nenhum lead real).
-- **TODOs (constante `CONFIG` do build):** form do AC (provisório: 105/105 da v80), GTM (provisório: `GTM-P9ZJRS9R`),
-  `noindex, nofollow`, domínio/rotas (não há Worker nem rota: só pages.dev e preview), vídeo do manifesto e mídia das 5
-  histórias (placeholders do Figma; autorização das histórias pendente), sem exit pop-up.
+- **Domínio `hub.aloud.com.br`**: domínio personalizado do projeto Pages `paginabfnds-v1` (CNAME `hub` → `paginabfnds-v1.pages.dev`,
+  branch `main`), sem Worker. Como é o Pages inteiro, **todo o repositório publicado abre também em `hub.`** (ex.: `/v80/`),
+  com as mesmas regras do `functions/_middleware.js`. Canonical, `og:url` e `og:image` apontam para `hub.` (`CONFIG.dominio`).
+- Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
+  `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
+- Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e
+  `/pc-lpm-an27vN/*` para `/pc-lpm-ofan27vN/`.
+- **Form: ainda SEM form do AC** (`CONFIG.ac.FORM_ID` vazio). Assim o form valida os campos, mas não envia: `console.warn("OFAN27:
+  form AC não configurado")` + mensagem de erro de envio (o `<form>` sai sem `action` e com `data-sem-form-ac`). O form 105
+  da v80, usado no início, foi retirado para nenhum lead cair nele. Para ligar: preencher `FORM_ID` (e `FORM_U`, se o "u" for
+  outro) e rodar o build: POST nativo ao AC, campos 41–43, telefone E.164, UTMs 281–285 + 293 e 357–361 + 370 (padrão
+  v136/v137), BR +55 fixo (sem intl-tel-input). Depois, lead de teste com GTM/pixels bloqueados (regra acima).
+- GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
+- **TODOs (constante `CONFIG` do build):** `FORM_ID`, indexação, vídeo do manifesto e mídia das 5 histórias (placeholders do
+  Figma; autorização das histórias pendente), sem exit pop-up.

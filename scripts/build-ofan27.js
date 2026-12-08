@@ -2,7 +2,7 @@
 /*
  * OFAN 27 · gera as 4 LPs da Oferta de Ano Novo a partir de componentes compartilhados.
  *
- *   node scripts/build-ofan27.js          gera pc-lpm-an27v1/ … v4/index.html
+ *   node scripts/build-ofan27.js          gera pc-lpm-ofan27v1/ … v4/index.html
  *   node scripts/build-ofan27.js --check  só confere se os index.html estão em dia (sai com 1 se não)
  *
  * Fonte única: este arquivo (componentes + config das páginas), _shared/ofan27/ofan27.css,
@@ -10,8 +10,8 @@
  * Figma: K8QKZDQ74unoAIVMJDghgO, página "LPs da OFAN" (2092:19).
  *   v1 = Modelo A · dobra contínua (2104:57)   v3 = Modelo A · dobra única (2107:1228)
  *   v2 = Modelo B · dobra contínua (2107:1338) v4 = Modelo B · dobra única (2107:2656)
- * Imagens e fontes ficam em pc-lpm-an27v1/img|fonts com hash no nome (cache de 1 ano no _headers) e são
- * usadas pelas 4 páginas pelo caminho /pc-lpm-an27v1/… (pasta = caminho, então funciona no domínio, no
+ * Imagens e fontes ficam em pc-lpm-ofan27v1/img|fonts com hash no nome (cache de 1 ano no _headers) e são
+ * usadas pelas 4 páginas pelo caminho /pc-lpm-ofan27v1/… (pasta = caminho, então funciona no domínio, no
  * pages.dev e nos previews sem _redirects).
  */
 'use strict';
@@ -20,20 +20,23 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SHARED = path.join(ROOT, '_shared', 'ofan27');
-const ASSET_DIR = 'pc-lpm-an27v1';
+const ASSET_DIR = 'pc-lpm-ofan27v1';
 const ASSET_BASE = '/' + ASSET_DIR + '/';
 
 /* ======================= CONFIGURAÇÃO (TODOs provisórios) ======================= */
 const CONFIG = {
-  dominio: 'https://cronogramadosfluentes.com.br',      // TODO: confirmar domínio das LPs
-  gtm: 'GTM-P9ZJRS9R',                                    // TODO: confirmar GTM (hoje o mesmo da v80)
+  dominio: 'https://hub.aloud.com.br',                  // domínio personalizado do Pages (branch main)
+  gtm: 'GTM-56D2T4ST',                                    // GTM do aloud.com.br (o mesmo da MGM e do Professor Alouder)
   robots: 'noindex, nofollow',                            // TODO: liberar indexação? (MGM/Professor usam noindex)
-  ac: { u: '105', f: '105' },                             // TODO: form do AC da OFAN (provisório: o 105 da v80)
+  // Form do ActiveCampaign da OFAN. TODO: preencher FORM_ID e rodar o build.
+  // Vazio = o form valida, mas NÃO envia ao AC (console.warn + mensagem de erro de envio).
+  // FORM_U = parâmetro "u" do AC; vazio = igual ao FORM_ID (como nos forms 113/116/117/118).
+  ac: { FORM_ID: '', FORM_U: '' },
   termos: 'https://matheuswerner.com.br/termos-de-uso/',
   privacidade: 'https://matheuswerner.com.br/politicas-de-privacidade/',
   // Vídeo do manifesto (YouTube id ou URL .mp4). Vazio = placeholder do Figma. TODO: corte de 35 s (onda 1, 15/12).
   videoManifesto: '',
-  // Histórias: video = id do YouTube, foto = arquivo em pc-lpm-an27v1/img (sem hash). Vazios = placeholder do Figma.
+  // Histórias: video = id do YouTube, foto = arquivo em pc-lpm-ofan27v1/img (sem hash). Vazios = placeholder do Figma.
   // TODO: autorização das histórias (Filipe). A v80 já usa vídeos destes alunos (ids em v80/index.html, data-yt).
   historias: [
     { nome: 'Christian', k: 'Carreira', t: 'Ele conquistou o emprego dos sonhos', video: '', foto: '' },
@@ -45,10 +48,10 @@ const CONFIG = {
 };
 
 const PAGES = [
-  { slug: 'pc-lpm-an27v1', modelo: 'A', continua: true },
-  { slug: 'pc-lpm-an27v2', modelo: 'B', continua: true },
-  { slug: 'pc-lpm-an27v3', modelo: 'A', continua: false },
-  { slug: 'pc-lpm-an27v4', modelo: 'B', continua: false },
+  { slug: 'pc-lpm-ofan27v1', modelo: 'A', continua: true },
+  { slug: 'pc-lpm-ofan27v2', modelo: 'B', continua: true },
+  { slug: 'pc-lpm-ofan27v3', modelo: 'A', continua: false },
+  { slug: 'pc-lpm-ofan27v4', modelo: 'B', continua: false },
 ];
 
 /* ======================= utilidades ======================= */
@@ -140,8 +143,13 @@ function Formulario({ id, usados }) {
       <div class="pm__cap${extra}">${input}</div>
       <p class="pm__err" id="${id}-${nome}-err" aria-live="polite" hidden></p>
     </div>`;
-  return `<form class="pm" id="pre-matricula" method="POST" action="https://aloud.activehosted.com/proc.php" novalidate aria-label="Pré-matrícula">
-    <input type="hidden" name="u" value="${CONFIG.ac.u}"><input type="hidden" name="f" value="${CONFIG.ac.f}"><input type="hidden" name="s"><input type="hidden" name="c" value="0"><input type="hidden" name="m" value="0"><input type="hidden" name="act" value="sub"><input type="hidden" name="v" value="2">
+  const formId = String(CONFIG.ac.FORM_ID || '').trim();
+  const formU = String(CONFIG.ac.FORM_U || '').trim() || formId;
+  const abre = formId
+    ? `<form class="pm" id="pre-matricula" method="POST" action="https://aloud.activehosted.com/proc.php" novalidate aria-label="Pré-matrícula">
+    <input type="hidden" name="u" value="${esc(formU)}"><input type="hidden" name="f" value="${esc(formId)}">`
+    : `<form class="pm" id="pre-matricula" method="POST" novalidate aria-label="Pré-matrícula" data-sem-form-ac>`;
+  return `${abre}<input type="hidden" name="s"><input type="hidden" name="c" value="0"><input type="hidden" name="m" value="0"><input type="hidden" name="act" value="sub"><input type="hidden" name="v" value="2">
     <div class="pm__campos">
     ${f('nome', 'Nome', `<input id="${id}-nome" name="fullname" type="text" autocomplete="name" autocapitalize="words" placeholder="Como você quer ser chamado" required data-v="nome" aria-describedby="${id}-nome-err">`)}
     ${f('email', 'E-mail', `<input id="${id}-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="seuemail@email.com" required data-v="email" aria-describedby="${id}-email-err">`)}

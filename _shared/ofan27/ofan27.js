@@ -42,7 +42,8 @@
     email: 'Confira o e-mail: ex. seuemail@email.com.',
     tel: 'Faltam dígitos: use DDD + 9 números.',
     telInvalido: 'Confira o número: use DDD + celular com 9.',
-    rede: 'Sem conexão com a internet. Confira e tente de novo.'
+    rede: 'Sem conexão com a internet. Confira e tente de novo.',
+    envio: 'Não foi possível enviar agora. Tente de novo em instantes.'
   };
   var RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -99,6 +100,13 @@
       if (primeiro) { e.preventDefault(); primeiro.focus(); return; }
       if (btn.getAttribute('aria-busy') === 'true') { e.preventDefault(); return; }
       if (navigator.onLine === false) { e.preventDefault(); aviso.textContent = MSG.rede; aviso.hidden = false; return; }
+      // sem form do AC configurado (CONFIG.ac.FORM_ID vazio no build): não envia a lugar nenhum
+      if (form.hasAttribute('data-sem-form-ac')) {
+        e.preventDefault();
+        console.warn('OFAN27: form AC não configurado');
+        aviso.textContent = MSG.envio; aviso.hidden = false;
+        return;
+      }
       aviso.hidden = true;
       // telefone em E.164 + campos extras do AC (41 = número sem DDI, 42 = país, 43 = DDI)
       var d = tel.value.replace(/\D/g, '');
@@ -110,7 +118,7 @@
       btn.setAttribute('aria-busy', 'true');
       btnTxt.textContent = 'Enviando…';
       // envio nativo (POST do navegador ao AC); se nada acontecer em 15 s, libera o botão de novo
-      setTimeout(function () { reset(); aviso.textContent = 'Não foi possível enviar. Confira a internet e tente de novo.'; aviso.hidden = false; }, 15000);
+      setTimeout(function () { reset(); aviso.textContent = MSG.envio; aviso.hidden = false; }, 15000);
     });
     function reset() { btn.removeAttribute('aria-busy'); btnTxt.textContent = btn.getAttribute('data-txt'); }
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) reset(); });

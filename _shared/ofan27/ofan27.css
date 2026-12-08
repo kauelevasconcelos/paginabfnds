@@ -1,5 +1,5 @@
 /* =====================================================================
-   OFAN 27 · LPs da Oferta de Ano Novo (pc-lpm-an27v1 … v4)
+   OFAN 27 · LPs da Oferta de Ano Novo (pc-lpm-ofan27v1 … v4)
    Fonte única do CSS das 4 páginas. NÃO edite o CSS dentro dos index.html:
    mude este arquivo e rode `node scripts/build-ofan27.js`.
    fl(MIN,MAX) é expandido pelo build em clamp(): MIN em 390px de largura, MAX a partir de 1440px.
