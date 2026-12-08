@@ -191,13 +191,12 @@ function Hero({ modelo, continua, usados }) {
       ${btn({ cls: 'hero__cta' })}`;
   return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}${!continua && modelo === 'A' ? ' hero--fx' : ''}" id="topo" aria-labelledby="h1">
   <span class="hero__fita" aria-hidden="true">O DOBRO O DOBRO O DOBRO</span>
-  <span class="hero__2x" aria-hidden="true">2×</span>
   <div class="hero__in wrap">
     <div class="hero__txt">
       <h1 class="hero__h1" id="h1"><span class="ln">A Aloud te</span><span class="ln">dá o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>
       ${modelo === 'A' ? txtA : txtB}
     </div>
-    <div class="hero__foto"><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high"></div>
+    <div class="hero__foto"><span class="hero__2x" aria-hidden="true">2×</span><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high"></div>
     <div class="hero__card">${Formulario({ id: 'pm', usados })}</div>
   </div>
 </section>`;

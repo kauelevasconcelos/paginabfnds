@@ -487,6 +487,14 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   (`mock-form`, `mock-conversa`, `mock-ipad`, AVIF + WebP, `loading="lazy"`), centralizadas na timeline do celular (220px, iPad 300px).
   Páginas com faixa (v2, v3, v4) fazem preload da Switzer 700. O `svgClean` remove ``: com CRLF no checkout, os `<symbol>` do
   sprite saíam com `</svg>` sobrando e as setas de "Como entrar" não apareciam (bug que já estava no ar).
+- **Desvios intencionais do Figma na hero (pedidos da design, Renata, 08/12/2026; não reverter nas comparações):**
+  - Desktop (≥1024px), nas 4: o card do formulário tem a altura da coluna de texto (topo no topo do H1, base na base do último
+    item da coluna). Feito pelo layout: `.hero__in` com `flex-wrap:wrap`, `align-content:center` e `align-items:stretch`, card com
+    o mesmo `top` da coluna. A sobra dentro do card é dividida por pesos (padding de cima 1, vãos entre os campos 2, acima/abaixo
+    do botão 2, padding de baixo 0,6); fontes e campos iguais ao Figma. O Figma (`2107:1228` etc.) ainda mostra o card menor.
+  - Mobile e tablet (<1024px): o "2×" vazado fica dentro do `.hero__foto`, atrás do Matheus e recortado pelo bloco da foto
+    (antes aparecia como um "×" solto atrás do título). Não existe frame mobile no Figma: a posição é decisão da design. No
+    desktop o `.hero__foto` cobre a hero inteira, então lá o 2× não mudou de lugar.
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e

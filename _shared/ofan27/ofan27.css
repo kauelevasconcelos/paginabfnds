@@ -165,7 +165,9 @@ b,strong{font-weight:700}
 .hero{position:relative;overflow:hidden;background:var(--cor-superficie-base);color:var(--cor-branco);padding:96px 0 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:17px;background:var(--cor-acento-ciano);z-index:3}
 .hero__2x,.hero__fita{position:absolute;pointer-events:none;user-select:none;font-weight:800;color:transparent;white-space:nowrap;z-index:0}
-.hero__2x{left:50%;top:clamp(120px,40vw,300px);transform:translate(-50%,-50%);font-size:fl(260,600);line-height:1.128;letter-spacing:-.04em;opacity:.14;-webkit-text-stroke:3px var(--cor-acento-ciano)}
+/* 2× fica dentro do .hero__foto, atrás do Matheus (no celular, recortado pelo bloco da foto; decisão da design, 08/12/2026,
+   sem frame mobile no Figma). Traço e opacidade iguais aos do desktop */
+.hero__2x{left:50%;top:min(35vw,183px);transform:translate(-50%,-50%);font-size:min(98vw,470px);line-height:1.128;letter-spacing:-.04em;opacity:.1;-webkit-text-stroke:4px var(--cor-acento-ciano)}
 .hero__fita{display:none;left:-59px;font-size:200px;line-height:300px;letter-spacing:-8px;-webkit-text-stroke:2px rgba(255,255,255,.12)}
 .hero__in{position:relative;display:flex;flex-direction:column;z-index:2}
 .hero__txt{order:1;position:relative;z-index:2;display:flex;flex-direction:column;gap:20px}
@@ -206,20 +208,29 @@ b,strong{font-weight:700}
   .hero{padding:0;min-height:953px}
   .hero__2x{top:426.5px;font-size:600px;line-height:676.667px;letter-spacing:-24px;opacity:.1;-webkit-text-stroke:4px var(--cor-acento-ciano)}
   .hero__fita{display:block;top:691px}
-  .hero__in{position:static;flex-direction:row;justify-content:space-between;align-items:center;min-height:953px}
+  /* card do form com a mesma altura da coluna de texto (pedido da design, 08/12/2026; desvio intencional do Figma):
+     a linha quebra (wrap) e é centralizada com align-content, então a coluna de texto fica onde estava e o card estica */
+  .hero__in{position:static;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-content:center;align-items:stretch;min-height:953px}
   .hero__txt{order:0;gap:24px;width:509px;max-width:none;top:35.5px}
   .hero--b .hero__txt{top:35.5px}
   .hero__foto{position:absolute;inset:0;height:auto;margin:0;z-index:1;overflow:visible}
   .hero__foto img{left:calc(50% - 18px);top:76px;width:min(1136px,59.2vw);transform:translateX(-50%)}
   .hero__foto::after{inset:auto 0 0 0;height:181px;background:linear-gradient(rgba(20,20,20,0) 25%,rgba(20,20,20,.34) 50%,rgba(20,20,20,.67) 74%,rgba(20,20,20,.85) 90%,rgba(20,20,20,.88))}
   .hero--unica .hero__foto::before{display:none}
-  .hero__card,.hero--unica .hero__card{order:0;width:413px;max-width:none;margin:0;align-self:center;top:56px}
-  .hero--b .hero__card{top:62px}
+  .hero__card,.hero--unica .hero__card{order:0;width:413px;max-width:none;margin:0;align-self:stretch;top:35.5px;display:flex;flex-direction:column}
+  .hero--b .hero__card{top:35.5px}
+  /* a altura extra do card é dividida por pesos: padding de cima 1, entre os campos 2 (1 por vão), acima e abaixo do botão 2
+     (1 cada) e padding de baixo .6. Fontes e campos não mudam */
+  .hero__card .pm{flex:1 1 auto;display:flex;flex-direction:column}
+  .hero__card .pm::before{content:"";flex:1 1 0}
+  .hero__card .pm::after{content:"";flex:.6 1 0}
+  .hero__card .pm__campos{flex:2 1 auto;justify-content:space-between}
+  .hero__card .pm__acao{flex:2 1 auto;display:flex;flex-direction:column;justify-content:center}
   /* A dobra única com a faixa (Figma 2107:1228): o frame segue com 1036px, então a dobra perde os 44px da faixa e o
      conteúdo fica na mesma altura da página de antes */
   .hero--fx,.hero--fx .hero__in{min-height:909px}
   .hero--fx .hero__txt{top:13.5px}
-  .hero--fx .hero__card{top:34px}
+  .hero--fx .hero__card{top:13.5px}
   .hero--fx .hero__foto img{top:32px}
   .hero--fx .hero__2x{top:382.5px}
   .hero--fx .hero__fita{top:647px}
