@@ -460,6 +460,13 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Domínio `hub.aloud.com.br`**: domínio personalizado do projeto Pages `paginabfnds-v1` (CNAME `hub` → `paginabfnds-v1.pages.dev`,
   branch `main`), sem Worker. Como é o Pages inteiro, **todo o repositório publicado abre também em `hub.`** (ex.: `/v80/`),
   com as mesmas regras do `functions/_middleware.js`. Canonical, `og:url` e `og:image` apontam para `hub.` (`CONFIG.dominio`).
+- **Rocket Loader da zona aloud.com.br reescreve os scripts no `hub.`** (`type="…-text/javascript"`, adia o dataLayer e o GTM).
+  Os 3 scripts das páginas têm `data-cfasync="false"` (no build) para ele ignorá-los. A zona também injeta o Zaraz
+  (`/cdn-cgi/zaraz`), `/cdn-cgi/challenge-platform` e troca o `mailto:` do rodapé pelo Email Obfuscation.
+- Lighthouse mobile em 08/12/2026 (GTM, pixels e Zaraz bloqueados): desempenho 90/91/93/96 (v1–v4), acessibilidade 100,
+  boas práticas 82 (só avisos do `challenge-platform` da zona), SEO 61 (`noindex` + `robots.txt` do `hub.` inválido, ver abaixo).
+- A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R, sem noindex) e o
+  `/robots.txt` é o gerenciado da Cloudflare seguido do HTML desse `index.html` (o repositório não tem `robots.txt`). Não alterados.
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e
