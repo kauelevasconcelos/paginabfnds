@@ -5,6 +5,22 @@
   root.classList.remove('no-js');
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Zodiak depois do load (ou na 1ª rolagem), fora do caminho do LCP ---------- */
+  var Z = window.OFAN_ZODIAK;
+  if (Z && doc.fonts && 'FontFace' in window) {
+    var zFeito = false;
+    var carregarZodiak = function () {
+      if (zFeito) return; zFeito = true;
+      Z.forEach(function (z) {
+        var f = new FontFace('Zodiak', 'url(' + z[1] + ') format("woff2")', { weight: String(z[0]), style: 'normal', display: 'swap' });
+        doc.fonts.add(f); f.load().catch(function () {});
+      });
+    };
+    if (doc.readyState === 'complete') setTimeout(carregarZodiak, 0);
+    else window.addEventListener('load', function () { setTimeout(carregarZodiak, 0); });
+    window.addEventListener('scroll', carregarZodiak, { once: true, passive: true });
+  }
+
   /* ---------- UTMs para o ActiveCampaign (mesma lógica da v136/v137: campos 281-293 e 357-370) ---------- */
   var CONJUNTOS_UTM = [
     { source: 281, medium: 283, campaign: 282, content: 285, term: 284, paginaCaptura: 293 },
@@ -194,7 +210,8 @@
       [].forEach.call(pontos.children, function (p, j) { p.setAttribute('aria-current', j === melhor ? 'true' : 'false'); });
     }
     trilho.addEventListener('scroll', function () { requestAnimationFrame(marcar); }, { passive: true });
-    marcar();
+    // 1ª marcação depois do primeiro frame: medir offsetLeft na carga forçaria um layout antes da 1ª pintura
+    requestAnimationFrame(function () { setTimeout(marcar, 0); });
   });
 
   /* ---------- CTA fixo (páginas contínuas, celular): aparece depois da hero; some com o form ou o fechamento à vista ---------- */

@@ -65,9 +65,9 @@
 @font-face{font-family:'Switzer';src:url(@F:switzer-600) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url(@F:switzer-700) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url(@F:switzer-800) format('woff2');font-weight:800 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Zodiak';src:url(@F:zodiak-400) format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Zodiak';src:url(@F:zodiak-700) format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'Zodiak';src:url(@F:zodiak-800) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+
+/* Zodiak (serifada, só abaixo da dobra) NÃO tem @font-face aqui: o ofan27.js a carrega depois do load (window.OFAN_ZODIAK,
+   gerado pelo build só nas páginas contínuas), para não disputar banda com a foto e as fontes da 1ª dobra (LCP). */
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
@@ -96,6 +96,8 @@ b,strong{font-weight:700}
 .ciano{background:var(--cor-acento-ciano);color:var(--cor-superficie-base);--grade:var(--grade-ciano)}
 .grade{background-image:linear-gradient(to right,var(--grade) 1px,transparent 1px),linear-gradient(to bottom,var(--grade) 1px,transparent 1px);background-size:64px 64px;background-position:calc(50% + 64px) 32px}
 .sec>.wrap{position:relative;z-index:1}
+/* seções abaixo da dobra: o navegador só calcula estilo/layout/pintura quando chegam perto da tela (reduz o atraso do LCP) */
+.sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
 
 /* ---------- Tipografia ---------- */
 .h2{font-weight:800;text-transform:uppercase;font-size:fl(32,72);line-height:1.111;letter-spacing:-.03em}

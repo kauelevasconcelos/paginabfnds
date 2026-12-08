@@ -463,10 +463,16 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Rocket Loader da zona aloud.com.br reescreve os scripts no `hub.`** (`type="…-text/javascript"`, adia o dataLayer e o GTM).
   Os 3 scripts das páginas têm `data-cfasync="false"` (no build) para ele ignorá-los. A zona também injeta o Zaraz
   (`/cdn-cgi/zaraz`), `/cdn-cgi/challenge-platform` e troca o `mailto:` do rodapé pelo Email Obfuscation.
-- Lighthouse mobile em 08/12/2026 (GTM, pixels e Zaraz bloqueados): desempenho 90/91/93/96 (v1–v4), acessibilidade 100,
-  boas práticas 82 (só avisos do `challenge-platform` da zona), SEO 61 (`noindex` + `robots.txt` do `hub.` inválido, ver abaixo).
-- A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R, sem noindex) e o
-  `/robots.txt` é o gerenciado da Cloudflare seguido do HTML desse `index.html` (o repositório não tem `robots.txt`). Não alterados.
+- **Indexação do `hub.`:** `_headers` manda `X-Robots-Tag: noindex` em `https://hub.aloud.com.br/*` (só nesse host; o pages.dev
+  e o cronogramadosfluentes não recebem). O `robots.txt` da raiz do repositório (regras do robots.txt do WordPress do
+  cronogramadosfluentes em 08/12/2026 + `Disallow: /pc-lpm-ofan27`; tirar essa linha ao liberar a indexação) é servido no `hub.`,
+  no pages.dev e nos previews; no `hub.` a Cloudflare põe o bloco gerenciado dela antes. O cronogramadosfluentes.com.br continua
+  com o robots.txt do WordPress (nenhuma rota de Worker cobre `/robots.txt`).
+- **Desempenho (08/12/2026):** a Zodiak não tem `@font-face` no CSS: o `ofan27.js` a carrega depois do `load` (ou na 1ª rolagem)
+  a partir de `window.OFAN_ZODIAK` (só nas contínuas); as `.sec` têm `content-visibility:auto` (por isso capturas de página
+  inteira mostram seções em branco abaixo da dobra); o e-mail do rodapé fica entre `<!--email_off-->` para a zona não injetar o
+  `email-decode.min.js`. O que mais pesa no `hub.` é injetado pela zona: `challenge-platform` (~370 ms de CPU) e o beacon do
+  Web Analytics. A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R).
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e

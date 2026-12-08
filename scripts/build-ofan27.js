@@ -188,7 +188,7 @@ function Hero({ modelo, continua, usados }) {
       <h1 class="hero__h1" id="h1"><span class="ln">A Aloud te</span><span class="ln">dá o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>
       ${modelo === 'A' ? txtA : txtB}
     </div>
-    <div class="hero__foto"><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high" decoding="async"></div>
+    <div class="hero__foto"><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high"></div>
     <div class="hero__card">${Formulario({ id: 'pm', usados })}</div>
   </div>
 </section>`;
@@ -431,7 +431,7 @@ function Rodape() {
   return `<footer class="rod">
   <div class="wrap">
     ${svgInline('logo-rodape', 'rod__logo', 'Aloud')}
-    <p class="rod__dados"><span>Aloud Idiomas LTDA | © Copyright 2026</span><span> · CNPJ: 53.424.357/0001-63</span><span> | WhatsApp: <a href="https://wa.me/554137971035" rel="noopener">(41) 3797-1035</a></span><span> | <a href="mailto:suporte@aloud.com.br">suporte@aloud.com.br</a></span></p>
+    <p class="rod__dados"><span>Aloud Idiomas LTDA | © Copyright 2026</span><span> · CNPJ: 53.424.357/0001-63</span><span> | WhatsApp: <a href="https://wa.me/554137971035" rel="noopener">(41) 3797-1035</a></span><span> | <!--email_off--><a href="mailto:suporte@aloud.com.br">suporte@aloud.com.br</a><!--/email_off--></span></p>
     <p class="rod__links"><a href="${CONFIG.termos}" target="_blank" rel="noopener">Termos de uso</a> e <a href="${CONFIG.privacidade}" target="_blank" rel="noopener">políticas de privacidade</a></p>
   </div>
 </footer>`;
@@ -510,7 +510,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
-<script data-cfasync="false">${js}</script>
+<script data-cfasync="false">${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
 </body>
 </html>
 `;

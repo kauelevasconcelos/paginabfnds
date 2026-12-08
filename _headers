@@ -74,3 +74,6 @@
   Cache-Control: public, max-age=31536000, immutable
 /pc-lpm-ofan27v1/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# hub.aloud.com.br: nada do site é indexado por este domínio (vale para todo caminho; o pages.dev e o cronogramadosfluentes não são afetados)
+https://hub.aloud.com.br/*
+  X-Robots-Tag: noindex

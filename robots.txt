@@ -1,0 +1,10 @@
+# robots.txt do projeto Pages paginabfnds-v1 (hub.aloud.com.br, paginabfnds-v1.pages.dev e previews).
+# NÃO vale para o cronogramadosfluentes.com.br: lá o /robots.txt é o do WordPress (as rotas dos Workers não cobrem esse caminho).
+# Regras iguais às do robots.txt do cronogramadosfluentes.com.br em 08/12/2026, mais o bloqueio das LPs OFAN 27.
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+# LPs OFAN 27 (hoje com noindex): tirar esta linha quando a indexação for liberada
+Disallow: /pc-lpm-ofan27
+
+Sitemap: https://cronogramadosfluentes.com.br/wp-sitemap.xml
