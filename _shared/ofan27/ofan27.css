@@ -74,7 +74,11 @@
 
 /* ---------- Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+/* sem scroll-padding fixo: o destino dos CTAs é o card (#pre-matricula), com scroll-margin-top = header fixo + 16px
+   (o JS recalcula pela altura real do header; os valores abaixo valem sem JS) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+#pre-matricula{scroll-margin-top:80px}
+@media(min-width:1024px){#pre-matricula{scroll-margin-top:108px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 body{margin:0;background:var(--cor-superficie-base);color:var(--cor-branco);font-family:var(--f-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 @supports(overflow:clip){body{overflow-x:clip}}
@@ -100,7 +104,8 @@ b,strong{font-weight:700}
 .grade{background-image:linear-gradient(to right,var(--grade) 1px,transparent 1px),linear-gradient(to bottom,var(--grade) 1px,transparent 1px);background-size:64px 64px;background-position:calc(50% + 64px) 32px}
 .sec>.wrap{position:relative;z-index:1}
 /* seções abaixo da dobra: o navegador só calcula estilo/layout/pintura quando chegam perto da tela (reduz o atraso do LCP) */
-.sec{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* .sec SEM content-visibility (08/12/2026): as seções não renderizadas trocavam a altura provisória pela real no meio da
+   rolagem dos CTAs (até ~1000px no WebKit/Firefox), o alvo saía do lugar e aparecia um bloco escuro. Não volte a usar */
 
 /* ---------- Tipografia ---------- */
 .h2{font-weight:800;text-transform:uppercase;font-size:fl(32,72);line-height:1.111;letter-spacing:-.03em}
@@ -141,6 +146,11 @@ b,strong{font-weight:700}
 .hdr-s{position:sticky;top:0;z-index:50;height:0}
 .hdr{position:absolute;left:0;right:0;top:12px;margin-inline:auto;width:min(var(--conteudo),100% - 2*var(--gutter) - var(--safe-l) - var(--safe-r));height:var(--altura-header);display:flex;align-items:center;gap:16px;padding:0 var(--espaco-20);border:var(--borda-fina) solid var(--cor-borda-separador);border-radius:var(--raio-pilula);background:var(--cor-superficie-vidro);-webkit-backdrop-filter:blur(calc(var(--vidro-desfoque)/2));backdrop-filter:blur(calc(var(--vidro-desfoque)/2));color:var(--cor-branco)}
 @media(min-width:1024px){.hdr{top:36px}.hdr-s--fx .hdr{top:24px}}
+/* sobre as seções claras e a ciano (classe .hdr--claro pelo JS): vidro escuro mais denso. Com .7 sobre o #f5f5f5 o header
+   virava um cinza chapado (#5d5d5d) e o desfoque de um fundo liso não aparece. Sobre a hero e as escuras: Figma 2104:129 */
+.hdr{transition:background-color .25s,border-color .25s,box-shadow .25s}
+.hdr.hdr--claro{background:rgba(20,20,20,.86);border-color:rgba(255,255,255,.14);box-shadow:0 8px 24px rgba(20,20,20,.18);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.hdr{background:rgba(28,28,28,.94)}.hdr.hdr--claro{background:rgba(20,20,20,.95)}}
 .hdr__marca{display:flex;align-items:center;gap:16px;text-decoration:none;flex:0 1 auto;min-width:0}
 .hdr__aloud{width:91.2px;height:28px;flex:none}
 .hdr__sep{width:1px;height:30px;background:var(--cor-branco);flex:none}
@@ -165,7 +175,7 @@ b,strong{font-weight:700}
 @media(max-width:359px){.hdr__ofan,.hdr__sep{display:none}}
 
 /* ---------- Hero (dobra 1) ---------- */
-.hero{position:relative;overflow:hidden;background:var(--cor-superficie-base);color:var(--cor-branco);padding:96px 0 0}
+.hero{position:relative;overflow:hidden;overflow:clip;contain:paint;background:var(--cor-superficie-base);color:var(--cor-branco);padding:96px 0 0}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:17px;background:var(--cor-acento-ciano);z-index:3}
 .hero__2x,.hero__fita{position:absolute;pointer-events:none;user-select:none;font-weight:800;color:transparent;white-space:nowrap;z-index:0}
 /* 2× fica dentro do .hero__foto, atrás do Matheus (no celular, recortado pelo bloco da foto; decisão da design, 08/12/2026,

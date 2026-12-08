@@ -474,8 +474,8 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   no pages.dev e nos previews; no `hub.` a Cloudflare põe o bloco gerenciado dela antes. O cronogramadosfluentes.com.br continua
   com o robots.txt do WordPress (nenhuma rota de Worker cobre `/robots.txt`).
 - **Desempenho (08/12/2026):** a Zodiak não tem `@font-face` no CSS: o `ofan27.js` a carrega depois do `load` (ou na 1ª rolagem)
-  a partir de `window.OFAN_ZODIAK` (só nas contínuas); as `.sec` têm `content-visibility:auto` (por isso capturas de página
-  inteira mostram seções em branco abaixo da dobra); o e-mail do rodapé fica entre `<!--email_off-->` para a zona não injetar o
+  a partir de `window.OFAN_ZODIAK` (só nas contínuas); as `.sec` **não** têm mais `content-visibility` (retirado em 08/12/2026, ver
+  "Rolagem dos CTAs"); o e-mail do rodapé fica entre `<!--email_off-->` para a zona não injetar o
   `email-decode.min.js`. O que mais pesa no `hub.` é injetado pela zona: `challenge-platform` (~370 ms de CPU) e o beacon do
   Web Analytics. A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R).
 - **Fontes com subconjunto** (08/12/2026, `subset-font`/harfbuzz, recursos OpenType mantidos): só U+0020–007E, U+00A0–00FF,
@@ -506,6 +506,22 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Fallback da Zodiak:** `@font-face` `'Zodiak Fallback'` = Georgia local com `size-adjust`/`ascent-override`/`descent-override`
   medidos da Zodiak, então o texto quebra nas mesmas linhas antes e depois de ela carregar (0 blocos com altura diferente em
   1440px). No Android, sem Georgia, cai na serif do sistema.
+- **Rolagem dos CTAs para o formulário (corrigida em 08/12/2026; bug no Safari/Chrome, Windows e Mac):**
+  - Causas: (1) o JS usava `scrollIntoView({block:'center'})`, sem descontar o header fixo, e o `html` tinha `scroll-padding-top:88px`
+    fixo (não servia para a faixa do topo nem para o celular); (2) `content-visibility:auto` nas `.sec`: ao subir, as seções eram
+    renderizadas no caminho e trocavam a altura provisória (900px) pela real (até ~1000px de diferença no WebKit/Firefox), o alvo
+    saía do lugar e a seção ainda não pintada aparecia como um bloco escuro sob a hero; (3) header de vidro `rgba(28,28,28,.7)` sobre
+    o `#f5f5f5` = cinza chapado `#5d5d5d` (fundo liso não tem o que desfocar).
+  - Agora: todo `a[href="#pre-matricula"]` (header, seções, fechamento, CTA fixo do celular) rola até o topo do card com
+    `scrollIntoView({block:'start'})` e `scroll-margin-top` = posição + altura real do header + 16px (CSS sem JS: 80px / 108px).
+    No fim (`scrollend`, ou posição parada no Safari antigo) confere a posição e corrige sem animação; foco no Nome só no desktop
+    (`hover:hover` e `pointer:fine`), com `preventScroll`. Roda/toque/tecla no meio cancelam a correção e o foco. Com
+    `prefers-reduced-motion`, sem animação. A hero tem `overflow:clip` + `contain:paint` (a foto nunca passa da base).
+  - Header sobre `.sec.claro` e `.sec.ciano` (classe `.hdr--claro` pelo JS): `rgba(20,20,20,.86)` + `blur(16px) saturate(140%)`,
+    borda e sombra leves; sobre a hero e as escuras segue o Figma (`2104:129`, que não tem variante sobre fundo claro: a validar
+    com a design). Sem `backdrop-filter`: fundo quase opaco.
+  - No desktop o H1 fica ao lado do card e mais alto que ele: se o card ainda couber inteiro na tela, a rolagem para com o topo
+    do H1 16px abaixo do header (o card fica inteiro, mais abaixo); senão, com o card. Parar no card deixava o H1 sob o header.
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e

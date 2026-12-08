@@ -200,18 +200,91 @@
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) reset(); });
   });
 
-  /* ---------- Botões que levam ao formulário ---------- */
+  /* ---------- Botões que levam ao formulário ----------
+     Destino = topo do card (#pre-matricula), abaixo do header fixo: scroll-margin-top = posição + altura real do header + 16px
+     (serve com e sem a faixa do topo e no celular). Sem content-visibility nas seções, o alvo não muda durante a rolagem; mesmo
+     assim, se a página mudar de altura no caminho, o fim da rolagem confere a posição e corrige sem animação. Se a pessoa rolar
+     (roda, toque, teclado) no meio, nada é corrigido nem focado. */
+  var hdrEl = doc.querySelector('.hdr');
+  var desktop = window.matchMedia ? matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+  function margemHeader() { return hdrEl ? hdrEl.offsetTop + hdrEl.offsetHeight + 16 : 16; }
+  var rolagem = null, r0m = 0;
+  // a roda/toque interrompe a animação e o scrollend pode chegar antes do evento: por isso o fim espera 120ms antes de agir
+  var ultimaAcao = 0;
+  ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'].forEach(function (ev) {
+    window.addEventListener(ev, function (e) { if (ev === 'keydown' && (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ')) return; ultimaAcao = Date.now(); if (rolagem) rolagem.cancelada = true; }, { passive: true, capture: true });
+  });
   doc.addEventListener('click', function (e) {
     var a = e.target.closest('a[href="#pre-matricula"]');
     if (!a) return;
     var alvo = doc.getElementById('pre-matricula');
     if (!alvo) return;
     e.preventDefault();
-    alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'center' });
+    var m = margemHeader();
+    // no desktop o H1 fica ao lado do card (mais alto que ele): se ainda couber o card inteiro, para com o H1 abaixo do header
+    // (senão o H1 ficaria sob o header); se não couber, o card manda
+    var h1 = alvo.closest('.hero') && alvo.closest('.hero').querySelector('h1');
+    if (h1) {
+      var hr = h1.getBoundingClientRect(), ar = alvo.getBoundingClientRect();
+      var extra = ar.top - hr.top;
+      if (extra > 0 && hr.bottom > ar.top && m + extra + ar.height <= window.innerHeight) m += extra;
+    }
+    alvo.style.scrollMarginTop = m + 'px';
+    r0m = m;
+    if (rolagem) { rolagem.cancelada = true; clearTimeout(rolagem.t); window.removeEventListener('scrollend', rolagem.fim); }
+    var r = rolagem = { cancelada: false };
     var campo = alvo.querySelector('input[data-v]');
-    if (campo) setTimeout(function () { campo.focus({ preventScroll: true }); }, reduz ? 0 : 450);
+    r.inicio = Date.now();
+    r.fim = function () {
+      if (r !== rolagem || r.fechando) return;
+      r.fechando = true;
+      window.removeEventListener('scrollend', r.fim); clearTimeout(r.t);
+      setTimeout(function () {
+      if (r !== rolagem) return;
+      rolagem = null;
+      if (r.cancelada || ultimaAcao > r.inicio) return;
+      var dif = alvo.getBoundingClientRect().top - r0m;
+      if (Math.abs(dif) > 2) window.scrollBy({ top: dif, behavior: 'auto' });
+      if (campo && desktop.matches) campo.focus({ preventScroll: true });
+      }, 120);
+    };
+    // quanto a página vai andar (limitado ao fim da página): se nada, termina já (o scrollend não viria)
+    var maxY = doc.documentElement.scrollHeight - window.innerHeight;
+    var destino = Math.max(0, Math.min(maxY, window.pageYOffset + alvo.getBoundingClientRect().top - m));
+    var anda = Math.abs(destino - window.pageYOffset) >= 1;
+    alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
+    if (!anda) { r.t = setTimeout(r.fim, 0); }
+    else if ('onscrollend' in window && !reduz) {
+      window.addEventListener('scrollend', r.fim);
+      r.t = setTimeout(r.fim, 3000); // garantia, se o scrollend não vier
+    } else {
+      // sem scrollend (Safari < 26): espera a posição parar
+      var ult = -1, iguais = 0;
+      (function espera() {
+        if (r !== rolagem) return;
+        var y = window.pageYOffset;
+        if (y === ult) iguais++; else iguais = 0;
+        ult = y;
+        if (iguais >= 4 || reduz) r.fim(); else r.t = setTimeout(espera, 50);
+      })();
+    }
     if (history.replaceState) history.replaceState(null, '', '#pre-matricula');
   });
+
+  /* ---------- Header sobre seções claras (vidro escuro mais denso) ---------- */
+  if (hdrEl) {
+    var claras = doc.querySelectorAll('.sec.claro, .sec.ciano');
+    var pend = false;
+    var verHeader = function () {
+      pend = false;
+      var hr = hdrEl.getBoundingClientRect(), meio = hr.top + hr.height / 2, sobre = false;
+      for (var k = 0; k < claras.length; k++) { var cr = claras[k].getBoundingClientRect(); if (cr.top <= meio && cr.bottom >= meio) { sobre = true; break; } }
+      hdrEl.classList.toggle('hdr--claro', sobre);
+    };
+    window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(verHeader); } }, { passive: true });
+    window.addEventListener('resize', verHeader);
+    verHeader();
+  }
 
   /* ---------- FAQ (accordion acessível) ---------- */
   doc.querySelectorAll('.faq__btn').forEach(function (b) {
