@@ -59,7 +59,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </ul>
     </div>
     <div class="hero__foto"><img src="/pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp" srcset="/pc-lpm-ofan27v1/img/matheus-600-05e758e0.webp 600w, /pc-lpm-ofan27v1/img/matheus-900-12edc738.webp 900w, /pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp 1136w, /pc-lpm-ofan27v1/img/matheus-1600-76535e37.webp 1600w, /pc-lpm-ofan27v1/img/matheus-2160-c3f37ce0.webp 2160w" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high"></div>
-    <div class="hero__card"><form class="pm" id="pre-matricula" method="POST" novalidate aria-label="Pré-matrícula" data-sem-form-ac><input type="hidden" name="s"><input type="hidden" name="c" value="0"><input type="hidden" name="m" value="0"><input type="hidden" name="act" value="sub"><input type="hidden" name="v" value="2">
+    <div class="hero__card"><form class="pm" id="pre-matricula" method="POST" action="https://aloud.activehosted.com/proc.php" novalidate aria-label="Pré-matrícula" data-ac-jsonp>
+    <input type="hidden" name="u" value="6B1851939CEBA"><input type="hidden" name="f" value="119"><input type="hidden" name="or" value="f721b188-2d82-4473-9aba-b0da1639369e"><input type="hidden" name="s"><input type="hidden" name="c" value="0"><input type="hidden" name="m" value="0"><input type="hidden" name="act" value="sub"><input type="hidden" name="v" value="2">
     <div class="pm__campos">
     <div class="pm__f">
       <label for="pm-nome">Nome</label>
@@ -93,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.83333 10.25L8.66667 13L14.1667 7.33333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></svg></symbol><symbol id="i-check-b" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.8 10.3L8.7 13L14.2 7.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></svg></symbol><symbol id="i-icone-garantia" viewBox="0 0 32 32" fill="none"><path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#00FFFF" fill-opacity="0.3"/><path d="M16 7L23 9.8V14.8C23 19.3 20 22.9 16 24.6C12 22.9 9 19.3 9 14.8V9.8L16 7Z" stroke-width="1.8" stroke-linejoin="round" stroke="#141414"/><path d="M12.8 16L15.1 18.3L19.5 13.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></svg></symbol></defs></svg>
-<script data-cfasync="false">(function () {
+<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v3","campaignId":""};(function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   root.classList.remove('no-js');
@@ -217,9 +218,67 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       hidden(form, 'field[43]').value = '55';
       preencherUtms();
       btn.setAttribute('aria-busy', 'true');
-      btnTxt.textContent = 'Enviando…';
+      btnTxt.textContent = 'Enviando…';
+      if (form.hasAttribute('data-ac-jsonp') && window.fetch && window.FormData) {
+        e.preventDefault();
+        enviarAc(form, d);
+        return;
+      }
       setTimeout(function () { reset(); aviso.textContent = MSG.envio; aviso.hidden = false; }, 15000);
     });
+    /* Envio ao AC como o embed oficial (proc.php?jsonp=true). A resposta traz um trecho de JS do AC: ele NÃO é
+       executado, só lido. "_show_thank_you(" = sucesso; "_show_error(" = erro (a mensagem do AC aparece no form).
+       O evento de lead só é empurrado no sucesso; clique, validação e erros não geram evento. */
+    function enviarAc(form, digitos) {
+      var cfg = window.OFAN_FORM || {};
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch('https://aloud.activehosted.com/proc.php?jsonp=true', {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        credentials: 'omit', signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        clearTimeout(timer);
+        var js = String((data && data.js) || '');
+        if (js.indexOf('_show_thank_you(') >= 0) return sucesso(form, digitos, cfg);
+        var m = js.match(/_show_error\(\s*(['"])[^'"]*\1\s*,\s*(['"])((?:\\.|(?!\2)[\s\S])*)\2/);
+        var txt = m ? m[3].replace(/\\(.)/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+        falha(txt || MSG.envio, 'ac', js.slice(0, 300));
+      }).catch(function (err) {
+        clearTimeout(timer);
+        falha(navigator.onLine === false ? MSG.rede : MSG.envio, 'rede', String((err && err.message) || err));
+      });
+    }
+    function sucesso(form, digitos, cfg) {
+      var email = form.querySelector('[data-v="email"]').value.trim().toLowerCase();
+      var utm = {}, q = new URLSearchParams(location.search), destino = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = q.get(k);
+        if (v) { utm[k] = v; destino.set(k, v); }
+      });
+      try {
+        sessionStorage.setItem('aloud_funnel_v1', JSON.stringify({
+          ts: Date.now(), email: email, phone: '+55' + digitos, country_iso: 'BR',
+          campaign_id: cfg.campaignId || undefined, utm: utm
+        }));
+      } catch (x) {}
+      var url = (cfg.obrigado || '/') + (destino.toString() ? '?' + destino.toString() : '');
+      var foi = false;
+      function ir() { if (foi) return; foi = true; location.assign(url); }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
+        eventCallback: ir, eventTimeout: 2000
+      });
+      setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
+    }
+    function falha(msg, tipo, detalhe) {
+      reset();
+      aviso.textContent = msg; aviso.hidden = false;
+      try { console.warn('OFAN27: envio ao AC falhou (' + tipo + ')', detalhe); } catch (x) {}
+    }
     function reset() { btn.removeAttribute('aria-busy'); btnTxt.textContent = btn.getAttribute('data-txt'); }
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) reset(); });
   });

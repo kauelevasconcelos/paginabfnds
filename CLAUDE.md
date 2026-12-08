@@ -35,6 +35,7 @@ Telefone com intl-tel-input + máscara/validação por país (campos AC 41-43) e
 | BF26 V25, V26, V27 (`/pc-lpm-bf26v25/` … `v27/`) | 1 cada (`#116`) | 116 / 116 |
 | BF26 V25b, V26b, V27b (`/pc-lpm-bf26v25b/` … `v27b/`) | 1 cada (`#116`) | 116 / 116 |
 | Professor Alouder (`influencer.aloud.com.br`, pasta `professor-alouder/`) | 2 (`#118`, `#118-2`; @ do Instagram no field 304) | 118 / 118 |
+| OFAN 27 (`hub.aloud.com.br/pc-lpm-ofan27v1`…`v4`) | 1 cada (`#pre-matricula`; envio por `fetch`, ver "OFAN 27") | `6B1851939CEBA` / 119 |
 
 As BF26 (V4, V8, V11, V22–V24, V25–V27) usam o padrão próprio das BF26 (scripts da V4: campos 41–43 e UTMs
 281–285 + 293, sem os campos 357–370) e o mesmo form AC 116 das páginas no WordPress. Depois do envio, o
@@ -480,11 +481,27 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e
   `/pc-lpm-an27vN/*` para `/pc-lpm-ofan27vN/`.
-- **Form: ainda SEM form do AC** (`CONFIG.ac.FORM_ID` vazio). Assim o form valida os campos, mas não envia: `console.warn("OFAN27:
-  form AC não configurado")` + mensagem de erro de envio (o `<form>` sai sem `action` e com `data-sem-form-ac`). O form 105
-  da v80, usado no início, foi retirado para nenhum lead cair nele. Para ligar: preencher `FORM_ID` (e `FORM_U`, se o "u" for
-  outro) e rodar o build: POST nativo ao AC, campos 41–43, telefone E.164, UTMs 281–285 + 293 e 357–361 + 370 (padrão
-  v136/v137), BR +55 fixo (sem intl-tel-input). Depois, lead de teste com GTM/pixels bloqueados (regra acima).
+- **Form AC 119** (08/12/2026; `CONFIG.ac` do build). Campos iguais aos do 105 da v80: `fullname`, `email`, `phone` (E.164),
+  41–43, UTMs 281–285 + 293 e 357–361 + 370 (os campos personalizados são da conta, não do form: o embed do 119 só lista
+  nome, telefone e e-mail, igual ao do 105). Hidden `u` = `6B1851939CEBA` e `or` = `f721b188-…` copiados do embed oficial
+  (`https://aloud.activehosted.com/f/embed.php?id=119`).
+  - **Envio por `fetch` para `proc.php?jsonp=true`** (como o embed do AC), e não POST nativo como a v80: a resposta traz um
+    trecho de JS do AC que é só lido (`_show_thank_you(` = sucesso, `_show_error(` = erro, mensagem mostrada no form).
+    Sem `fetch`/JS, o form faz o POST nativo para o `proc.php`.
+  - **Evento `generate_lead`** (`form_id`, `page_version`, `oferta`) só depois da resposta de sucesso do AC; clique, campos
+    inválidos, erro do AC e erro de rede não geram evento. A v80 não tem evento próprio: o GTM dela (`GTM-P9ZJRS9R`) mede o
+    Lead pelo gatilho nativo de envio de formulário (dispara no envio, sem verificar validação). No container das OFAN,
+    usar o evento `generate_lead`, não o gatilho de envio de formulário (que dispararia no clique).
+  - Depois do sucesso: grava o lead em `sessionStorage` `aloud_funnel_v1` (e-mail, telefone, país, UTMs) e vai para
+    `/confirmacao-ofanv1/` só com as UTMs na URL (e-mail e telefone não vão na URL).
+  - Testado em 08/12/2026 com o AC simulado (sucesso, erro do AC, erro de rede, HTTP 500) e GTM/pixels bloqueados.
+- **Obrigado `https://hub.aloud.com.br/confirmacao-ofanv1/`** (pasta `confirmacao-ofanv1/`, HTML recebido pronto, sem
+  mudanças): pesquisa de qualificação (`survey-gate-normalized` da aloud-etl, `surveyId` `ppt-lpm-cdf-v1`) que lê o lead do
+  `sessionStorage` (ou de `?email=`/`?phone=`); sem lead, mostra "sessão expirada". GTM `GTM-P9ZJRS9R` (a regra
+  `lead_qualificado` dele exige "confirmacao" na URL e o evento `survey_completed`). Fonte Switzer do Fontshare (CDN).
+  TODO: `CAMPAIGN_ID` do build (vai no `conversion_data` da pesquisa) e conferir o `surveyId`.
+- **⚠️ O `GTM-56D2T4ST` está publicado vazio** (versão 1, 0 tags, conferido em 08/12/2026): as LPs não medem nada pelo GTM
+  até o container ser configurado.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
 - **TODOs (constante `CONFIG` do build):** `FORM_ID`, indexação, vídeo do manifesto e mídia das 5 histórias (placeholders do
   Figma; autorização das histórias pendente), sem exit pop-up.

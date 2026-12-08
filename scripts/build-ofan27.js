@@ -28,10 +28,16 @@ const CONFIG = {
   dominio: 'https://hub.aloud.com.br',                  // domínio personalizado do Pages (branch main)
   gtm: 'GTM-56D2T4ST',                                    // GTM do aloud.com.br (o mesmo da MGM e do Professor Alouder)
   robots: 'noindex, nofollow',                            // TODO: liberar indexação? (MGM/Professor usam noindex)
-  // Form do ActiveCampaign da OFAN. TODO: preencher FORM_ID e rodar o build.
-  // Vazio = o form valida, mas NÃO envia ao AC (console.warn + mensagem de erro de envio).
-  // FORM_U = parâmetro "u" do AC; vazio = igual ao FORM_ID (como nos forms 113/116/117/118).
-  ac: { FORM_ID: '', FORM_U: '' },
+  // Form do ActiveCampaign da OFAN (119, 08/12/2026). Vazio = o form valida, mas NÃO envia ao AC
+  // (console.warn + mensagem de erro de envio).
+  // FORM_U e FORM_OR = hidden "u" e "or" do embed oficial do form (https://aloud.activehosted.com/f/embed.php?id=119).
+  //   FORM_U vazio = igual ao FORM_ID (padrão das outras LPs com POST nativo); FORM_OR vazio = não envia.
+  // Envio: fetch para proc.php?jsonp=true (como o embed do AC); só depois da resposta de sucesso faz o push de
+  // LEAD_EVENT no dataLayer e vai para OBRIGADO. Sem JS, o form faz o POST nativo para o proc.php.
+  ac: { FORM_ID: '119', FORM_U: '6B1851939CEBA', FORM_OR: 'f721b188-2d82-4473-9aba-b0da1639369e' },
+  OBRIGADO: '/confirmacao-ofanv1/',   // página de obrigado (pasta confirmacao-ofanv1/, com a pesquisa de qualificação)
+  LEAD_EVENT: 'generate_lead',        // evento do dataLayer só no sucesso do AC (a v80 não tem evento próprio)
+  CAMPAIGN_ID: '',                    // TODO: campaign_id da pesquisa do obrigado (conversion_data); vazio = não envia
   termos: 'https://matheuswerner.com.br/termos-de-uso/',
   privacidade: 'https://matheuswerner.com.br/politicas-de-privacidade/',
   // Vídeo do manifesto (YouTube id ou URL .mp4). Vazio = placeholder do Figma. TODO: corte de 35 s (onda 1, 15/12).
@@ -145,9 +151,10 @@ function Formulario({ id, usados }) {
     </div>`;
   const formId = String(CONFIG.ac.FORM_ID || '').trim();
   const formU = String(CONFIG.ac.FORM_U || '').trim() || formId;
+  const formOr = String(CONFIG.ac.FORM_OR || '').trim();
   const abre = formId
-    ? `<form class="pm" id="pre-matricula" method="POST" action="https://aloud.activehosted.com/proc.php" novalidate aria-label="Pré-matrícula">
-    <input type="hidden" name="u" value="${esc(formU)}"><input type="hidden" name="f" value="${esc(formId)}">`
+    ? `<form class="pm" id="pre-matricula" method="POST" action="https://aloud.activehosted.com/proc.php" novalidate aria-label="Pré-matrícula" data-ac-jsonp>
+    <input type="hidden" name="u" value="${esc(formU)}"><input type="hidden" name="f" value="${esc(formId)}">${formOr ? `<input type="hidden" name="or" value="${esc(formOr)}">` : ''}`
     : `<form class="pm" id="pre-matricula" method="POST" novalidate aria-label="Pré-matrícula" data-sem-form-ac>`;
   return `${abre}<input type="hidden" name="s"><input type="hidden" name="c" value="0"><input type="hidden" name="m" value="0"><input type="hidden" name="act" value="sub"><input type="hidden" name="v" value="2">
     <div class="pm__campos">
@@ -510,7 +517,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
-<script data-cfasync="false">${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
+<script data-cfasync="false">window.OFAN_FORM=${JSON.stringify({ obrigado: CONFIG.OBRIGADO, evento: CONFIG.LEAD_EVENT, formId: String(CONFIG.ac.FORM_ID || ''), pagina: v, campaignId: CONFIG.CAMPAIGN_ID })};${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
 </body>
 </html>
 `;

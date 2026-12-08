@@ -133,9 +133,69 @@
       preencherUtms();
       btn.setAttribute('aria-busy', 'true');
       btnTxt.textContent = 'Enviando…';
-      // envio nativo (POST do navegador ao AC); se nada acontecer em 15 s, libera o botão de novo
+      if (form.hasAttribute('data-ac-jsonp') && window.fetch && window.FormData) {
+        e.preventDefault();
+        enviarAc(form, d);
+        return;
+      }
+      // sem fetch: envio nativo (POST do navegador ao AC); se nada acontecer em 15 s, libera o botão de novo
       setTimeout(function () { reset(); aviso.textContent = MSG.envio; aviso.hidden = false; }, 15000);
     });
+
+    /* Envio ao AC como o embed oficial (proc.php?jsonp=true). A resposta traz um trecho de JS do AC: ele NÃO é
+       executado, só lido. "_show_thank_you(" = sucesso; "_show_error(" = erro (a mensagem do AC aparece no form).
+       O evento de lead só é empurrado no sucesso; clique, validação e erros não geram evento. */
+    function enviarAc(form, digitos) {
+      var cfg = window.OFAN_FORM || {};
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+      fetch('https://aloud.activehosted.com/proc.php?jsonp=true', {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        credentials: 'omit', signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (data) {
+        clearTimeout(timer);
+        var js = String((data && data.js) || '');
+        if (js.indexOf('_show_thank_you(') >= 0) return sucesso(form, digitos, cfg);
+        var m = js.match(/_show_error\(\s*(['"])[^'"]*\1\s*,\s*(['"])((?:\\.|(?!\2)[\s\S])*)\2/);
+        var txt = m ? m[3].replace(/\\(.)/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+        falha(txt || MSG.envio, 'ac', js.slice(0, 300));
+      }).catch(function (err) {
+        clearTimeout(timer);
+        falha(navigator.onLine === false ? MSG.rede : MSG.envio, 'rede', String((err && err.message) || err));
+      });
+    }
+    function sucesso(form, digitos, cfg) {
+      var email = form.querySelector('[data-v="email"]').value.trim().toLowerCase();
+      // a pesquisa do obrigado lê o lead do sessionStorage (mesma origem): e-mail e telefone não vão na URL
+      var utm = {}, q = new URLSearchParams(location.search), destino = new URLSearchParams();
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = q.get(k);
+        if (v) { utm[k] = v; destino.set(k, v); }
+      });
+      try {
+        sessionStorage.setItem('aloud_funnel_v1', JSON.stringify({
+          ts: Date.now(), email: email, phone: '+55' + digitos, country_iso: 'BR',
+          campaign_id: cfg.campaignId || undefined, utm: utm
+        }));
+      } catch (x) {}
+      var url = (cfg.obrigado || '/') + (destino.toString() ? '?' + destino.toString() : '');
+      var foi = false;
+      function ir() { if (foi) return; foi = true; location.assign(url); }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
+        eventCallback: ir, eventTimeout: 2000
+      });
+      setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
+    }
+    function falha(msg, tipo, detalhe) {
+      reset();
+      aviso.textContent = msg; aviso.hidden = false;
+      try { console.warn('OFAN27: envio ao AC falhou (' + tipo + ')', detalhe); } catch (x) {}
+    }
     function reset() { btn.removeAttribute('aria-busy'); btnTxt.textContent = btn.getAttribute('data-txt'); }
     window.addEventListener('pageshow', function (ev) { if (ev.persisted) reset(); });
   });
