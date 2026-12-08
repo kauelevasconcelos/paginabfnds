@@ -78,7 +78,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 /* SVG do Figma → markup limpo (sem ids, clip-paths, estilos e dimensões fixas) */
 function svgClean(name) {
-  let s = fs.readFileSync(path.join(SHARED, 'svg', name + '.svg'), 'utf8');
+  let s = fs.readFileSync(path.join(SHARED, 'svg', name + '.svg'), 'utf8').replace(/\r/g, ''); // CRLF do checkout no Windows deixava '</svg>' dentro dos <symbol>
   s = s.replace(/<defs>[\s\S]*?<\/defs>/g, '')
     .replace(/\s(id|clip-path|style|preserveAspectRatio|overflow)="[^"]*"/g, '')
     .replace(/<g>\s*([\s\S]*?)\s*<\/g>/g, '$1')
@@ -135,8 +135,8 @@ function Faixa() {
   return `<div class="faixa" role="note">Ano Novo · Vagas limitadas</div>`;
 }
 
-function Header() {
-  return `<div class="hdr-s"><header class="hdr" role="banner">
+function Header({ faixaA } = {}) {
+  return `<div class="hdr-s${faixaA ? ' hdr-s--fx' : ''}"><header class="hdr" role="banner">
   <a class="hdr__marca" href="#topo" aria-label="Aloud · Oferta de Ano Novo">${svgInline('logo-aloud', 'hdr__aloud')}<span class="hdr__sep" aria-hidden="true"></span><span class="hdr__ofan" aria-hidden="true"><span class="hdr__od">OFERTA DE</span>${svgInline('logo-ofan', '')}</span></a>
   <div class="hdr__cta">${btn({ cls: 'btn--sm', txt: '<span class="longo">Fazer minha pré-matrícula</span><span class="curto">Pré-matrícula</span>' })}</div>
 </header></div>`;
@@ -187,7 +187,7 @@ function Hero({ modelo, continua, usados }) {
         <li>${icon('check-b', '', usados)}<span>1 ano de conversação ao vivo ilimitada</span></li>
       </ul>
       ${btn({ cls: 'hero__cta' })}`;
-  return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}" id="topo" aria-labelledby="h1">
+  return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}${!continua && modelo === 'A' ? ' hero--fx' : ''}" id="topo" aria-labelledby="h1">
   <span class="hero__fita" aria-hidden="true">O DOBRO O DOBRO O DOBRO</span>
   <span class="hero__2x" aria-hidden="true">2×</span>
   <div class="hero__in wrap">
@@ -310,17 +310,19 @@ function PraQuem({ usados }) {
 }
 
 function ComoEntrar({ usados }) {
-  const passo = (n, t, p, ciano) => `<li class="passo${ciano ? ' passo--ciano' : ''}"><span class="passo__n" aria-hidden="true">${n}</span><h3 class="passo__t"><span class="sr-only">Passo ${+n}: </span>${t}</h3><p class="passo__p">${p}</p></li>`;
+  // mockup no rodapé do card (export do Figma em 1x/2x, já cortado na borda inferior do card)
+  const mock = (stem, w, h, tipo, alt) => `<div class="passo__mock passo__mock--${tipo}"><picture><source type="image/avif" srcset="${asset(stem + '-1x.avif')} 1x, ${asset(stem + '-2x.avif')} 2x"><img src="${asset(stem + '-1x.webp')}" srcset="${asset(stem + '-1x.webp')} 1x, ${asset(stem + '-2x.webp')} 2x" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></picture></div>`;
+  const passo = (n, t, p, m, ciano) => `<li class="passo${ciano ? ' passo--ciano' : ''}"><span class="passo__n" aria-hidden="true">${n}</span><h3 class="passo__t"><span class="sr-only">Passo ${+n}: </span>${t}</h3><p class="passo__p">${p}</p>${m}</li>`;
   const seta = `<li class="passo__seta" aria-hidden="true">${icon('seta', '', usados)}</li>`;
   return `<section class="sec claro grade como" aria-labelledby="h-como">
   <div class="wrap">
     <h2 class="h2 como__h2" id="h-como"><span class="ln">Como entrar</span><span class="ln">no Dobr<span class="oo oo--escuro" role="img" aria-label="o"></span></span></h2>
     <ol class="passos">
-      ${passo('01', 'Pré-matrícula', 'Nome, e-mail e WhatsApp. Leva menos de 1 minuto.')}
+      ${passo('01', 'Faça a sua <br>pré-matrícula', 'Nome, e-mail e WhatsApp.<br>Leva menos de 1 minuto.', mock('mock-form', 227, 245, 'cel', 'Tela do formulário de pré-matrícula no celular'))}
       ${seta}
-      ${passo('02', 'Conversa com o time', 'A gente te chama no WhatsApp, entende o seu nível e o seu objetivo e te passa a condição do Dobro.')}
+      ${passo('02', 'Conversa <br>com o time', 'A gente te chama no WhatsApp, entende o seu nível e o seu objetivo e te passa a condição do Dobro.', mock('mock-conversa', 227, 245, 'cel', 'Conversa com o time da Aloud no WhatsApp, no celular'))}
       ${seta}
-      ${passo('03', 'Matrícula e primeiro dia', 'A matrícula acontece no checkout oficial da Aloud. O acesso à plataforma é liberado e os livros físicos seguem para a sua casa.', true)}
+      ${passo('03', 'Matrícula e primeiro dia', 'A matrícula acontece no checkout oficial da Aloud. O acesso à plataforma é liberado e os livros físicos seguem para a sua casa.', mock('mock-ipad', 372, 225, 'ipad', 'Plataforma da Aloud aberta em um iPad, na tela do curso'), true)}
     </ol>
     <div class="como__cta">${btn({ cls: 'btn--60 btn--20 cta-w' })}<p class="como__nota">Sem compromisso: a matrícula só acontece se você decidir.</p></div>
   </div>
@@ -458,8 +460,9 @@ function page({ slug, modelo, continua }) {
     ? '2 anos de acesso à plataforma da Aloud, um acesso extra de 2 anos para presentear e 1 ano de conversação ao vivo ilimitada. Com garantia de fluência em contrato.'
     : 'Ano novo, inglês em dobro, com a sua fluência garantida em contrato. Faça a sua pré-matrícula na Oferta de Ano Novo da Aloud.';
   const secoes = [];
-  if (modelo === 'B') secoes.push(Faixa());
-  secoes.push(Header());
+  const faixa = modelo === 'B' || !continua; // a A dobra única também tem a faixa (Figma 2126:436, 08/12/2026)
+  if (faixa) secoes.push(Faixa());
+  secoes.push(Header({ faixaA: faixa && modelo === 'A' }));
   secoes.push('<main id="conteudo">');
   secoes.push(Hero({ modelo, continua, usados }));
   if (continua && modelo === 'A') {
@@ -483,7 +486,8 @@ function page({ slug, modelo, continua }) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="preload" href="${asset('switzer-800')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>${modelo === 'B' || !continua ? `
+<link rel="preload" href="${asset('switzer-700')}" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="preload" as="image" href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'ofan27',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
 <!-- Google Tag Manager -->

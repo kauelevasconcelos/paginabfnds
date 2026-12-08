@@ -477,6 +477,12 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Fontes com subconjunto** (08/12/2026, `subset-font`/harfbuzz, recursos OpenType mantidos): só U+0020–007E, U+00A0–00FF,
   U+0152–0153, U+2013–2014, U+2018–201E, U+2022, U+2026, U+20AC e U+2122 (Switzer 92 → 54 KB nos 5 pesos). Texto novo com
   caractere fora disso aparece na fonte do sistema: gerar o subconjunto de novo a partir dos originais do Fontshare (novo hash).
+- **Ajustes do Figma de 08/12/2026:** a A · dobra única (v3) ganhou a faixa do topo (mesmo `Faixa()` da B; no desktop o header
+  fica a 24px da faixa e a dobra tem 909px, para o frame seguir com 1036px). Na A · contínua (v1), "Como entrar" (node `2104:479`,
+  1042px) tem cards de 553px com mockup no rodapé, cortado pela borda do card: imagens exportadas do Figma em 1x/2x
+  (`mock-form`, `mock-conversa`, `mock-ipad`, AVIF + WebP, `loading="lazy"`), centralizadas na timeline do celular (220px, iPad 300px).
+  Páginas com faixa (v2, v3, v4) fazem preload da Switzer 700. O `svgClean` remove ``: com CRLF no checkout, os `<symbol>` do
+  sprite saíam com `</svg>` sobrando e as setas de "Como entrar" não apareciam (bug que já estava no ar).
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e

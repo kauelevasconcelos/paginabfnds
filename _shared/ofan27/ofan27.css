@@ -131,13 +131,13 @@ b,strong{font-weight:700}
 .btn--bloco{width:100%}
 @media(max-width:767px){.cta-w{width:100%}}
 
-/* ---------- Faixa do topo (Modelo B) ---------- */
+/* ---------- Faixa do topo (Modelo B e A dobra única) ---------- */
 .faixa{background:var(--cor-acento-ciano);color:var(--cor-superficie-base);min-height:44px;display:flex;align-items:center;justify-content:center;padding:8px 16px;text-align:center;font-weight:700;font-size:fl(12,14);line-height:18px;letter-spacing:.24em;text-transform:uppercase}
 
 /* ---------- Header de vidro ---------- */
 .hdr-s{position:sticky;top:0;z-index:50;height:0}
 .hdr{position:absolute;left:0;right:0;top:12px;margin-inline:auto;width:min(var(--conteudo),100% - 2*var(--gutter) - var(--safe-l) - var(--safe-r));height:var(--altura-header);display:flex;align-items:center;gap:16px;padding:0 var(--espaco-20);border:var(--borda-fina) solid var(--cor-borda-separador);border-radius:var(--raio-pilula);background:var(--cor-superficie-vidro);-webkit-backdrop-filter:blur(calc(var(--vidro-desfoque)/2));backdrop-filter:blur(calc(var(--vidro-desfoque)/2));color:var(--cor-branco)}
-@media(min-width:1024px){.hdr{top:36px}}
+@media(min-width:1024px){.hdr{top:36px}.hdr-s--fx .hdr{top:24px}}
 .hdr__marca{display:flex;align-items:center;gap:16px;text-decoration:none;flex:0 1 auto;min-width:0}
 .hdr__aloud{width:91.2px;height:28px;flex:none}
 .hdr__sep{width:1px;height:30px;background:var(--cor-branco);flex:none}
@@ -215,6 +215,14 @@ b,strong{font-weight:700}
   .hero--unica .hero__foto::before{display:none}
   .hero__card,.hero--unica .hero__card{order:0;width:413px;max-width:none;margin:0;align-self:center;top:56px}
   .hero--b .hero__card{top:62px}
+  /* A dobra única com a faixa (Figma 2107:1228): o frame segue com 1036px, então a dobra perde os 44px da faixa e o
+     conteúdo fica na mesma altura da página de antes */
+  .hero--fx,.hero--fx .hero__in{min-height:909px}
+  .hero--fx .hero__txt{top:13.5px}
+  .hero--fx .hero__card{top:34px}
+  .hero--fx .hero__foto img{top:32px}
+  .hero--fx .hero__2x{top:382.5px}
+  .hero--fx .hero__fita{top:647px}
   .hero__lista li{max-width:none}
   .hero__lista li.w255{max-width:287px}
   .etq{flex-direction:row;flex-wrap:wrap;width:560px}
@@ -396,14 +404,20 @@ button.hcard__play{cursor:pointer}
 .como__h2 .ln+.ln{margin-top:4px}
 .como__h2 .oo{--oo-d:.71em;vertical-align:-.05em}
 .passos{margin-top:fl(40,64);display:flex;flex-direction:column;gap:0}
-.passo{position:relative;display:flex;flex-direction:column;gap:20px;padding:32px 28px;border:1px solid var(--cor-borda-card);border-radius:var(--raio-card);background:var(--cor-branco);color:var(--cor-superficie-base)}
+.passo{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding:32px 28px 0;border:1px solid var(--cor-borda-card);border-radius:var(--raio-card);background:var(--cor-branco);color:var(--cor-superficie-base)}
 .passo--ciano{background:var(--cor-acento-ciano);border-color:transparent}
-.passo__n{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:36px;background:var(--cor-acento-ciano);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.passo__n{display:flex;align-items:center;justify-content:center;width:65px;height:65px;border-radius:36px;background:var(--cor-acento-ciano);font-weight:800;font-size:28px;letter-spacing:-.02em}
 .passo--ciano .passo__n{background:var(--cor-superficie-base);color:var(--cor-acento-ciano)}
-.passo__t{margin-top:28px;font-weight:800;font-size:fl(26,34);line-height:1.059;letter-spacing:-.02em;text-transform:uppercase}
+.passo__t{font-weight:800;font-size:fl(26,34);line-height:1.059;letter-spacing:-.02em;text-transform:uppercase}
 .passo__p{font-family:var(--f-serif);font-size:fl(17,19);line-height:1.45;color:rgba(20,20,20,.78)}
 .passo--ciano .passo__p{color:var(--cor-superficie-base)}
 .passo__seta{display:flex;justify-content:center;padding:10px 0}
+/* mockup no rodapé do card: encosta na borda inferior e é cortado por ela (overflow do .passo) */
+.passo__mock{margin:auto -28px 0;padding-top:20px;display:flex;justify-content:center;align-items:flex-end}
+.passo__mock picture{display:flex;justify-content:center;width:100%}
+.passo__mock img{display:block;height:auto}
+.passo__mock--cel img{width:min(220px,calc(100vw - 2*var(--gutter) - 40px))}
+.passo__mock--ipad img{width:min(300px,calc(100vw - 2*var(--gutter) - 40px))}
 .passo__seta svg{width:44px;height:44px;transform:rotate(90deg)}
 .como__cta{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .como__cta .btn{min-width:min(429px,100%)}
@@ -413,11 +427,18 @@ button.hcard__play{cursor:pointer}
   .passos{position:relative}
 }
 @media(min-width:1024px){
+  .como{padding-top:66px;padding-bottom:67px}
   .como__h2{padding-top:12px;line-height:71px}
   .como__h2 .ln+.ln{margin-top:0}
-  .passos{margin-top:64px;flex-direction:row;align-items:stretch;gap:0}
-  .passo{flex:1 1 0;min-height:404px;padding:40px}
-  .passo__seta{flex:0 0 60px;align-items:flex-start;padding:180px 0 0}
+  .passos{margin-top:44px;flex-direction:row;align-items:stretch;gap:0}
+  .passo{flex:1 1 0;min-width:0;min-height:553px;padding:50px 40px 0}
+  .passo__p{line-height:1.35}
+  .passo--ciano{border:0}
+  .passo--ciano .passo__t,.passo--ciano .passo__p{margin-right:-20px} /* Figma: 353px no passo 03 */
+  .passo__mock{margin-inline:-40px;padding-top:7px}
+  .passo__mock--cel img{width:min(227px,calc(100% - 16px))}
+  .passo__mock--ipad img{width:min(372px,calc(100% - 40px))}
+  .passo__seta{flex:0 0 60px;align-items:flex-start;padding:222px 0 0}
   .passo__seta svg{transform:none}
 }
 
