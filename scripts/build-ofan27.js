@@ -478,9 +478,9 @@ function page({ slug, modelo, continua }) {
 <link rel="preload" href="${asset('switzer-800')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
-<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'ofan27',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
+<script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'ofan27',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
 <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script data-cfasync="false">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
@@ -510,7 +510,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
-<script>${js}</script>
+<script data-cfasync="false">${js}</script>
 </body>
 </html>
 `;
