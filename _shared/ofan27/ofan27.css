@@ -47,7 +47,7 @@
   --raio-grifo:8px;
   /* fontes */
   --f-sans:'Switzer',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-  --f-serif:'Zodiak',Georgia,'Times New Roman',serif;
+  --f-serif:'Zodiak','Zodiak Fallback',Georgia,'Times New Roman',serif;
   /* layout: 1360px de conteúdo (margem de 280px em 1920) */
   --conteudo:1360px;
   --gutter:20px;
@@ -66,6 +66,9 @@
 @font-face{font-family:'Switzer';src:url(@F:switzer-700) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url(@F:switzer-800) format('woff2');font-weight:800 900;font-style:normal;font-display:swap}
 
+/* Georgia com as métricas da Zodiak (medidas no navegador em 08/12/2026): enquanto a Zodiak não chega, o texto já quebra
+   nas mesmas linhas, então a troca não faz o FAQ e os cards pularem. Sem Georgia (Android), cai na serif do sistema */
+@font-face{font-family:'Zodiak Fallback';src:local('Georgia');size-adjust:110.05%;ascent-override:93.59%;descent-override:28.17%;line-gap-override:0%}
 /* Zodiak (serifada, só abaixo da dobra) NÃO tem @font-face aqui: o ofan27.js a carrega depois do load (window.OFAN_ZODIAK,
    gerado pelo build só nas páginas contínuas), para não disputar banda com a foto e as fontes da 1ª dobra (LCP). */
 
@@ -208,24 +211,21 @@ b,strong{font-weight:700}
   .hero{padding:0;min-height:953px}
   .hero__2x{top:426.5px;font-size:600px;line-height:676.667px;letter-spacing:-24px;opacity:.1;-webkit-text-stroke:4px var(--cor-acento-ciano)}
   .hero__fita{display:block;top:691px}
-  /* card do form com a mesma altura da coluna de texto (pedido da design, 08/12/2026; desvio intencional do Figma):
-     a linha quebra (wrap) e é centralizada com align-content, então a coluna de texto fica onde estava e o card estica */
-  .hero__in{position:static;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-content:center;align-items:stretch;min-height:953px}
+  /* card do form alinhado pela BASE com a coluna de texto (pedido da design, 08/12/2026; desvio intencional do Figma):
+     a linha quebra (wrap) e é centralizada com align-content, então a coluna de texto fica onde estava; o card mantém a
+     altura natural do Figma e desce até a base da coluna com align-self:flex-end */
+  .hero__in{position:static;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-content:center;align-items:flex-start;min-height:953px}
   .hero__txt{order:0;gap:24px;width:509px;max-width:none;top:35.5px}
   .hero--b .hero__txt{top:35.5px}
   .hero__foto{position:absolute;inset:0;height:auto;margin:0;z-index:1;overflow:visible}
   .hero__foto img{left:calc(50% - 18px);top:76px;width:min(1136px,59.2vw);transform:translateX(-50%)}
   .hero__foto::after{inset:auto 0 0 0;height:181px;background:linear-gradient(rgba(20,20,20,0) 25%,rgba(20,20,20,.34) 50%,rgba(20,20,20,.67) 74%,rgba(20,20,20,.85) 90%,rgba(20,20,20,.88))}
   .hero--unica .hero__foto::before{display:none}
-  .hero__card,.hero--unica .hero__card{order:0;width:413px;max-width:none;margin:0;align-self:stretch;top:35.5px;display:flex;flex-direction:column}
+  .hero__card,.hero--unica .hero__card{order:0;width:413px;max-width:none;margin:0;align-self:flex-end;top:35.5px}
   .hero--b .hero__card{top:35.5px}
-  /* a altura extra do card é dividida por pesos: padding de cima 1, entre os campos 2 (1 por vão), acima e abaixo do botão 2
-     (1 cada) e padding de baixo .6. Fontes e campos não mudam */
-  .hero__card .pm{flex:1 1 auto;display:flex;flex-direction:column}
-  .hero__card .pm::before{content:"";flex:1 1 0}
-  .hero__card .pm::after{content:"";flex:.6 1 0}
-  .hero__card .pm__campos{flex:2 1 auto;justify-content:space-between}
-  .hero__card .pm__acao{flex:2 1 auto;display:flex;flex-direction:column;justify-content:center}
+  /* Figma 2108:87 (413×397): a ação tem 55px com o botão a 1,5px do topo, e a garantia fica 7,5px abaixo do botão */
+  .hero__card .pm__acao{margin-top:14.5px}
+  .hero__card .pm__gar{margin-top:7.5px}
   /* A dobra única com a faixa (Figma 2107:1228): o frame segue com 1036px, então a dobra perde os 44px da faixa e o
      conteúdo fica na mesma altura da página de antes */
   .hero--fx,.hero--fx .hero__in{min-height:909px}
@@ -480,20 +480,25 @@ button.hcard__play{cursor:pointer}
 .faq__it.aberto{border:2px solid var(--cor-superficie-base)}
 .faq__q{margin:0;font-size:inherit}
 .faq__btn{display:flex;align-items:center;gap:20px;width:100%;min-height:var(--alvo-toque-minimo);padding:24px 28px 24px 32px;border:0;background:none;text-align:left;cursor:pointer;font-weight:800;font-size:fl(18,22);line-height:28px;letter-spacing:-.01em;color:var(--cor-superficie-base);border-radius:var(--raio-card)}
-.faq__it.aberto .faq__btn{padding:23px 27px 23px 31px}
+/* aberto = Figma 2104:809: borda 2px, linha da pergunta a 26px do topo, resposta 14px abaixo dela, 26px até a base do item */
+.faq__it.aberto .faq__btn{padding:24px 27px 14px 31px}
 .faq__btn>span:first-child{flex:1}
 .faq__ic{position:relative;width:40px;height:40px;flex:none}
 .faq__ic svg{position:absolute;inset:0;width:40px;height:40px;transition:opacity .2s}
 .faq__ic .menos{opacity:0}
 .faq__it.aberto .faq__ic .mais{opacity:0}
 .faq__it.aberto .faq__ic .menos{opacity:1}
-.faq__r{overflow:hidden;transition:height .28s ease}
-.faq__r[hidden]{display:block;height:0}
-.faq__r>div{padding:0 32px 24px;font-family:var(--f-serif);font-size:fl(17,19);line-height:28px;color:var(--cor-texto-corpo);max-width:1212px}
-.faq__it.aberto .faq__r>div{padding:0 31px 23px;margin-top:-10px}
-.faq--b .faq__r>div{max-width:772px}
-.no-js .faq__r[hidden]{height:auto}
-@media(max-width:767px){.faq__btn{padding:18px 16px 18px 20px;gap:14px;line-height:24px}.faq__it.aberto .faq__btn{padding:17px 15px 17px 19px}.faq__r>div{padding:0 20px 20px}.faq__it.aberto .faq__r>div{padding:0 19px 19px;margin-top:-6px}}
+/* resposta: grid 0fr → 1fr (a altura é sempre a do conteúdo: acompanha a troca da fonte e a largura da tela, sem px medido).
+   Só o .faq__rw corta (overflow); o texto (.faq__rt) não tem margem negativa nem altura fixa. Fechado = visibility:hidden
+   (fora do leitor de tela e do Tab) depois da animação */
+.faq__r{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s ease,visibility 0s linear .28s}
+.faq__it.aberto .faq__r,.no-js .faq__r{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .28s ease,visibility 0s}
+.faq__rw{min-height:0;overflow:hidden}
+.faq__rt{padding:0 32px 24px;font-family:var(--f-serif);font-size:fl(17,19);line-height:28px;color:var(--cor-texto-corpo);max-width:1212px}
+.faq__it.aberto .faq__rt{padding:0 31px 24px}
+.faq--b .faq__rt{max-width:772px}
+@media(prefers-reduced-motion:reduce){.faq__r,.faq__it.aberto .faq__r{transition:none}}
+@media(max-width:767px){.faq__btn{padding:18px 16px 18px 20px;gap:14px;line-height:24px}.faq__it.aberto .faq__btn{padding:17px 15px 11px 19px}.faq__rt{padding:0 20px 20px}.faq__it.aberto .faq__rt{padding:0 19px 19px}}
 
 /* ---------- 10 Fechamento (faixa ciano) ---------- */
 .fech{padding-block:fl(56,82)}

@@ -215,25 +215,12 @@
 
   /* ---------- FAQ (accordion acessível) ---------- */
   doc.querySelectorAll('.faq__btn').forEach(function (b) {
-    var it = b.closest('.faq__it'), r = doc.getElementById(b.getAttribute('aria-controls'));
+    var it = b.closest('.faq__it');
+    // a altura vem do CSS (grid-template-rows 0fr → 1fr): nada de altura em px medida no clique
     b.addEventListener('click', function () {
       var abrir = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
       it.classList.toggle('aberto', abrir);
-      clearTimeout(r._fim);
-      if (reduz) { r.hidden = !abrir; r.style.height = ''; return; }
-      // parte da altura atual (inclusive no meio de uma animação) e termina por timer, não por transitionend
-      // (que não dispara quando a altura não muda e deixava o item "aberto" sem resposta em cliques rápidos)
-      var atual = r.hidden ? 0 : r.getBoundingClientRect().height;
-      r.hidden = false;
-      r.style.height = atual + 'px';
-      var alvo = abrir ? r.scrollHeight : 0;
-      void r.offsetHeight; // aplica a altura de partida antes da de chegada
-      r.style.height = alvo + 'px';
-      r._fim = setTimeout(function () {
-        if (b.getAttribute('aria-expanded') === 'true') { r.hidden = false; r.style.height = ''; }
-        else { r.hidden = true; r.style.height = ''; }
-      }, 320);
     });
   });
 

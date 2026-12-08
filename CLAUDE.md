@@ -488,13 +488,24 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   Páginas com faixa (v2, v3, v4) fazem preload da Switzer 700. O `svgClean` remove ``: com CRLF no checkout, os `<symbol>` do
   sprite saíam com `</svg>` sobrando e as setas de "Como entrar" não apareciam (bug que já estava no ar).
 - **Desvios intencionais do Figma na hero (pedidos da design, Renata, 08/12/2026; não reverter nas comparações):**
-  - Desktop (≥1024px), nas 4: o card do formulário tem a altura da coluna de texto (topo no topo do H1, base na base do último
-    item da coluna). Feito pelo layout: `.hero__in` com `flex-wrap:wrap`, `align-content:center` e `align-items:stretch`, card com
-    o mesmo `top` da coluna. A sobra dentro do card é dividida por pesos (padding de cima 1, vãos entre os campos 2, acima/abaixo
-    do botão 2, padding de baixo 0,6); fontes e campos iguais ao Figma. O Figma (`2107:1228` etc.) ainda mostra o card menor.
+  - Desktop (≥1024px), nas 4: **card do formulário alinhado pela base com a coluna de texto** (base do card = base do último
+    item da lista na A, base do botão "Fazer minha pré-matrícula" na B; diferença 0px em 1280, 1440 e 1920). O card mantém a
+    altura natural do Figma (`2108:87`, 413×397) e o topo fica onde ela levar (abaixo do topo do H1). Feito pelo layout:
+    `.hero__in` com `flex-wrap:wrap` e `align-content:center`, card com `align-self:flex-end` e o mesmo `top` da coluna. (Uma
+    1ª versão no mesmo dia esticava o card até a altura da coluna: interpretação errada, desfeita.)
   - Mobile e tablet (<1024px): o "2×" vazado fica dentro do `.hero__foto`, atrás do Matheus e recortado pelo bloco da foto
     (antes aparecia como um "×" solto atrás do título). Não existe frame mobile no Figma: a posição é decisão da design. No
     desktop o `.hero__foto` cobre a hero inteira, então lá o 2× não mudou de lugar.
+- **FAQ (v1 e v3; as dobras únicas não têm FAQ), corrigido em 08/12/2026:** as respostas abertas apareciam com o topo das letras
+  cortado. Causa: `margin-top:-10px` (-6px no celular) no texto da resposta, dentro do `.faq__r` com `overflow:hidden`, e a altura
+  em px medida no clique durante a animação. Agora a resposta abre com `grid-template-rows: 0fr → 1fr` (`.faq__r` > `.faq__rw`, que
+  corta, > `.faq__rt`, o texto sem margem negativa), a altura é sempre a do conteúdo (acompanha a troca da fonte e a largura da
+  tela), o item fechado fica com `visibility:hidden` e o JS só troca `aria-expanded` e a classe `aberto`. Espaçamentos do item
+  aberto do Figma (`2104:809`: pergunta a 26px do topo, resposta 14px abaixo, 26px até a base, line-height 28px).
+  Não volte a usar margem negativa nem altura em px no accordion.
+- **Fallback da Zodiak:** `@font-face` `'Zodiak Fallback'` = Georgia local com `size-adjust`/`ascent-override`/`descent-override`
+  medidos da Zodiak, então o texto quebra nas mesmas linhas antes e depois de ela carregar (0 blocos com altura diferente em
+  1440px). No Android, sem Georgia, cai na serif do sistema.
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e

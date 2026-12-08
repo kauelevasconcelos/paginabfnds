@@ -352,7 +352,7 @@ function Faq({ itens, variante, usados }) {
     const id = `faq-${variante}-${i + 1}`;
     return `<div class="faq__it${aberto ? ' aberto' : ''}">
       <h3 class="faq__q"><button class="faq__btn" type="button" aria-expanded="${aberto}" aria-controls="${id}" id="${id}-b"><span>${q}</span><span class="faq__ic" aria-hidden="true">${icon('faq-fechado', 'mais', usados)}${icon('faq-aberto', 'menos', usados)}</span></button></h3>
-      <div class="faq__r" id="${id}" role="region" aria-labelledby="${id}-b"${aberto ? '' : ' hidden'}><div>${r}</div></div>
+      <div class="faq__r" id="${id}" role="region" aria-labelledby="${id}-b"><div class="faq__rw"><div class="faq__rt">${r}</div></div></div>
     </div>`;
   }).join('\n    ');
   return `<section class="sec claro grade faq${variante === 'b' ? ' faq--b' : ''}" aria-labelledby="h-faq">
