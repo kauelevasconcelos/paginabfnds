@@ -473,6 +473,9 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   inteira mostram seções em branco abaixo da dobra); o e-mail do rodapé fica entre `<!--email_off-->` para a zona não injetar o
   `email-decode.min.js`. O que mais pesa no `hub.` é injetado pela zona: `challenge-platform` (~370 ms de CPU) e o beacon do
   Web Analytics. A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R).
+- **Fontes com subconjunto** (08/12/2026, `subset-font`/harfbuzz, recursos OpenType mantidos): só U+0020–007E, U+00A0–00FF,
+  U+0152–0153, U+2013–2014, U+2018–201E, U+2022, U+2026, U+20AC e U+2122 (Switzer 92 → 54 KB nos 5 pesos). Texto novo com
+  caractere fora disso aparece na fonte do sistema: gerar o subconjunto de novo a partir dos originais do Fontshare (novo hash).
 - Pasta = caminho: sem rewrite. Imagens e fontes só em `pc-lpm-ofan27v1/img|fonts` (hash no nome, cache de 1 ano no
   `_headers`), usadas pelas 4 páginas por `/pc-lpm-ofan27v1/…`: não apague a v1 sem ver as outras.
 - Até 08/12/2026 as pastas eram `pc-lpm-an27v1…v4` (só no preview). O `_redirects` faz 301 de `/pc-lpm-an27vN` e
