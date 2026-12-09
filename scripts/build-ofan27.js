@@ -40,8 +40,10 @@ const CONFIG = {
   CAMPAIGN_ID: '',                    // TODO: campaign_id da pesquisa do obrigado (conversion_data); vazio = não envia
   termos: 'https://matheuswerner.com.br/termos-de-uso/',
   privacidade: 'https://matheuswerner.com.br/politicas-de-privacidade/',
-  // Vídeo do manifesto (YouTube id ou URL .mp4). Vazio = placeholder do Figma. TODO: corte de 35 s (onda 1, 15/12).
-  videoManifesto: '',
+  // Vídeo do manifesto: stem de um .mp4 em pc-lpm-ofan27v1/img (capa = '<stem>-poster'), id do YouTube ou URL .mp4.
+  // Vazio = placeholder do Figma. 09/12/2026: Manifesto_story.mp4 (1080×1920, 19 Mbps, 247 MB) recodificado em
+  // 720×1280 H.264 High CRF 28 + AAC 80k, faststart (16 MB); capa = frame de 0,5 s em WebP. TODO: corte de 35 s (onda 1, 15/12).
+  videoManifesto: 'manifesto',
   // Histórias: video = id do YouTube, foto = arquivo em pc-lpm-ofan27v1/img (sem hash). Vazios = placeholder do Figma.
   // TODO: autorização das histórias (Filipe). A v80 já usa vídeos destes alunos (ids em v80/index.html, data-yt).
   // vídeos e fotos dos depoimentos: os mesmos das outras LPs (vídeos do YouTube da BF26 V4/v80/v136; fotos 320×400 da v22)
@@ -204,11 +206,16 @@ function Hero({ modelo, continua, usados }) {
 
 /* Vídeo em celular (manifesto): placeholder idêntico ao Figma enquanto não há vídeo */
 function VideoCelular({ video, usados }) {
+  // vídeo local (stem em img/): o .mp4 só carrega no clique; até lá só a capa (lazy)
+  const local = video && assetFiles[video + '.mp4'];
+  const src = local || video;
+  const poster = local && assetFiles[video + '-poster'];
+  const capa = poster ? `<img class="cel__capa" src="${poster}" width="720" height="1280" alt="" loading="lazy" decoding="async">` : '';
   const play = video
-    ? `<button class="cel__play" type="button" data-video="${esc(video)}" aria-label="Assistir ao manifesto do Teacher Matheus">${icon('play', '', usados)}</button>`
+    ? `<button class="cel__play" type="button" data-video="${esc(src)}"${poster ? ` data-poster="${poster}"` : ''} aria-label="Assistir ao manifesto do Teacher Matheus">${icon('play', '', usados)}</button>`
     : `<span class="cel__play" aria-hidden="true">${icon('play', '', usados)}</span>`;
-  return `<figure class="cel" data-video-alvo aria-label="Vídeo do manifesto do Teacher Matheus">
-      <div class="cel__video" data-video-alvo></div><span class="cel__notch" aria-hidden="true"></span>${play}
+  return `<figure class="cel" aria-label="Vídeo do manifesto do Teacher Matheus">
+      <div class="cel__video" data-video-alvo>${capa}</div><span class="cel__notch" aria-hidden="true"></span>${play}
     </figure>`;
 }
 

@@ -305,7 +305,7 @@ b,strong{font-weight:700}
 /* celular com vídeo */
 .cel{position:relative;align-self:center;width:min(300px,100%);aspect-ratio:437.136/797;border:8.831px solid var(--cor-moldura-celular);border-radius:52.986px;background:var(--cor-superficie-base);overflow:hidden;flex:none}
 .cel__video{position:absolute;inset:-8.831px;background:var(--cor-video-vazio)}
-.cel__video iframe,.cel__video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.cel__video iframe,.cel__video video,.cel__capa{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
 .cel__notch{position:absolute;left:50%;top:11px;width:27.8%;height:33px;transform:translateX(-50%);border-radius:var(--raio-pilula);background:var(--cor-superficie-base);z-index:2}
 .cel__play{position:absolute;left:50%;top:50%;width:88.31px;height:88.31px;transform:translate(-50%,-50%);padding:0;border:0;background:none;border-radius:50%;z-index:2}
 button.cel__play{cursor:pointer}

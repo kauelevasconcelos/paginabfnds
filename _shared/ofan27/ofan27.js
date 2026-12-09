@@ -301,9 +301,12 @@
   doc.addEventListener('click', function (e) {
     var b = e.target.closest('[data-video]');
     if (!b) return;
-    var alvo = b.closest('[data-video-alvo]') || b.parentNode, v = b.getAttribute('data-video'), el;
+    // o play do celular do manifesto é irmão do alvo (.cel__video), não filho
+    var alvo = b.closest('[data-video-alvo]') || b.parentNode.querySelector('[data-video-alvo]') || b.parentNode, v = b.getAttribute('data-video'), el;
     if (/\.mp4(\?|$)/i.test(v)) {
-      el = doc.createElement('video'); el.src = v; el.controls = true; el.autoplay = true; el.playsInline = true;
+      el = doc.createElement('video'); el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = 'auto';
+      if (b.getAttribute('data-poster')) el.poster = b.getAttribute('data-poster');
+      el.src = v;
     } else {
       el = doc.createElement('iframe');
       el.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v) + '?autoplay=1&rel=0&playsinline=1';
