@@ -532,7 +532,10 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   nome, telefone e e-mail, igual ao do 105). Hidden `u` = `6B1851939CEBA` e `or` = `f721b188-…` copiados do embed oficial
   (`https://aloud.activehosted.com/f/embed.php?id=119`).
   - **Envio por `fetch` para `proc.php?jsonp=true`** (como o embed do AC), e não POST nativo como a v80: a resposta traz um
-    trecho de JS do AC que é só lido (`_show_thank_you(` = sucesso, `_show_error(` = erro, mensagem mostrada no form).
+    trecho de JS do AC que é só lido (`action` `show_thank_you` **ou `redirect`** = sucesso, `_show_error(` = erro, mensagem
+    mostrada no form). O form 119 está configurado no AC para **redirecionar** (09/12/2026: para
+    `http://hub.aloud.com.br/confirmacao-ofanv1?…&email=…&phone=…&campaign_id=ppt-bf26-leads`); até 09/12 a página tratava
+    isso como erro e mostrava "Não foi possível enviar agora" com o lead já gravado. A URL do AC não é seguida.
     Sem `fetch`/JS, o form faz o POST nativo para o `proc.php`.
   - **Evento `generate_lead`** (`form_id`, `page_version`, `oferta`) só depois da resposta de sucesso do AC; clique, campos
     inválidos, erro do AC e erro de rede não geram evento. A v80 não tem evento próprio: o GTM dela (`GTM-P9ZJRS9R`) mede o
