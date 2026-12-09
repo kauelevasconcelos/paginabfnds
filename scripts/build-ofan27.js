@@ -40,19 +40,18 @@ const CONFIG = {
   CAMPAIGN_ID: 'ofan27-leads',        // campaign_id da URL do obrigado e do sessionStorage (conversion_data da pesquisa; JV, 09/12/2026)
   termos: 'https://matheuswerner.com.br/termos-de-uso/',
   privacidade: 'https://matheuswerner.com.br/politicas-de-privacidade/',
-  // Vídeo do manifesto: stem de um .mp4 em pc-lpm-ofan27v1/img (capa = '<stem>-poster'), id do YouTube ou URL .mp4.
-  // Vazio = placeholder do Figma. 09/12/2026: Manifesto_story.mp4 (1080×1920, 19 Mbps, 247 MB) recodificado em
-  // 720×1280 H.264 High CRF 28 + AAC 80k, faststart (16 MB); capa = frame de 0,5 s em WebP. TODO: corte de 35 s (onda 1, 15/12).
-  videoManifesto: 'manifesto',
+  // CTAs da v1 (A · contínua, Figma 2148:472, 09/12/2026). As outras páginas seguem com "Fazer minha pré-matrícula".
+  ctaV1: 'Quero garantir o Dobro',
+  ctaV1Header: 'Quero o Dobro',
   // Histórias: video = id do YouTube, foto = arquivo em pc-lpm-ofan27v1/img (sem hash). Vazios = placeholder do Figma.
   // TODO: autorização das histórias (Filipe). A v80 já usa vídeos destes alunos (ids em v80/index.html, data-yt).
   // vídeos e fotos dos depoimentos: os mesmos das outras LPs (vídeos do YouTube da BF26 V4/v80/v136; fotos 320×400 da v22)
   historias: [
-    { nome: 'Christian', k: 'Carreira', t: 'Ele conquistou o emprego dos sonhos', video: 'R4WuD2NHO4I', foto: 'hist-christian' },
-    { nome: 'Georgia', k: 'Morar fora', t: 'Ela fez pós nos EUA e agora é professora em solo americano', video: 'Mpqsd1_4Kg8', foto: 'hist-georgia' },
-    { nome: 'Julyandro', k: 'Entrevistas em inglês', t: 'Ele fez 4 entrevistas de emprego em inglês e desbloqueou sua fala', video: 'g1t658g2Cz8', foto: 'hist-julyandro' },
-    { nome: 'Cleiton', k: 'Vaga fora do país', t: 'Ele foi aprovado numa entrevista de emprego na Noruega', video: 'BoDwbtnmFVY', foto: 'hist-cleiton' },
-    { nome: 'Lueinny', k: 'Vaga fora do país', t: 'Ela foi aprovada numa entrevista de emprego em Abu Dhabi', video: 'qw11V7SRJNU', foto: 'hist-lueinny' },
+    { nome: 'Christian', k: 'Carreira', t: 'Conquistou o emprego dos sonhos', video: 'R4WuD2NHO4I', foto: 'hist-christian' },
+    { nome: 'Georgia', k: 'Morar fora', t: 'Fez pós nos EUA e hoje é professora por lá', video: 'Mpqsd1_4Kg8', foto: 'hist-georgia' },
+    { nome: 'Julyandro', k: 'Entrevistas', t: 'Fez 4 entrevistas de emprego em inglês', video: 'g1t658g2Cz8', foto: 'hist-julyandro' },
+    { nome: 'Cleiton', k: 'Vaga fora', t: 'Aprovado numa entrevista na Noruega', video: 'BoDwbtnmFVY', foto: 'hist-cleiton' },
+    { nome: 'Lueinny', k: 'Vaga fora', t: 'Aprovada numa entrevista em Abu Dhabi', video: 'qw11V7SRJNU', foto: 'hist-lueinny' },
   ],
 };
 
@@ -99,7 +98,7 @@ function svgInline(name, cls, label) {
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true" focusable="false"';
   return `<svg class="${cls}" viewBox="${svgViewBox(name)}" fill="none" xmlns="http://www.w3.org/2000/svg" ${a11y}>${svgInner(name)}</svg>`;
 }
-const SPRITE_IDS = ['check', 'check-b', 'check-perfil', 'play', 'play-ciano', 'seta', 'faq-aberto', 'faq-fechado', 'icone-ia', 'icone-livros', 'icone-certificado', 'icone-garantia', 'selo-escudo'];
+const SPRITE_IDS = ['check', 'check-b', 'play-ciano', 'faq-aberto', 'faq-fechado', 'icone-ia', 'icone-livros', 'icone-certificado', 'icone-garantia', 'selo-escudo'];
 function sprite(usados) {
   return `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>` +
     SPRITE_IDS.filter((i) => usados.has(i)).map((i) => `<symbol id="i-${i}" viewBox="${svgViewBox(i)}" fill="none">${svgInner(i)}</symbol>`).join('') +
@@ -132,22 +131,23 @@ function buildJs() {
 }
 
 /* ======================= COMPONENTES ======================= */
-const btn = ({ txt = 'Fazer minha pré-matrícula', cls = '', href = '#pre-matricula' } = {}) =>
-  `<a class="btn ${cls}" href="${href}">${txt}</a>`;
+const btn = ({ txt, cls = '', href = '#pre-matricula' } = {}) =>
+  `<a class="btn ${cls}" href="${href}">${txt || 'Fazer minha pré-matrícula'}</a>`;
 
 function Faixa() {
   return `<div class="faixa" role="note">Ano Novo · Vagas limitadas</div>`;
 }
 
-function Header({ faixaA } = {}) {
+function Header({ faixaA, cta } = {}) {
+  const txt = cta ? esc(cta) : '<span class="longo">Fazer minha pré-matrícula</span><span class="curto">Pré-matrícula</span>';
   return `<div class="hdr-s${faixaA ? ' hdr-s--fx' : ''}"><header class="hdr" role="banner">
   <a class="hdr__marca" href="#topo" aria-label="Aloud · Oferta de Ano Novo">${svgInline('logo-aloud', 'hdr__aloud')}<span class="hdr__sep" aria-hidden="true"></span><span class="hdr__ofan" aria-hidden="true"><span class="hdr__od">OFERTA DE</span>${svgInline('logo-ofan', '')}</span></a>
-  <div class="hdr__cta">${btn({ cls: 'btn--sm', txt: '<span class="longo">Fazer minha pré-matrícula</span><span class="curto">Pré-matrícula</span>' })}</div>
+  <div class="hdr__cta">${btn({ cls: 'btn--sm', txt })}</div>
 </header></div>`;
 }
 
 /* Formulário de pré-matrícula: estados de erro do Figma ("Mensagem de erro", ocultas) viram validação no blur */
-function Formulario({ id, usados }) {
+function Formulario({ id, usados, btnTxt = 'Fazer minha pré-matrícula' }) {
   const f = (nome, label, input, extra = '') => `<div class="pm__f">
       <label for="${id}-${nome}">${label}</label>
       <div class="pm__cap${extra}">${input}</div>
@@ -166,7 +166,7 @@ function Formulario({ id, usados }) {
     ${f('email', 'E-mail', `<input id="${id}-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="seuemail@email.com" required data-v="email" aria-describedby="${id}-email-err">`)}
     ${f('tel', 'Telefone (WhatsApp)', `<span class="pm__ddi" aria-hidden="true">BR +55</span><span class="pm__sep" aria-hidden="true"></span><input id="${id}-tel" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000" required data-v="tel" aria-describedby="${id}-tel-err ${id}-tel-ddi"><span class="sr-only" id="${id}-tel-ddi">Brasil, +55. DDD e número.</span>`, ' pm__cap--tel')}
     </div>
-    <div class="pm__acao"><button class="btn pm__btn" type="submit" data-txt="Fazer minha pré-matrícula"><span class="txt">Fazer minha pré-matrícula</span></button></div>
+    <div class="pm__acao"><button class="btn pm__btn" type="submit" data-txt="${esc(btnTxt)}"><span class="txt">${esc(btnTxt)}</span></button></div>
     <p class="pm__aviso" role="alert" hidden></p>
     <div class="pm__gar">${icon('icone-garantia', '', usados)}<p><b>Garantia de fluência em contrato:</b> se você seguir a nossa metodologia e não alcançar a fluência, você recebe todo o seu dinheiro de volta e mais R$ 2.000.</p></div>
     <p class="pm__termos">Ao enviar, você concorda com os <a href="${CONFIG.termos}" target="_blank" rel="noopener">Termos de uso</a> e a <a href="${CONFIG.privacidade}" target="_blank" rel="noopener">Política de privacidade</a>.</p>
@@ -174,8 +174,17 @@ function Formulario({ id, usados }) {
 }
 
 /* Hero: mesma estrutura nas 4 páginas; props = modelo (texto de apoio, bullets/etiquetas, CTA) e dobra única */
-function Hero({ modelo, continua, usados }) {
+function Hero({ modelo, continua, usados, cta }) {
+  const a = modelo === 'A', ac = a && continua; // A: H1 novo (Figma 2148:496 / 2153:756); A contínua (v1): subtítulo e lista novos (2148:495)
   const srcset = [600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ');
+  const txtV1 = `<p class="hero__sub">Seu plano de inglês, agora em dobro.<br>E com a <b>fluência garantida em contrato</b>.</p>
+      <ul class="hero__lista" aria-label="O que você leva">
+        <li>${icon('check', '', usados)}<span><b>2 anos</b> de acesso à plataforma</span></li>
+        <li>${icon('check', '', usados)}<span><b>+1 acesso de 2 anos</b> para presentear</span></li>
+        <li>${icon('check', '', usados)}<span><b>1 ano</b> de conversação ao vivo ilimitada</span></li>
+        <li>${icon('check', '', usados)}<span><b>Livros físicos</b> com frete grátis</span></li>
+        <li>${icon('check', '', usados)}<span><b>Garantia de fluência</b> em contrato</span></li>
+      </ul>`;
   const txtA = `<p class="hero__sub"><b>2 anos de acesso</b> à plataforma da Aloud, <b>um acesso extra de 2 anos</b> para presentear e <b>1 ano de conversação ao vivo ilimitada</b>.</p>
       <ul class="hero__lista" aria-label="O que você leva">
         <li>${icon('check', '', usados)}<span><b>2 anos de acesso</b> à plataforma</span></li>
@@ -191,44 +200,19 @@ function Hero({ modelo, continua, usados }) {
         <li>${icon('check-b', '', usados)}<span>1 ano de conversação ao vivo ilimitada</span></li>
       </ul>
       ${btn({ cls: 'hero__cta' })}`;
-  return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}${!continua && modelo === 'A' ? ' hero--fx' : ''}" id="topo" aria-labelledby="h1">
+  // H1 da A: "A Aloud te dá / O DOBR●●" (2 linhas de tamanhos diferentes; a 1ª termina alinhada ao fim do ●●)
+  const h1 = a
+    ? '<h1 class="hero__h1" id="h1"><span class="ln">A Aloud te dá</span><span class="ln ln2">o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>'
+    : '<h1 class="hero__h1" id="h1"><span class="ln">A Aloud te</span><span class="ln">dá o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>';
+  return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}${!continua && a ? ' hero--fx' : ''}${a ? ' hero--novo' : ''}${ac ? ' hero--ac' : ''}" id="topo" aria-labelledby="h1">
   <span class="hero__fita" aria-hidden="true">O DOBRO O DOBRO O DOBRO</span>
   <div class="hero__in wrap">
     <div class="hero__txt">
-      <h1 class="hero__h1" id="h1"><span class="ln">A Aloud te</span><span class="ln">dá o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>
-      ${modelo === 'A' ? txtA : txtB}
+      ${h1}
+      ${ac ? txtV1 : a ? txtA : txtB}
     </div>
     <div class="hero__foto"><span class="hero__2x" aria-hidden="true">2×</span><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" width="1136" height="1409" alt="Teacher Matheus, fundador da Aloud, sorrindo de braços cruzados" fetchpriority="high"></div>
-    <div class="hero__card">${Formulario({ id: 'pm', usados })}</div>
-  </div>
-</section>`;
-}
-
-/* Vídeo em celular (manifesto): placeholder idêntico ao Figma enquanto não há vídeo */
-function VideoCelular({ video, usados }) {
-  // vídeo local (stem em img/): o .mp4 só carrega no clique; até lá só a capa (lazy)
-  const local = video && assetFiles[video + '.mp4'];
-  const src = local || video;
-  const poster = local && assetFiles[video + '-poster'];
-  const capa = poster ? `<img class="cel__capa" src="${poster}" width="720" height="1280" alt="" loading="lazy" decoding="async">` : '';
-  const play = video
-    ? `<button class="cel__play" type="button" data-video="${esc(src)}"${poster ? ` data-poster="${poster}"` : ''} aria-label="Assistir ao manifesto do Teacher Matheus">${icon('play', '', usados)}</button>`
-    : `<span class="cel__play" aria-hidden="true">${icon('play', '', usados)}</span>`;
-  return `<figure class="cel" aria-label="Vídeo do manifesto do Teacher Matheus">
-      <div class="cel__video" data-video-alvo>${capa}</div><span class="cel__notch" aria-hidden="true"></span>${play}
-    </figure>`;
-}
-
-function Manifesto({ usados }) {
-  return `<section class="sec claro grade mani" aria-labelledby="h-mani">
-  <span class="mani__2x" aria-hidden="true">2×</span>
-  <div class="wrap">
-    <div class="mani__txt">
-      <h2 class="h2 mani__h2" id="h-mani"><span class="ln">Nesse Ano Novo,</span><span class="ln">eu dobrei o plano e</span><span class="ln">coloquei a sua fluência</span><span class="ln"><span class="hl">garantida em contrato.</span></span></h2>
-      <p class="mani__play">Dá o play que eu te conto.</p>
-      ${btn({ cls: 'btn--20 mani__cta cta-w' })}
-    </div>
-    ${VideoCelular({ video: CONFIG.videoManifesto, usados })}
+    <div class="hero__card">${Formulario({ id: 'pm', usados, btnTxt: cta })}</div>
   </div>
 </section>`;
 }
@@ -241,14 +225,14 @@ function TresDobros({ usados }) {
       <h3 class="dcard__t">${titulo}</h3>
       <p class="dcard__p">${texto}</p>
     </article>`;
+  const grifo = (t) => `<span class="ln">de <span class="dcard__g">${t}</span></span>`;
   return `<section class="sec escuro grade dob" aria-labelledby="h-dob">
   <div class="wrap">
-    <h2 class="h2" id="h-dob"><span class="ln">O dobro de benefícios</span><span class="ln">para impulsionar a</span><span class="ln"><span class="hl">sua fluência</span></span></h2>
-    <p class="dob__sub serif">Você não precisa descobrir como aprender inglês. <b>Você só precisa seguir o plano que já está pronto.</b></p>
+    <h2 class="h2 dob__h2" id="h-dob">Tudo o que entra <span class="hl">no Dobro</span></h2>
     <div class="dob__cards">
-      ${card('tempo', 'vazado-claro', 'Mais tempo para viver o inglês', '<span class="ln">O dobr<span class="oo oo--escuro" role="img" aria-label="o"></span></span><span class="ln">de tempo</span>', '<b>2 anos de acesso</b> à plataforma da Aloud. O plano não acaba em março: você segue o cronograma no seu ritmo, a partir de 20 minutos por dia.')}
-      ${card('escuro dcard--acesso', 'vazado-escuro', 'Leve alguém com você', '<span class="ln">O dobr<span class="oo" role="img" aria-label="o"></span></span><span class="ln">de acesso</span>', '<b>Outro acesso de 2 anos</b> à plataforma da Aloud, para você presentear quem quiser.')}
-      ${card('ciano dcard--pratica', 'vazado-claro', 'Sua fluência na ponta da língua', '<span class="ln">Mais que</span><span class="ln">o dobr<span class="oo oo--ciano" role="img" aria-label="o"></span></span><span class="ln">de prática</span>', '<b>1 ano de aulas de conversação ao vivo</b> ilimitadas, com professor te corrigindo na hora. Inglês se aprende falando, e aqui você conversa quantas vezes quiser.')}
+      ${card('tempo', 'vazado-claro', 'Mais tempo para viver o inglês', `<span class="ln">O dobro</span>${grifo('tempo')}`, '<b>2 anos de acesso</b> à plataforma da Aloud. O plano não acaba em março: você segue o cronograma no seu ritmo, a partir de 20 minutos por dia.')}
+      ${card('escuro dcard--acesso', 'vazado-escuro', 'Leve alguém com você', `<span class="ln">O dobro</span>${grifo('acesso')}`, '<b>Outro acesso de 2 anos</b> à plataforma da Aloud, para você presentear quem quiser.')}
+      ${card('ciano dcard--pratica', 'vazado-claro', 'Sua fluência na ponta da língua', `<span class="ln">Mais que</span><span class="ln">o dobro</span>${grifo('prática')}`, '<b>1 ano de aulas de conversação ao vivo</b> ilimitadas, com professor te corrigindo na hora. Inglês se aprende falando, e aqui você conversa quantas vezes quiser.')}
     </div>
     <p class="dob__nota">O acesso de presente é à plataforma da Aloud. Livros físicos, aulas de conversação e garantia de fluência são do titular da matrícula.</p>
     <p class="dob__leva">E você ainda leva:</p>
@@ -261,7 +245,7 @@ function TresDobros({ usados }) {
 </section>`;
 }
 
-function Prova({ usados }) {
+function Prova({ usados, cta }) {
   return `<section class="sec escuro grade prova" style="--grade:rgba(255,255,255,.05)" aria-labelledby="h-prova">
   <img class="prova__vz" src="${asset('vazado-prova')}" width="632" height="416" alt="" loading="lazy" decoding="async">
   <div class="wrap">
@@ -269,12 +253,13 @@ function Prova({ usados }) {
     <div class="gcard">
       ${icon('selo-escudo', 'gcard__selo', usados)}
       <div class="gcard__txt">
-        <p class="gcard__pill">E VOCÊ NÃO CORRE RISCO NENHUM</p>
+        <p class="gcard__pill">VOCÊ NÃO CORRE RISCO NENHUM</p>
         <h3 class="gcard__t">Garantia de fluência em contrato</h3>
-        <p class="gcard__p">Se você seguir a nossa metodologia, fizer as aulas de conversação e não alcançar a fluência, você recebe todo o seu dinheiro de volta e mais R$2.000.</p>
+        <p class="gcard__p">Seguiu a metodologia, fez as aulas de conversação e não ficou fluente? Você recebe <b>todo o seu dinheiro de volta e mais R$ 2.000</b>.</p>
+        <p class="gcard__fecho">Promessa a gente não faz. Garantia, sim, e em contrato.</p>
       </div>
     </div>
-    <div class="prova__cta">${btn({ cls: 'cta-w' })}</div>
+    <div class="prova__cta">${btn({ cls: 'cta-w', txt: cta })}</div>
   </div>
 </section>`;
 }
@@ -299,61 +284,11 @@ function Historias({ usados }) {
       ${cards}
     </ul>
     <div class="hist__pontos" id="hist-pontos"></div>
-    <div class="hist__cta">${btn({ cls: 'cta-w' })}</div>
   </div>
 </section>`;
 }
 
-function PraQuem({ usados }) {
-  const perfis = ['Sabe o básico, mas já parou no meio do caminho mais de uma vez', 'Entende quando ouve ou lê, mas trava na hora de falar', 'Precisa do inglês para uma viagem, uma vaga ou para o trabalho', 'Vive na correria e não tem tempo de montar um plano de estudo'];
-  return `<section class="sec escuro grade pq" aria-labelledby="h-pq">
-  <div class="wrap">
-    <h2 class="h2" id="h-pq"><span class="ln">O Dobro é pra</span><span class="ln"><span class="hl">você que</span></span></h2>
-    <ul class="pq__lista">
-      ${perfis.map((p) => `<li>${icon('check-perfil', '', usados)}<span>${p}</span></li>`).join('\n      ')}
-    </ul>
-    <p class="pq__fecho"><span class="ln">A culpa nunca foi tua.</span><span class="ln"><span class="hl">Foi do método que te ensinaram.</span></span></p>
-  </div>
-</section>`;
-}
-
-function ComoEntrar({ usados }) {
-  // mockup no rodapé do card (export do Figma em 1x/2x, já cortado na borda inferior do card)
-  const mock = (stem, w, h, tipo, alt) => `<div class="passo__mock passo__mock--${tipo}"><picture><source type="image/avif" srcset="${asset(stem + '-1x.avif')} 1x, ${asset(stem + '-2x.avif')} 2x"><img src="${asset(stem + '-1x.webp')}" srcset="${asset(stem + '-1x.webp')} 1x, ${asset(stem + '-2x.webp')} 2x" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></picture></div>`;
-  const passo = (n, t, p, m, ciano) => `<li class="passo${ciano ? ' passo--ciano' : ''}"><span class="passo__n" aria-hidden="true">${n}</span><h3 class="passo__t"><span class="sr-only">Passo ${+n}: </span>${t}</h3><p class="passo__p">${p}</p>${m}</li>`;
-  const seta = `<li class="passo__seta" aria-hidden="true">${icon('seta', '', usados)}</li>`;
-  return `<section class="sec claro grade como" aria-labelledby="h-como">
-  <div class="wrap">
-    <h2 class="h2 como__h2" id="h-como"><span class="ln">Como entrar</span><span class="ln">no Dobr<span class="oo oo--escuro" role="img" aria-label="o"></span></span></h2>
-    <ol class="passos">
-      ${passo('01', 'Faça a sua <br>pré-matrícula', 'Nome, e-mail e WhatsApp.<br>Leva menos de 1 minuto.', mock('mock-form', 227, 245, 'cel', 'Tela do formulário de pré-matrícula no celular'))}
-      ${seta}
-      ${passo('02', 'Conversa <br>com o time', 'A gente te chama no WhatsApp, entende o seu nível e o seu objetivo e te passa a condição do Dobro.', mock('mock-conversa', 227, 245, 'cel', 'Conversa com o time da Aloud no WhatsApp, no celular'))}
-      ${seta}
-      ${passo('03', 'Matrícula e primeiro dia', 'A matrícula acontece no checkout oficial da Aloud. O acesso à plataforma é liberado e os livros físicos seguem para a sua casa.', mock('mock-ipad', 372, 225, 'ipad', 'Plataforma da Aloud aberta em um iPad, na tela do curso'), true)}
-    </ol>
-    <div class="como__cta">${btn({ cls: 'btn--60 btn--20 cta-w' })}<p class="como__nota">Sem compromisso: a matrícula só acontece se você decidir.</p></div>
-  </div>
-</section>`;
-}
-
-function Professor() {
-  const srcset = [600, 900, 1136, 1600].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ');
-  return `<section class="sec escuro grade prof" aria-labelledby="h-prof">
-  <div class="wrap">
-    <div class="prof__foto"><div class="prof__circ"><img src="${asset('matheus-1136')}" srcset="${srcset}" sizes="(min-width:1024px) 1015px, 472px" width="1015" height="1259" alt="Teacher Matheus, professor de inglês e fundador da Aloud" loading="lazy" decoding="async"></div></div>
-    <div class="prof__txt">
-      <p class="kicker prof__kick">Quem vai te guiar</p>
-      <h2 class="h2 prof__h2" id="h-prof"><span class="ln">Eu sou o</span><span class="ln"><span class="hl">Teacher Matheus.</span></span></h2>
-      <p class="prof__p">Sou professor de inglês e fundador da Aloud. Eu sei como é fazer a promessa do inglês todo ano. Por isso, montei um plano com tudo o que você precisa fazer todos os dias para chegar na fluência.</p>
-      <p class="prof__dest">A sua parte é seguir o plano e fazer as aulas de conversação. A minha é garantir a sua fluência, em contrato.</p>
-    </div>
-  </div>
-</section>`;
-}
-
-/* FAQ: accordion acessível; 1º item aberto como no Figma; respostas = camadas "Resposta (fechada)" */
-function Faq({ itens, variante, usados }) {
+function Faq({ itens, variante, usados, titulo = 'Perguntas frequentes' }) {
   const li = itens.map(([q, r], i) => {
     const aberto = i === 0;
     const id = `faq-${variante}-${i + 1}`;
@@ -364,7 +299,7 @@ function Faq({ itens, variante, usados }) {
   }).join('\n    ');
   return `<section class="sec claro grade faq${variante === 'b' ? ' faq--b' : ''}" aria-labelledby="h-faq">
   <div class="wrap">
-    <h2 class="h2" id="h-faq">Perguntas frequentes</h2>
+    <h2 class="h2${variante === 'a' ? ' faq__h2' : ''}" id="h-faq">${titulo}</h2>
     <div class="faq__lista">
     ${li}
     </div>
@@ -378,18 +313,13 @@ const R = {
   saber: 'Não. Dá para começar do zero, e quem começa do zero participa das aulas de conversação desde o início.',
   ate: 'O Dobro é a oferta de Ano Novo da Aloud e as vagas são limitadas. Faça a sua pré-matrícula para garantir a sua.',
 };
+// v1 (Figma 2148:1051; respostas fechadas = camadas ocultas 2148:1531/1538/1545/1552)
 const FAQ_A = [
-  ['Já estudei inglês e parei. O que muda agora?', 'A culpa nunca foi tua. Foi do método, que te ensinou a ler e não a falar.<br>Aqui na Aloud, você tem um cronograma que te diz o que fazer todos os dias até chegar na fluência.'],
-  ['Em quanto tempo eu fico fluente?', 'O prazo depende da tua rotina. O contrato me obriga a cumprir: se você seguir a nossa metodologia, fizer as aulas de conversação e não alcançar a fluência, você recebe todo o seu dinheiro de volta e mais R$2.000.'],
-  ['Quanto tempo por dia eu preciso?', 'A partir de 20 minutos por dia. O cronograma mostra o que fazer dia após dia até chegar na fluência.'],
-  ['Quem eu posso presentear? O que a pessoa recebe?', R.presente],
-  ['Quanto tempo duram as aulas de conversação ilimitadas?', '1 ano. Os 2 anos são do acesso à plataforma.'],
-  ['Preciso já saber inglês?', R.saber],
-  ['As aulas são 100% online?', 'Sim. A plataforma e as aulas de conversação ao vivo são online, e os livros físicos chegam na tua casa.'],
-  ['O certificado é reconhecido pelo MEC?', 'Sim, o certificado é reconhecido pelo MEC.'],
-  ['Como funciona a garantia?', R.garantia],
-  ['Quanto custa?', R.custa],
-  ['Até quando vale o Dobro?', R.ate],
+  ['Já estudei inglês e parei. O que muda agora?', 'O método. Aqui você aprende falando, com um cronograma que diz o que fazer em cada dia.'],
+  ['Quanto tempo por dia eu preciso?', 'A partir de 20 minutos por dia.'],
+  ['O que a pessoa presenteada recebe?', '2 anos de acesso à plataforma da Aloud.'],
+  ['Quanto custa?', 'Um especialista do time te passa o valor e as formas de pagamento no WhatsApp, junto com a condição do Dobro.'],
+  ['Até quando vale o Dobro?', 'Enquanto houver vaga. Elas são limitadas.'],
 ];
 const FAQ_B = [
   ['Quem eu posso presentear? O que a pessoa recebe?', R.presente],
@@ -400,7 +330,7 @@ const FAQ_B = [
 ];
 
 /* Fechamento (faixa ciano): A centralizado com garantia; B alinhado à esquerda em 3 linhas */
-function Fechamento({ modelo }) {
+function Fechamento({ modelo, cta }) {
   const b = modelo === 'B';
   const h2 = b
     ? '<span class="ln">Ano Novo:</span><span class="ln">Aloud em</span><span class="ln">Dobr<span class="oo oo--ciano" role="img" aria-label="o"></span></span>'
@@ -411,8 +341,7 @@ function Fechamento({ modelo }) {
     <p class="kicker fech__kick">Oferta de Ano Novo</p>
     <h2 class="fech__h2" id="h-fech">${h2}</h2>
     <p class="fech__tag">As vagas do Dobro são <b>limitadas</b>.</p>
-    ${btn({ cls: 'btn--escuro btn--60 btn--20 fech__cta cta-w' })}
-    ${b ? '' : '<p class="fech__gar"><b>Garantia de fluência em contrato:</b> se você seguir a nossa metodologia e não alcançar a fluência, você recebe todo o seu dinheiro de volta e mais R$ 2.000.</p>'}
+    ${btn({ cls: 'btn--escuro btn--60 btn--20 fech__cta cta-w', txt: cta })}
   </div>
 </section>`;
 }
@@ -454,8 +383,8 @@ function Rodape() {
 </footer>`;
 }
 
-function CtaFixo() {
-  return `<div class="cta-fixo" aria-hidden="true">${btn({ txt: 'Fazer minha pré-matrícula' })}</div>`;
+function CtaFixo({ cta } = {}) {
+  return `<div class="cta-fixo" aria-hidden="true">${btn({ txt: cta })}</div>`;
 }
 
 /* ======================= PÁGINA ======================= */
@@ -470,18 +399,21 @@ function page({ slug, modelo, continua }) {
   const secoes = [];
   const faixa = modelo === 'B' || !continua; // a A dobra única também tem a faixa (Figma 2126:436, 08/12/2026)
   if (faixa) secoes.push(Faixa());
-  secoes.push(Header({ faixaA: faixa && modelo === 'A' }));
+  const v1 = continua && modelo === 'A';
+  const cta = v1 ? CONFIG.ctaV1 : undefined;
+  secoes.push(Header({ faixaA: faixa && modelo === 'A', cta: v1 ? CONFIG.ctaV1Header : undefined }));
   secoes.push('<main id="conteudo">');
-  secoes.push(Hero({ modelo, continua, usados }));
+  secoes.push(Hero({ modelo, continua, usados, cta }));
   if (continua && modelo === 'A') {
-    secoes.push(Manifesto({ usados }), TresDobros({ usados }), Prova({ usados }), Historias({ usados }), PraQuem({ usados }), ComoEntrar({ usados }), Professor(), Faq({ itens: FAQ_A, variante: 'a', usados }), Fechamento({ modelo }));
+    // Figma 2148:472 (09/12/2026): saíram Manifesto (com o vídeo), Pra quem é, Como entrar, Quem vai te guiar e o FAQ antigo
+    secoes.push(TresDobros({ usados }), Prova({ usados, cta }), Historias({ usados }), Faq({ itens: FAQ_A, variante: 'a', usados, titulo: 'Por que escolher <span class="hl">a Aloud?</span>' }), Fechamento({ modelo, cta }));
   }
   if (continua && modelo === 'B') {
     secoes.push(Pilha(), GarantiaB({ usados }), Faq({ itens: FAQ_B, variante: 'b', usados }), Fechamento({ modelo }));
   }
   secoes.push('</main>');
   secoes.push(Rodape());
-  if (continua) secoes.push(CtaFixo());
+  if (continua) secoes.push(CtaFixo({ cta }));
   // "dobr" + ●● nunca quebram de linha separados
   const corpo = secoes.join('\n').replace(/([A-Za-zÀ-ú]*obr)(<span class="oo[^"]*" role="img" aria-label="o"><\/span>)/g, '<span class="nw">$1$2</span>');
   const css = buildCss();

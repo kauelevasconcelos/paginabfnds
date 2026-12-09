@@ -31,8 +31,6 @@
   --cor-placeholder:#8a8a8a;
   --cor-borda-clara:#e3e3e3;
   --cor-borda-card:rgba(20,20,20,.08);
-  --cor-moldura-celular:#2f3238;
-  --cor-video-vazio:#3a3a3a;
   --cor-rodape-texto:#8f8f8f;
   --cor-rodape-link:#ccc;
   --cor-erro:#b94a4a;            /* Figma: #d16d6d (escurecido para contraste AA em 12px) */
@@ -257,6 +255,31 @@ b,strong{font-weight:700}
   .hero__card{width:380px}
 }
 
+/* H1 das A (v1 e v2, Figma 2148:496 / 2153:756, 09/12/2026): "A Aloud te dá" em 84,33px e "O DOBR●●" em 101px, entrelinha 83px,
+   tracking -3,4px. A 1ª linha termina alinhada ao fim do ●● (73px de diâmetro, 2px abaixo do topo da linha). O tamanho segue a
+   largura disponível até o do Figma (cabe em 360px sem quebrar palavra); --h1k = largura da 1ª linha em 84,33px / 84,33 */
+.hero--novo .hero__h1{--h1k:5.61;font-size:min(84.33px,(100vw - 2*var(--gutter) - var(--safe-l) - var(--safe-r))/var(--h1k));line-height:.98423;letter-spacing:-.04032em}
+.hero--novo .hero__h1 .ln2{font-size:1.19767em;line-height:.82178;letter-spacing:-.03366em;text-transform:uppercase}
+.hero--novo .hero__h1 .oo{--oo-d:.72277em;vertical-align:top;top:.0198em;margin-left:0}
+/* v1: subtítulo e lista do Figma 2148:495 */
+.hero--ac .hero__sub{max-width:419px}
+.hero--ac .hero__lista{gap:7px}
+.hero--ac .hero__lista li{max-width:none}
+@media(min-width:1024px){
+  /* base da lista = base do card (Figma: v1 em y 696 de 953; v2 em y 711 de 909, sem a faixa): as duas colunas encostam embaixo */
+  .hero.hero--novo .hero__in{align-content:flex-end;align-items:flex-end;padding-bottom:257px}
+  .hero.hero--novo.hero--fx .hero__in{padding-bottom:198px}
+  .hero.hero--novo .hero__txt,.hero.hero--novo .hero__card{top:0;align-self:flex-end}
+  .hero--novo .hero__h1{margin-bottom:5px}
+  .hero--ac .hero__txt{gap:28px}
+  .hero--novo.hero--fx .hero__txt{gap:18px}
+  /* 2× vazado à direita, atrás do Matheus (v1 2148:492: 683×439 em x 957, y 85; v2 2107:1235: 670×486 em x 970, y 85-44) */
+  .hero.hero--ac .hero__2x{left:calc(50% + 338.5px);top:304.5px}
+  .hero.hero--novo.hero--fx .hero__2x{left:calc(50% + 345px);top:284px}
+  /* v1: Matheus 1067×1301 centralizado, a 104px do topo (2148:493) */
+  .hero--ac .hero__foto img{left:calc(50% - .5px);top:104px;width:min(1067px,55.57vw)}
+}
+
 /* ---------- Formulário de pré-matrícula (card branco) ---------- */
 .pm{background:var(--cor-branco);color:var(--cor-superficie-base);border-radius:var(--raio-form);padding:23.5px 22.5px 11.5px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .pm__campos{display:flex;flex-direction:column;gap:7px}
@@ -293,34 +316,11 @@ b,strong{font-weight:700}
   .pm__termos{font-size:12px;line-height:16px}
 }
 
-/* ---------- 02 Manifesto ---------- */
-.mani{padding-block:fl(64,110)}
-.mani .wrap{display:flex;flex-direction:column;gap:40px}
-.mani__txt{display:flex;flex-direction:column;align-items:flex-start}
-.mani__h2{font-size:fl(30,64);line-height:1.125;letter-spacing:-.03em}
-.mani__h2 .ln+.ln{margin-top:4px}
-.mani__play{margin-top:fl(24,40);font-family:var(--f-serif);font-size:fl(20,30);line-height:1.4}
-.mani__cta{margin-top:fl(24,48);min-width:min(407px,100%)}
-.mani__2x{position:absolute;z-index:0;left:auto;right:-40px;top:auto;bottom:-60px;font-weight:800;font-size:fl(300,676.667);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:3px rgba(20,20,20,.09);pointer-events:none;user-select:none}
-/* celular com vídeo */
-.cel{position:relative;align-self:center;width:min(300px,100%);aspect-ratio:437.136/797;border:8.831px solid var(--cor-moldura-celular);border-radius:52.986px;background:var(--cor-superficie-base);overflow:hidden;flex:none}
-.cel__video{position:absolute;inset:-8.831px;background:var(--cor-video-vazio)}
-.cel__video iframe,.cel__video video,.cel__capa{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.cel__notch{position:absolute;left:50%;top:11px;width:27.8%;height:33px;transform:translateX(-50%);border-radius:var(--raio-pilula);background:var(--cor-superficie-base);z-index:2}
-.cel__play{position:absolute;left:50%;top:50%;width:88.31px;height:88.31px;transform:translate(-50%,-50%);padding:0;border:0;background:none;border-radius:50%;z-index:2}
-button.cel__play{cursor:pointer}
-.cel__play svg{width:100%;height:100%}
-@media(min-width:1024px){
-  .mani .wrap{flex-direction:row;align-items:center;justify-content:space-between}
-  .cel{width:437.136px;margin-right:8px}
-  .mani__2x{right:auto;left:calc(50% + 58px);bottom:auto;top:260px;font-size:676.667px;line-height:676.667px;letter-spacing:-27.0667px}
-  .mani__cta{min-width:407px}
-}
-
 /* ---------- 03 Os três dobros ---------- */
-.dob__sub{margin-top:28px;max-width:760px;font-size:fl(18,24);line-height:1.417;color:rgba(255,255,255,.8)}
-.dob__sub b{color:var(--cor-branco)}
-.dob__cards{margin-top:56px;display:grid;grid-template-columns:1fr;gap:16px}
+/* título em 1 linha no desktop (Figma 2148:1599: 72/80, grifo a 6px do texto) */
+.dob{padding-bottom:fl(64,117)}
+.dob__h2{line-height:1.111}
+.dob__cards{margin-top:fl(40,80);display:grid;grid-template-columns:1fr;gap:16px}
 .dcard{position:relative;overflow:hidden;min-height:0;padding:32px 32px 40px;border:1px solid rgba(255,255,255,.1);border-radius:var(--raio-card);color:var(--cor-superficie-base);background:var(--cor-branco)}
 .dcard--escuro{background:var(--cor-card-escuro);color:var(--cor-branco)}
 .dcard--ciano{background:var(--cor-acento-ciano)}
@@ -330,7 +330,9 @@ button.cel__play{cursor:pointer}
 .dcard--escuro .dcard__kick{color:var(--cor-acento-ciano)}
 .dcard__t{margin-top:10px;font-weight:800;font-size:fl(36,48);line-height:1.1;letter-spacing:-.03em;text-transform:uppercase}
 .dcard__t .ln{display:block}
-.dcard__t .oo{--oo-d:.9em;vertical-align:-.1em}
+/* grifo nas palavras "tempo", "acesso" e "prática": caixa #0ff (branca no card ciano), texto #141414, 7px de recuo, raio 8 */
+.dcard__g{display:inline-block;padding:0 7px;border-radius:var(--raio-grifo);background:var(--cor-acento-ciano);color:var(--cor-superficie-base)}
+.dcard--ciano .dcard__g{background:var(--cor-branco)}
 .dcard__p{position:relative;z-index:1;margin-top:15px;font-family:var(--f-serif);font-size:17px;line-height:25px}
 .dcard--escuro .dcard__p{color:var(--cor-texto-suave)}
 .dcard__p b{font-weight:700}
@@ -353,7 +355,6 @@ button.cel__play{cursor:pointer}
   .dcard--tempo .dcard__t{line-height:47.334px}
   .dcard--acesso .dcard__t{line-height:55px}
   .dcard--pratica .dcard__t{line-height:53px}
-  .dcard--tempo .dcard__t .oo{--oo-d:.77em;vertical-align:-.08em}
   .dcard__p{position:absolute;left:32px;right:32px;margin:0;max-width:373px}
   .dcard--tempo .dcard__p{top:226px}
   .dcard--acesso .dcard__p{top:240px}
@@ -363,19 +364,21 @@ button.cel__play{cursor:pointer}
 }
 
 /* ---------- 03b Prova e garantia ---------- */
-.prova{padding-top:fl(48,51);padding-bottom:fl(64,120)}
+.prova{padding-top:fl(48,51);padding-bottom:fl(64,152)}
 .prova__h2{text-align:center;font-size:fl(32,72);line-height:1.222;letter-spacing:-.03em}
 .prova__h2 .ln{display:block}
 .prova__h2 .ln+.ln{margin-top:1px}
 .prova__h2 .hl{border-radius:0;padding:0 .167em}
-@media(min-width:1024px){.prova__h2 .hl{height:83px;line-height:83px}}
+@media(min-width:1024px){.prova__h2 .hl{height:83px;line-height:83px}.prova__h2 .ln:first-child{line-height:83px}}
 .gcard{position:relative;margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:28px 24px;border:1px solid var(--cor-acento-ciano);border-radius:var(--raio-card);background:var(--cor-superficie-vidro);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .gcard__selo{width:96px;height:96px;flex:none}
 .gcard__txt{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .gcard__pill{display:inline-flex;align-items:center;min-height:26px;padding:4px 12px;border-radius:var(--raio-pilula);background:var(--cor-acento-ciano);color:var(--cor-superficie-base);font-weight:800;font-size:12px;line-height:16px;letter-spacing:.04em}
 .gcard__t{font-weight:800;font-size:fl(26,40);line-height:1.1;letter-spacing:-.02em}
 .gcard__p{font-family:var(--f-serif);font-size:fl(17,19);line-height:1.474;color:var(--cor-texto-suave);max-width:1000px}
-.prova__cta{display:flex;justify-content:center;margin-top:42px}
+.gcard__p b{font-weight:700;color:var(--cor-branco)}
+.gcard__fecho{font-weight:700;font-size:fl(17,20);line-height:1.3;color:var(--cor-acento-ciano)}
+.prova__cta{display:flex;justify-content:center;margin-top:40px}
 .prova__cta .btn{min-width:min(407px,100%)}
 .prova__vz{position:absolute;left:calc(50% + 470px);top:415px;width:632.3px;height:416px;max-width:none;pointer-events:none;z-index:0}
 @media(min-width:768px){.gcard{flex-direction:row;align-items:center;gap:32px;padding:40px}.gcard__selo{width:120px;height:120px}}
@@ -383,8 +386,10 @@ button.cel__play{cursor:pointer}
 @media(max-width:1279px){.prova__vz{display:none}}
 
 /* ---------- 05 Histórias de alunos ---------- */
+.hist{padding-bottom:fl(56,78)}
+.hist .h2 .ln+.ln{margin-top:4px}
 .hist__trilho{margin-top:56px;display:flex;gap:20px}
-.hcard{flex:0 0 256px;display:flex;flex-direction:column;gap:14px;padding:14px 14px 24px;border:1px solid var(--cor-borda-card);border-radius:var(--raio-card);background:var(--cor-branco);color:var(--cor-superficie-base);min-height:462px}
+.hcard{flex:0 0 256px;display:flex;flex-direction:column;gap:14px;padding:14px 14px 24px;border:1px solid var(--cor-borda-card);border-radius:var(--raio-card);background:var(--cor-branco);color:var(--cor-superficie-base);min-height:436px}
 .hcard__m{position:relative;height:300px;border-radius:var(--raio-midia);background:var(--cor-card-escuro);overflow:hidden}
 .hcard__m img,.hcard__m iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .hcard__play{position:absolute;left:50%;top:50%;width:56px;height:56px;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none}
@@ -394,8 +399,6 @@ button.hcard__play{cursor:pointer}
 .hcard__k{font-weight:700;font-size:12px;line-height:16px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,20,20,.6)}
 .hcard__t{font-weight:700;font-size:20px;line-height:26px;letter-spacing:-.01em}
 .hist__pontos{display:none}
-.hist__cta{display:flex;justify-content:center;margin-top:56px}
-.hist__cta .btn{min-width:min(407px,100%)}
 @media(max-width:1023px){
   .hist__trilho{margin-inline:calc(-1*var(--gutter));padding:4px var(--gutter) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .hist__trilho::-webkit-scrollbar{display:none}
@@ -404,83 +407,9 @@ button.hcard__play{cursor:pointer}
   .hist__pontos button{width:44px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer}
   .hist__pontos button::after{content:"";width:10px;height:10px;border-radius:50%;background:rgba(20,20,20,.2);transition:width .2s,background-color .2s}
   .hist__pontos button[aria-current=true]::after{width:24px;border-radius:5px;background:var(--cor-superficie-base)}
-  .hist__cta{margin-top:32px}
 }
 @media(min-width:768px) and (max-width:1023px){.hcard{flex-basis:calc((100% - 2*var(--gutter) - 40px)/2.6)}}
 @media(min-width:1024px){.hcard{flex:1 1 0;min-width:0}.hcard__m{height:300px}}
-
-/* ---------- 06 Pra quem é ---------- */
-.pq__lista{margin-top:56px;display:grid;grid-template-columns:1fr;gap:16px}
-.pq__lista li{display:flex;align-items:center;gap:20px;min-height:100px;padding:24px;border:1px solid rgba(255,255,255,.1);border-radius:var(--raio-card);background:var(--cor-superficie-vidro);font-weight:700;font-size:fl(18,24);line-height:1.292;letter-spacing:-.01em}
-.pq__lista svg{width:40px;height:40px;flex:none}
-.pq__fecho{margin-top:fl(56,96);text-align:center;font-weight:800;font-size:fl(26,52);line-height:1.154;letter-spacing:-.03em;text-transform:uppercase}
-.pq__fecho .ln{display:block}
-.pq__fecho .ln+.ln{margin-top:8px}
-.pq__fecho .hl{padding:0 7px}
-@media(min-width:768px){.pq__lista{grid-template-columns:repeat(2,1fr);gap:20px}}
-@media(min-width:1024px){.pq__lista li{height:128px;padding:32px}}
-
-/* ---------- 07 Como entrar ---------- */
-.como__h2{line-height:.986}
-.como__h2 .ln+.ln{margin-top:4px}
-.como__h2 .oo{--oo-d:.71em;vertical-align:-.05em}
-.passos{margin-top:fl(40,64);display:flex;flex-direction:column;gap:0}
-.passo{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding:32px 28px 0;border:1px solid var(--cor-borda-card);border-radius:var(--raio-card);background:var(--cor-branco);color:var(--cor-superficie-base)}
-.passo--ciano{background:var(--cor-acento-ciano);border-color:transparent}
-.passo__n{display:flex;align-items:center;justify-content:center;width:65px;height:65px;border-radius:36px;background:var(--cor-acento-ciano);font-weight:800;font-size:28px;letter-spacing:-.02em}
-.passo--ciano .passo__n{background:var(--cor-superficie-base);color:var(--cor-acento-ciano)}
-.passo__t{font-weight:800;font-size:fl(26,34);line-height:1.059;letter-spacing:-.02em;text-transform:uppercase}
-.passo__p{font-family:var(--f-serif);font-size:fl(17,19);line-height:1.45;color:rgba(20,20,20,.78)}
-.passo--ciano .passo__p{color:var(--cor-superficie-base)}
-.passo__seta{display:flex;justify-content:center;padding:10px 0}
-/* mockup no rodapé do card: encosta na borda inferior e é cortado por ela (overflow do .passo) */
-.passo__mock{margin:auto -28px 0;padding-top:20px;display:flex;justify-content:center;align-items:flex-end}
-.passo__mock picture{display:flex;justify-content:center;width:100%}
-.passo__mock img{display:block;height:auto}
-.passo__mock--cel img{width:min(220px,calc(100vw - 2*var(--gutter) - 40px))}
-.passo__mock--ipad img{width:min(300px,calc(100vw - 2*var(--gutter) - 40px))}
-.passo__seta svg{width:44px;height:44px;transform:rotate(90deg)}
-.como__cta{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.como__cta .btn{min-width:min(429px,100%)}
-.como__nota{font-size:16px;line-height:22px;color:#707070}
-@media(max-width:1023px){
-  /* timeline vertical: os cards viram uma linha com marcador */
-  .passos{position:relative}
-}
-@media(min-width:1024px){
-  .como{padding-top:66px;padding-bottom:67px}
-  .como__h2{padding-top:12px;line-height:71px}
-  .como__h2 .ln+.ln{margin-top:0}
-  .passos{margin-top:44px;flex-direction:row;align-items:stretch;gap:0}
-  .passo{flex:1 1 0;min-width:0;min-height:553px;padding:50px 40px 0}
-  .passo__p{line-height:1.35}
-  .passo--ciano{border:0}
-  .passo--ciano .passo__t,.passo--ciano .passo__p{margin-right:-20px} /* Figma: 353px no passo 03 */
-  .passo__mock{margin-inline:-40px;padding-top:7px}
-  .passo__mock--cel img{width:min(227px,calc(100% - 16px))}
-  .passo__mock--ipad img{width:min(372px,calc(100% - 40px))}
-  .passo__seta{flex:0 0 60px;align-items:flex-start;padding:222px 0 0}
-  .passo__seta svg{transform:none}
-}
-
-/* ---------- 08 Quem vai te guiar ---------- */
-.prof .wrap{display:flex;flex-direction:column;align-items:center;gap:40px}
-.prof__foto{position:relative;width:260px;height:260px;flex:none}
-.prof__foto::before{content:"";position:absolute;inset:0;border:3px solid var(--cor-acento-ciano);border-radius:50%}
-.prof__circ{position:absolute;inset:calc(20px*260/600);border-radius:50%;background:var(--cor-acento-ciano);overflow:hidden}
-.prof__circ img{position:absolute;max-width:none;width:181.3%;height:auto;left:-39.46%;top:-5.36%}
-.prof__txt{display:flex;flex-direction:column;align-items:flex-start;gap:24px;width:100%;max-width:700px}
-.prof__kick{color:var(--cor-acento-ciano)}
-.prof__h2 .ln+.ln{margin-top:4px}
-.prof__p{font-family:var(--f-serif);font-size:fl(18,22);line-height:1.5;color:rgba(255,255,255,.82)}
-.prof__dest{width:100%;padding:24px;border-radius:var(--raio-card);background:var(--cor-acento-ciano);color:var(--cor-superficie-base);font-weight:700;font-size:fl(19,24);line-height:1.292;letter-spacing:-.01em}
-@media(min-width:1024px){
-  .prof{padding-block:120px}
-  .prof .wrap{flex-direction:row;justify-content:space-between;gap:60px}
-  .prof__foto{width:min(600px,44vw);height:auto;aspect-ratio:1}
-  .prof__circ{inset:3.333%}
-  .prof__dest{padding:28px 32px}
-}
 
 /* ---------- 09 / 04 Perguntas frequentes ---------- */
 .faq{padding-bottom:fl(64,120)}
@@ -511,7 +440,7 @@ button.hcard__play{cursor:pointer}
 @media(max-width:767px){.faq__btn{padding:18px 16px 18px 20px;gap:14px;line-height:24px}.faq__it.aberto .faq__btn{padding:17px 15px 11px 19px}.faq__rt{padding:0 20px 20px}.faq__it.aberto .faq__rt{padding:0 19px 19px}}
 
 /* ---------- 10 Fechamento (faixa ciano) ---------- */
-.fech{padding-block:fl(56,82)}
+.fech{padding-block:fl(56,117)}
 .fech__2x{position:absolute;z-index:0;top:124px;left:calc(50% + 450px);font-weight:800;font-size:640px;line-height:640px;letter-spacing:-25.6px;color:transparent;-webkit-text-stroke:3px rgba(20,20,20,.1);pointer-events:none;user-select:none;white-space:nowrap}
 .fech .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 .fech__kick{font-size:fl(13,18);line-height:18px}
@@ -521,8 +450,6 @@ button.hcard__play{cursor:pointer}
 .fech__tag{margin-top:fl(20,40);font-family:var(--f-serif);font-size:fl(20,28);line-height:36px}
 .fech__tag b{font-weight:800}
 .fech__cta{margin-top:26px;min-width:min(454px,100%)}
-.fech__gar{margin-top:24px;max-width:640px;font-size:16px;line-height:23px;opacity:.85}
-.fech__gar b{font-weight:800}
 /* Modelo B: alinhado à esquerda, 3 linhas */
 .fech--b{padding-block:fl(56,108) fl(64,100)}
 .fech--b .wrap{align-items:flex-start;text-align:left}
