@@ -143,7 +143,8 @@
     });
 
     /* Envio ao AC como o embed oficial (proc.php?jsonp=true). A resposta traz um trecho de JS do AC: ele NÃO é
-       executado, só lido. "_show_thank_you(" = sucesso; "_show_error(" = erro (a mensagem do AC aparece no form).
+       executado, só lido. action "show_thank_you" ou "redirect" = sucesso; "_show_error(" = erro (a mensagem do AC
+       aparece no form).
        O evento de lead só é empurrado no sucesso; clique, validação e erros não geram evento. */
     function enviarAc(form, digitos) {
       var cfg = window.OFAN_FORM || {};
@@ -157,8 +158,11 @@
         return r.json();
       }).then(function (data) {
         clearTimeout(timer);
-        var js = String((data && data.js) || '');
-        if (js.indexOf('_show_thank_you(') >= 0) return sucesso(form, digitos, cfg);
+        var js = String((data && data.js) || ''), acao = String((data && data.action) || '');
+        // sucesso = "mostrar agradecimento" OU "redirecionar" (o form 119 está configurado para redirecionar; a
+        // URL do AC não é seguida: vamos para o nosso obrigado, sem e-mail/telefone na URL)
+        if (acao === 'show_thank_you' || acao === 'redirect' || js.indexOf('_show_thank_you(') >= 0 ||
+            /location\.href\s*=/.test(js)) return sucesso(form, digitos, cfg);
         var m = js.match(/_show_error\(\s*(['"])[^'"]*\1\s*,\s*(['"])((?:\\.|(?!\2)[\s\S])*)\2/);
         var txt = m ? m[3].replace(/\\(.)/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
         falha(txt || MSG.envio, 'ac', js.slice(0, 300));
