@@ -257,16 +257,28 @@ b,strong{font-weight:700}
   .hero__card{width:380px}
 }
 
-/* H1 das A (v1 e v2, Figma 2148:496 / 2153:756, 09/12/2026): "A Aloud te dá" em 84,33px e "O DOBR●●" em 101px, entrelinha 83px,
-   tracking -3,4px. A 1ª linha termina alinhada ao fim do ●● (73px de diâmetro, 2px abaixo do topo da linha). O tamanho segue a
-   largura disponível até o do Figma; --h1k = largura da 1ª linha em 84,33px / 84,33.
-   HOTFIX 09/12/2026 (Instagram no Android quebrava em 4 linhas: o zoom de texto do sistema aumenta a fonte e a 1ª linha
-   ocupava 100% da largura): cada linha tem white-space:nowrap (sempre 2 linhas, ●● colado no DOBR) e no celular o tamanho é
-   11,5vw (a 1ª linha ocupa ~74% da largura útil: cabe com zoom de texto de até ~135%). No desktop (≥1024px) continua 84,33px. */
-.hero--novo .hero__h1{--h1k:5.61;font-size:clamp(30px,min(11.5vw,(100vw - 2*var(--gutter) - var(--safe-l) - var(--safe-r))/var(--h1k)),84.33px);line-height:.98423;letter-spacing:-.04032em}
-.hero--novo .hero__h1 .ln{white-space:nowrap}
-.hero--novo .hero__h1 .ln2{font-size:1.19767em;line-height:.82178;letter-spacing:-.03366em;text-transform:uppercase}
-.hero--novo .hero__h1 .oo{--oo-d:.72277em;vertical-align:top;top:.0198em;margin-left:0}
+/* H1 das A (v1 e v2, Figma 2161:889 / 2153:756): "A Aloud te dá" em 84,33px e "O DOBR●●" em 101px, entrelinha 83px, tracking -4%.
+   No Figma a distância entre as linhas de base é 83px; no navegador cada linha centraliza a própria fonte na entrelinha e a 2ª
+   (fonte maior) ficava 6px mais baixa: o .ln2 sobe .365 × (101 - 84,33) / 101 = .06025em (.365 = (ascender .98 - descender
+   .25) / 2 da Switzer).
+   ●● = vetor do Figma (2161:891 / 2153:758, 114,85 × 73 em 1920) dentro do .oo, desenhado como mais um "O" da Switzer 800
+   (unitsPerEm 1000): altura = a do O (de -18 a 698 = .716em; as maiúsculas retas têm 680), base no mesmo overshoot do O
+   (-.018em abaixo da linha de base, por vertical-align, sem top fixo) e recuo esquerdo do O (.034em). Tudo em em: fica alinhado
+   em qualquer tamanho de fonte. */
+.hero--novo .hero__h1{font-size:84.33px;line-height:.98423;letter-spacing:-.04032em}
+.hero--novo .hero__h1 .ln2{position:relative;top:-.06025em;font-size:1.19767em;line-height:.82178;letter-spacing:-.04032em;text-transform:uppercase}
+.hero--novo .hero__h1 .oo{--oo-d:.716em;width:calc(var(--oo-d)*1.57334);vertical-align:-.018em;top:0;margin-left:.034em}
+.hero--novo .hero__h1 .oo::before,.hero--novo .hero__h1 .oo::after{content:none}
+.hero--novo .hero__h1 .oo svg{display:block;width:100%;height:100%}
+/* Celular e tablet (HOTFIX 09/12/2026: o Instagram no Android quebrava em 4 linhas, porque o zoom de texto do sistema aumenta a
+   fonte e a 1ª linha ocupava 100% da largura): 2 linhas fixas (nowrap) e 11,5vw (a 1ª linha ocupa ~74% da largura útil e cabe
+   com zoom de texto de até ~135%); --h1k = largura da 1ª linha em 84,33px / 84,33. */
+@media(max-width:1023px){
+  .hero--novo .hero__h1{--h1k:5.61;font-size:clamp(30px,min(11.5vw,(100vw - 2*var(--gutter) - var(--safe-l) - var(--safe-r))/var(--h1k)),84.33px)}
+  .hero--novo .hero__h1 .ln{white-space:nowrap}
+}
+/* 1024 a 1279px (fora do Figma): a coluna tem 440px e a 1ª linha em 84,33px tem 473px; 78px = 440 / 5,61 (2 linhas, mesma proporção) */
+@media(min-width:1024px) and (max-width:1279px){.hero--novo .hero__h1{font-size:78px}}
 /* v1: subtítulo e lista do Figma 2161:888 */
 .hero--ac .hero__sub{max-width:419px}
 .hero--ac .hero__lista{gap:7px}
@@ -276,6 +288,16 @@ b,strong{font-weight:700}
      faixa): as duas colunas encostam embaixo */
   .hero.hero--novo .hero__in{align-content:flex-end;align-items:flex-end;padding-bottom:198px}
   .hero.hero--novo .hero__txt,.hero.hero--novo .hero__card{top:0;align-self:flex-end}
+  /* Figma (dobra em y -21 nos dois frames): v1 2104:69 card 299-696, coluna 235 (lista até 700, 4px abaixo do card);
+     v2 2107:1229 card 357,5-754,5, coluna 217 (lista até 756) */
+  .hero.hero--ac .hero__in{padding-bottom:257px}
+  .hero.hero--ac .hero__txt{top:4px;left:1px}
+  .hero.hero--ac .hero__card{left:1px}
+  .hero.hero--novo.hero--fx .hero__txt{top:1px}
+  /* foto: caixa do Figma 1136 × 1384 (object-fit cover; o arquivo é 1136 × 1409) com o topo em y 89 da página */
+  .hero--novo .hero__foto img{aspect-ratio:1136/1384;object-fit:cover}
+  .hero--novo.hero--fx .hero__foto{margin-top:0}
+  .hero--novo.hero--fx .hero__foto img{top:45px}
   .hero--novo .hero__h1{margin-bottom:5px}
   .hero--ac .hero__txt{gap:28px}
   .hero--novo.hero--fx .hero__txt{gap:18px}

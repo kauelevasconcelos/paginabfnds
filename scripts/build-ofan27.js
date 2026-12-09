@@ -206,8 +206,8 @@ function Hero({ modelo, continua, usados, cta }) {
       ${btn({ cls: 'hero__cta' })}`;
   // H1 da A: "A Aloud te dá / O DOBR●●" (2 linhas de tamanhos diferentes; a 1ª termina alinhada ao fim do ●●)
   const h1 = a
-    // 2 linhas fixas (nowrap); o leitor de tela lê só o texto do .sr-only (as linhas visuais ficam com aria-hidden)
-    ? '<h1 class="hero__h1" id="h1"><span class="sr-only">A Aloud te dá o dobro</span><span class="ln" aria-hidden="true">A Aloud te dá</span><span class="ln ln2" aria-hidden="true">o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>'
+    // 2 linhas fixas (nowrap no celular); o leitor de tela lê só o .sr-only (linhas visuais com aria-hidden); ●● = vetor do Figma 2161:891
+    ? '<h1 class="hero__h1" id="h1"><span class="sr-only">A Aloud te dá o dobro</span><span class="ln" aria-hidden="true">A Aloud te dá</span><span class="ln ln2" aria-hidden="true">o <span class="nw">dobr<span class="oo" role="img" aria-label="o"><svg viewBox="0 0 114.854 73" width="114.854" height="73" aria-hidden="true" focusable="false"><circle cx="78.3534" cy="36.5" r="36.5" fill="#0ff"/><circle cx="36.5001" cy="36.5" r="36.5" fill="#fff"/></svg></span></span></span></h1>'
     : '<h1 class="hero__h1" id="h1"><span class="ln">A Aloud te</span><span class="ln">dá o dobr<span class="oo" role="img" aria-label="o"></span></span></h1>';
   return `<section class="hero hero--${modelo.toLowerCase()}${continua ? '' : ' hero--unica'}${!continua && a ? ' hero--fx' : ''}${a ? ' hero--novo' : ''}${ac ? ' hero--ac' : ''}" id="topo" aria-labelledby="h1">
   <span class="hero__fita" aria-hidden="true">O DOBRO O DOBRO O DOBRO</span>
