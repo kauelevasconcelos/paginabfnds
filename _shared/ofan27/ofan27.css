@@ -259,8 +259,12 @@ b,strong{font-weight:700}
 
 /* H1 das A (v1 e v2, Figma 2148:496 / 2153:756, 09/12/2026): "A Aloud te dá" em 84,33px e "O DOBR●●" em 101px, entrelinha 83px,
    tracking -3,4px. A 1ª linha termina alinhada ao fim do ●● (73px de diâmetro, 2px abaixo do topo da linha). O tamanho segue a
-   largura disponível até o do Figma (cabe em 360px sem quebrar palavra); --h1k = largura da 1ª linha em 84,33px / 84,33 */
-.hero--novo .hero__h1{--h1k:5.61;font-size:min(84.33px,(100vw - 2*var(--gutter) - var(--safe-l) - var(--safe-r))/var(--h1k));line-height:.98423;letter-spacing:-.04032em}
+   largura disponível até o do Figma; --h1k = largura da 1ª linha em 84,33px / 84,33.
+   HOTFIX 09/12/2026 (Instagram no Android quebrava em 4 linhas: o zoom de texto do sistema aumenta a fonte e a 1ª linha
+   ocupava 100% da largura): cada linha tem white-space:nowrap (sempre 2 linhas, ●● colado no DOBR) e no celular o tamanho é
+   11,5vw (a 1ª linha ocupa ~74% da largura útil: cabe com zoom de texto de até ~135%). No desktop (≥1024px) continua 84,33px. */
+.hero--novo .hero__h1{--h1k:5.61;font-size:clamp(30px,min(11.5vw,(100vw - 2*var(--gutter) - var(--safe-l) - var(--safe-r))/var(--h1k)),84.33px);line-height:.98423;letter-spacing:-.04032em}
+.hero--novo .hero__h1 .ln{white-space:nowrap}
 .hero--novo .hero__h1 .ln2{font-size:1.19767em;line-height:.82178;letter-spacing:-.03366em;text-transform:uppercase}
 .hero--novo .hero__h1 .oo{--oo-d:.72277em;vertical-align:top;top:.0198em;margin-left:0}
 /* v1: subtítulo e lista do Figma 2161:888 */
