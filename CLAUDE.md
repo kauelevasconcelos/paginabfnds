@@ -453,7 +453,7 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 
 | Pasta | Modelo | Frame | Endereço |
 |---|---|---|---|
-| `pc-lpm-ofan27v1/` | A · dobra contínua | `2148:472` (até 09/12/2026: `2104:57`) | https://hub.aloud.com.br/pc-lpm-ofan27v1/ |
+| `pc-lpm-ofan27v1/` | A · dobra contínua | `2104:57` ("… (pc-lpm-an27v1) V2", 9699px) | https://hub.aloud.com.br/pc-lpm-ofan27v1/ |
 | `pc-lpm-ofan27v2/` | A · dobra única | `2107:1228` | https://hub.aloud.com.br/pc-lpm-ofan27v2/ |
 | `pc-lpm-ofan27v3/` | B · dobra contínua | `2107:1338` | https://hub.aloud.com.br/pc-lpm-ofan27v3/ |
 | `pc-lpm-ofan27v4/` | B · dobra única | `2107:2656` | https://hub.aloud.com.br/pc-lpm-ofan27v4/ |
@@ -482,22 +482,29 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   U+0152–0153, U+2013–2014, U+2018–201E, U+2022, U+2026, U+20AC e U+2122 (Switzer 92 → 54 KB nos 5 pesos). Texto novo com
   caractere fora disso aparece na fonte do sistema: gerar o subconjunto de novo a partir dos originais do Fontshare (novo hash).
 - **Ajustes do Figma de 08/12/2026:** a A · dobra única (hoje a v2) ganhou a faixa do topo (mesmo `Faixa()` da B; no desktop o header
-  fica a 24px da faixa e a dobra tem 909px, para o frame seguir com 1036px). Páginas com faixa (v2, v3, v4) fazem preload da
+  fica a 24px da faixa e a dobra tem 909px, para o frame seguir com 1036px). Na A · contínua (v1), "Como entrar" (node `2104:479`,
+  1042px) tem cards de 553px com mockup no rodapé, cortado pela borda do card: imagens exportadas do Figma em 1x/2x
+  (`mock-form`, `mock-conversa`, `mock-ipad`, AVIF + WebP, `loading="lazy"`), centralizadas na timeline do celular (220px, iPad 300px).
+  Páginas com faixa (v2, v3, v4) fazem preload da
   Switzer 700. O `svgClean` remove ``: com CRLF no checkout, os `<symbol>` do sprite saíam com `</svg>` sobrando.
-- **Layout novo da v1 e hero nova da v2 (Figma `2148:472` e `2107:1228`, 09/12/2026):**
-  - v1, nesta ordem: header (CTA "Quero o Dobro"), hero, "Tudo o que entra no Dobro" (`2148:563`), +70 mil e garantia (`2148:695`),
-    histórias (`2148:1193`, sem CTA abaixo), "Por que escolher a Aloud?" (FAQ de 5 perguntas, a 1ª aberta, `2148:995`), fechamento
-    ciano (`2148:1132`, sem a linha de garantia) e rodapé. **Saíram da v1:** Manifesto (com o vídeo), Pra quem é, Como entrar (com
-    os mockups), Quem vai te guiar e o FAQ antigo, junto com o CSS, os ícones `check-perfil`/`seta` do sprite e os arquivos
-    `manifesto-*` e `mock-*` (só a v1 usava). Os componentes estão no histórico do git (commit anterior a esta mudança).
+- **v1 atualizada pelo frame longo `2104:57` V2 e hero nova da v2 (`2107:1228`), 09/12/2026:**
+  - **A versão curta da A · contínua (frame `2148:472`, sem Manifesto, Pra quem é, Como entrar e Quem vai te guiar) existe no
+    Figma mas NÃO está publicada** em nenhum endereço (decisão de 09/12/2026). Ela chegou a ficar no ar na v1 por ~1 h no mesmo
+    dia (commit `dd5225e`) e foi revertida (`3a8a576`).
+  - v1, na ordem do Figma: header (CTA "Quero o Dobro"), hero, Manifesto (`2104:353`, 940px), "Tudo o que entra no Dobro"
+    (`2161:762`, seção nova no lugar da `2104:153`: selo 2×, grifo em "tempo"/"acesso"/"prática", nota e "E você ainda leva"),
+    +70 mil e garantia (`2104:282`), histórias (`2104:886`, títulos curtos), Pra quem é, Como entrar, Quem vai te guiar, FAQ
+    "Por que escolher a Aloud?" (`2104:572`, 11 perguntas, a 1ª aberta), fechamento (com o microtexto de garantia) e rodapé.
+    No Figma o frame do Manifesto passa por baixo da seção seguinte (termina em 1970, a próxima começa em 1893): o que aparece
+    são 940px, e é isso que a página reproduz. Posições das seções em 1920: diferença de 1 a 3px para o Figma.
   - CTAs da v1 = "Quero garantir o Dobro" (`CONFIG.ctaV1`; header `CONFIG.ctaV1Header`), inclusive o botão do formulário: muda o
     texto e o `data-txt` (de onde o `ofan27.js` repõe o texto depois do envio); id, name, type e o resto do form iguais. A v2, a v3
     e a v4 seguem com "Fazer minha pré-matrícula".
   - Hero das A (v1 e v2, classe `hero--novo`; a v1 também `hero--ac`): H1 "A Aloud te dá" (84,33px) / "O DOBR●●" (101px), a 1ª
     linha termina no fim do ●● (diferença ≤1px). Fonte = `min(84,33px, largura útil / 5,61)`: cabe em 360px sem quebrar palavra.
-    Desktop: base da lista = base do card (`align-items:flex-end` + `padding-bottom` da hero; 0px de diferença em 1280, 1440 e
-    1920); 2× à direita, atrás do Matheus, na posição do Figma. A v1 tem subtítulo e lista próprios (`txtV1` do build); a v2
-    mantém os dela. As B (v3, v4) não mudaram (conferido por captura: idênticas pixel a pixel antes/depois).
+    Desktop: base da lista = base do card, 198px acima da base da dobra (0px de diferença em 1280, 1440 e 1920); 2× à direita,
+    atrás do Matheus, na posição do Figma. A v1 tem subtítulo e lista próprios (`txtV1` do build, `2161:888`); a v2 mantém os
+    dela. As B (v3, v4) não mudaram (conferido por captura: idênticas pixel a pixel antes/depois).
 - **Hero no celular e no tablet (<1024px), decisão da design (Renata, 08/12/2026):** o "2×" vazado fica dentro do `.hero__foto`,
   atrás do Matheus e recortado pelo bloco da foto. Não existe frame mobile no Figma. Nas dobras únicas o form vem antes da foto.
 - **FAQ (v1 e v3; as dobras únicas não têm FAQ), corrigido em 08/12/2026:** as respostas abertas apareciam com o topo das letras
@@ -572,6 +579,9 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)
   e as fotos 320×400 da v22 (copiadas para `pc-lpm-ofan27v1/img/hist-*`). O vídeo só carrega no clique (youtube-nocookie).
   Categorias e títulos curtos do Figma `2148:1248` desde 09/12/2026.
-- **Vídeo do manifesto:** esteve na v1 de 09/12/2026 até o layout novo do mesmo dia, que tirou a seção. O arquivo otimizado
-  (720×1280 H.264 CRF 28 + AAC 80k, faststart, 16 MB) está no histórico do git (`pc-lpm-ofan27v1/img/manifesto-d38f68b1.mp4`).
-- **TODOs (constante `CONFIG` do build):** indexação, sem exit pop-up.
+- **Vídeo do manifesto (v1, seção "Nesse Ano Novo", 09/12/2026):** `Manifesto_story.mp4` (fora do git; 1080×1920, 19 Mbps,
+  247 MB) recodificado em 720×1280 H.264 High CRF 28 + AAC 80k com `faststart` → `pc-lpm-ofan27v1/img/manifesto-<hash>.mp4`
+  (16 MB; o Pages aceita até 25 MiB por arquivo) + capa `manifesto-poster-<hash>.webp` (frame de 0,5 s, `loading="lazy"`).
+  `CONFIG.videoManifesto = 'manifesto'` (stem). O .mp4 só é baixado no clique do play. O pages.dev/preview ignora `Range`
+  (responde 200 com o arquivo inteiro); o `hub.` responde 206, que é o que o Safari precisa.
+- **TODOs (constante `CONFIG` do build):** indexação, corte de 35 s do manifesto, sem exit pop-up.
