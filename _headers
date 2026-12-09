@@ -74,6 +74,14 @@
   Cache-Control: public, max-age=31536000, immutable
 /pc-lpm-ofan27v1/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# Obrigado da OFAN 27: a URL leva e-mail e telefone (pedido do JV, 09/12/2026). Referrer só com a origem para fora
+# do site (o caminho e a query não vazam) e noindex em todos os domínios.
+/confirmacao-ofanv1
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex, nofollow
+/confirmacao-ofanv1/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex, nofollow
 # hub.aloud.com.br: nada do site é indexado por este domínio (vale para todo caminho; o pages.dev e o cronogramadosfluentes não são afetados)
 https://hub.aloud.com.br/*
   X-Robots-Tag: noindex

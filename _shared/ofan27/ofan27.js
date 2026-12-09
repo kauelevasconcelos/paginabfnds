@@ -127,6 +127,7 @@
       // telefone em E.164 + campos extras do AC (41 = número sem DDI, 42 = país, 43 = DDI)
       var d = tel.value.replace(/\D/g, '');
       hidden(form, 'phone').value = '+55' + d;
+      var em = form.querySelector('[data-v="email"]'); em.value = em.value.trim(); // o e-mail enviado = o da URL do obrigado
       hidden(form, 'field[41]').value = d;
       hidden(form, 'field[42]').value = 'br';
       hidden(form, 'field[43]').value = '55';
@@ -147,11 +148,12 @@
        aparece no form).
        O evento de lead só é empurrado no sucesso; clique, validação e erros não geram evento. */
     function enviarAc(form, digitos) {
+      var fd = new FormData(form); // o mesmo conteúdo enviado ao AC monta a URL do obrigado
       var cfg = window.OFAN_FORM || {};
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
       fetch('https://aloud.activehosted.com/proc.php?jsonp=true', {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        method: 'POST', body: fd, headers: { Accept: 'application/json' },
         credentials: 'omit', signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -162,7 +164,7 @@
         // sucesso = "mostrar agradecimento" OU "redirecionar" (o form 119 está configurado para redirecionar; a
         // URL do AC não é seguida: vamos para o nosso obrigado, sem e-mail/telefone na URL)
         if (acao === 'show_thank_you' || acao === 'redirect' || js.indexOf('_show_thank_you(') >= 0 ||
-            /location\.href\s*=/.test(js)) return sucesso(form, digitos, cfg);
+            /location\.href\s*=/.test(js)) return sucesso(form, digitos, cfg, fd);
         var m = js.match(/_show_error\(\s*(['"])[^'"]*\1\s*,\s*(['"])((?:\\.|(?!\2)[\s\S])*)\2/);
         var txt = m ? m[3].replace(/\\(.)/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
         falha(txt || MSG.envio, 'ac', js.slice(0, 300));
@@ -171,21 +173,33 @@
         falha(navigator.onLine === false ? MSG.rede : MSG.envio, 'rede', String((err && err.message) || err));
       });
     }
-    function sucesso(form, digitos, cfg) {
-      var email = form.querySelector('[data-v="email"]').value.trim().toLowerCase();
-      // a pesquisa do obrigado lê o lead do sessionStorage (mesma origem): e-mail e telefone não vão na URL
-      var utm = {}, q = new URLSearchParams(location.search), destino = new URLSearchParams();
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
-        var v = q.get(k);
-        if (v) { utm[k] = v; destino.set(k, v); }
+    /* URL do obrigado no padrão do redirect do AC (pedido do JV, 09/12/2026): a pesquisa (survey-gate) identifica o
+       lead pelos parâmetros. Ordem e nomes fixos; valores = o que foi ENVIADO ao AC neste envio (fd), com
+       encodeURIComponent; UTM vazia vai vazia. phone = campo phone do AC (+55 + DDD + número); phone_country_flag = "br"
+       (o mesmo que o AC devolveu em %PHONECOUNTRYFLAG% no redirect do form 119). O sessionStorage fica como reserva. */
+    var URL_OBRIGADO_CAMPOS = [
+      ['utm_source', 'field[281]'], ['utm_medium', 'field[283]'], ['utm_campaign', 'field[282]'],
+      ['utm_term', 'field[284]'], ['utm_content', 'field[285]'], ['email', 'email'], ['phone', 'phone']
+    ];
+    function urlObrigado(fd, cfg) {
+      var q = URL_OBRIGADO_CAMPOS.map(function (c) {
+        return c[0] + '=' + encodeURIComponent(String(fd.get(c[1]) || '').trim());
       });
+      q.push('phone_country_flag=' + encodeURIComponent('br'));
+      q.push('campaign_id=' + encodeURIComponent(cfg.campaignId || ''));
+      return 'https://' + location.host + (cfg.obrigado || '/') + '?' + q.join('&');
+    }
+    function sucesso(form, digitos, cfg, fd) {
+      var email = String(fd.get('email') || '').trim().toLowerCase();
+      var utm = {};
+      URL_OBRIGADO_CAMPOS.slice(0, 5).forEach(function (c) { var v = String(fd.get(c[1]) || '').trim(); if (v) utm[c[0]] = v; });
       try {
         sessionStorage.setItem('aloud_funnel_v1', JSON.stringify({
-          ts: Date.now(), email: email, phone: '+55' + digitos, country_iso: 'BR',
+          ts: Date.now(), email: email, phone: String(fd.get('phone') || '+55' + digitos), country_iso: 'BR',
           campaign_id: cfg.campaignId || undefined, utm: utm
         }));
       } catch (x) {}
-      var url = (cfg.obrigado || '/') + (destino.toString() ? '?' + destino.toString() : '');
+      var url = urlObrigado(fd, cfg);
       var foi = false;
       function ir() { if (foi) return; foi = true; location.assign(url); }
       window.dataLayer = window.dataLayer || [];

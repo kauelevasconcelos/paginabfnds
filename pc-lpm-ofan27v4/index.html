@@ -94,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.83333 10.25L8.66667 13L14.1667 7.33333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-check-b" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.8 10.3L8.7 13L14.2 7.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-icone-garantia" viewBox="0 0 32 32" fill="none"><path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#00FFFF" fill-opacity="0.3"/><path d="M16 7L23 9.8V14.8C23 19.3 20 22.9 16 24.6C12 22.9 9 19.3 9 14.8V9.8L16 7Z" stroke-width="1.8" stroke-linejoin="round" stroke="#141414"/><path d="M12.8 16L15.1 18.3L19.5 13.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol></defs></svg>
-<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v4","campaignId":""};(function () {
+<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v4","campaignId":"ofan27-leads"};(function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   root.classList.remove('no-js');
@@ -213,6 +213,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       aviso.hidden = true;
       var d = tel.value.replace(/\D/g, '');
       hidden(form, 'phone').value = '+55' + d;
+      var em = form.querySelector('[data-v="email"]'); em.value = em.value.trim(); // o e-mail enviado = o da URL do obrigado
       hidden(form, 'field[41]').value = d;
       hidden(form, 'field[42]').value = 'br';
       hidden(form, 'field[43]').value = '55';
@@ -231,11 +232,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
        aparece no form).
        O evento de lead só é empurrado no sucesso; clique, validação e erros não geram evento. */
     function enviarAc(form, digitos) {
+      var fd = new FormData(form); // o mesmo conteúdo enviado ao AC monta a URL do obrigado
       var cfg = window.OFAN_FORM || {};
       var ctrl = window.AbortController ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
       fetch('https://aloud.activehosted.com/proc.php?jsonp=true', {
-        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        method: 'POST', body: fd, headers: { Accept: 'application/json' },
         credentials: 'omit', signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -244,7 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         clearTimeout(timer);
         var js = String((data && data.js) || ''), acao = String((data && data.action) || '');
         if (acao === 'show_thank_you' || acao === 'redirect' || js.indexOf('_show_thank_you(') >= 0 ||
-            /location\.href\s*=/.test(js)) return sucesso(form, digitos, cfg);
+            /location\.href\s*=/.test(js)) return sucesso(form, digitos, cfg, fd);
         var m = js.match(/_show_error\(\s*(['"])[^'"]*\1\s*,\s*(['"])((?:\\.|(?!\2)[\s\S])*)\2/);
         var txt = m ? m[3].replace(/\\(.)/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
         falha(txt || MSG.envio, 'ac', js.slice(0, 300));
@@ -253,20 +255,33 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         falha(navigator.onLine === false ? MSG.rede : MSG.envio, 'rede', String((err && err.message) || err));
       });
     }
-    function sucesso(form, digitos, cfg) {
-      var email = form.querySelector('[data-v="email"]').value.trim().toLowerCase();
-      var utm = {}, q = new URLSearchParams(location.search), destino = new URLSearchParams();
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
-        var v = q.get(k);
-        if (v) { utm[k] = v; destino.set(k, v); }
+    /* URL do obrigado no padrão do redirect do AC (pedido do JV, 09/12/2026): a pesquisa (survey-gate) identifica o
+       lead pelos parâmetros. Ordem e nomes fixos; valores = o que foi ENVIADO ao AC neste envio (fd), com
+       encodeURIComponent; UTM vazia vai vazia. phone = campo phone do AC (+55 + DDD + número); phone_country_flag = "br"
+       (o mesmo que o AC devolveu em %PHONECOUNTRYFLAG% no redirect do form 119). O sessionStorage fica como reserva. */
+    var URL_OBRIGADO_CAMPOS = [
+      ['utm_source', 'field[281]'], ['utm_medium', 'field[283]'], ['utm_campaign', 'field[282]'],
+      ['utm_term', 'field[284]'], ['utm_content', 'field[285]'], ['email', 'email'], ['phone', 'phone']
+    ];
+    function urlObrigado(fd, cfg) {
+      var q = URL_OBRIGADO_CAMPOS.map(function (c) {
+        return c[0] + '=' + encodeURIComponent(String(fd.get(c[1]) || '').trim());
       });
+      q.push('phone_country_flag=' + encodeURIComponent('br'));
+      q.push('campaign_id=' + encodeURIComponent(cfg.campaignId || ''));
+      return 'https://' + location.host + (cfg.obrigado || '/') + '?' + q.join('&');
+    }
+    function sucesso(form, digitos, cfg, fd) {
+      var email = String(fd.get('email') || '').trim().toLowerCase();
+      var utm = {};
+      URL_OBRIGADO_CAMPOS.slice(0, 5).forEach(function (c) { var v = String(fd.get(c[1]) || '').trim(); if (v) utm[c[0]] = v; });
       try {
         sessionStorage.setItem('aloud_funnel_v1', JSON.stringify({
-          ts: Date.now(), email: email, phone: '+55' + digitos, country_iso: 'BR',
+          ts: Date.now(), email: email, phone: String(fd.get('phone') || '+55' + digitos), country_iso: 'BR',
           campaign_id: cfg.campaignId || undefined, utm: utm
         }));
       } catch (x) {}
-      var url = (cfg.obrigado || '/') + (destino.toString() ? '?' + destino.toString() : '');
+      var url = urlObrigado(fd, cfg);
       var foi = false;
       function ir() { if (foi) return; foi = true; location.assign(url); }
       window.dataLayer = window.dataLayer || [];

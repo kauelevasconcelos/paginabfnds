@@ -37,7 +37,7 @@ const CONFIG = {
   ac: { FORM_ID: '119', FORM_U: '6B1851939CEBA', FORM_OR: 'f721b188-2d82-4473-9aba-b0da1639369e' },
   OBRIGADO: '/confirmacao-ofanv1/',   // página de obrigado (pasta confirmacao-ofanv1/, com a pesquisa de qualificação)
   LEAD_EVENT: 'generate_lead',        // evento do dataLayer só no sucesso do AC (a v80 não tem evento próprio)
-  CAMPAIGN_ID: '',                    // TODO: campaign_id da pesquisa do obrigado (conversion_data); vazio = não envia
+  CAMPAIGN_ID: 'ofan27-leads',        // campaign_id da URL do obrigado e do sessionStorage (conversion_data da pesquisa; JV, 09/12/2026)
   termos: 'https://matheuswerner.com.br/termos-de-uso/',
   privacidade: 'https://matheuswerner.com.br/politicas-de-privacidade/',
   // Vídeo do manifesto: stem de um .mp4 em pc-lpm-ofan27v1/img (capa = '<stem>-poster'), id do YouTube ou URL .mp4.
