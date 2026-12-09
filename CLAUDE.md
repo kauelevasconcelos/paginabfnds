@@ -552,4 +552,9 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)
   e as fotos 320×400 da v22 (copiadas para `pc-lpm-ofan27v1/img/hist-*`). O vídeo só carrega no clique (youtube-nocookie).
-- **TODOs (constante `CONFIG` do build):** indexação, vídeo do manifesto, sem exit pop-up.
+- **Vídeo do manifesto (v1, seção "Nesse Ano Novo", 09/12/2026):** `Manifesto_story.mp4` (fora do git; 1080×1920, 19 Mbps,
+  247 MB) recodificado em 720×1280 H.264 High CRF 28 + AAC 80k com `faststart` → `pc-lpm-ofan27v1/img/manifesto-<hash>.mp4`
+  (16 MB; o Pages aceita até 25 MiB por arquivo) + capa `manifesto-poster-<hash>.webp` (frame de 0,5 s, `loading="lazy"`).
+  `CONFIG.videoManifesto = 'manifesto'` (stem). O .mp4 só é baixado no clique do play. O pages.dev/preview ignora `Range`
+  (responde 200 com o arquivo inteiro); o `hub.` responde 206, que é o que o Safari precisa.
+- **TODOs (constante `CONFIG` do build):** indexação, corte de 35 s do manifesto, sem exit pop-up.
