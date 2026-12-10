@@ -569,7 +569,7 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
-<script data-cfasync="false">window.OFAN_FORM=${JSON.stringify({ obrigado: CONFIG.OBRIGADO, evento: CONFIG.LEAD_EVENT, formId: String(CONFIG.ac.FORM_ID || ''), pagina: v, campaignId: CONFIG.CAMPAIGN_ID })};${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
+<script data-cfasync="false">window.OFAN_FORM=${JSON.stringify({ obrigado: CONFIG.OBRIGADO, evento: CONFIG.LEAD_EVENT, formId: String(CONFIG.ac.FORM_ID || ''), pagina: v, gtm: CONFIG.gtm, campaignId: CONFIG.CAMPAIGN_ID })};${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
 </body>
 </html>
 `;

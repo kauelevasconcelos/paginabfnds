@@ -110,7 +110,7 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
   </div>
 </footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.83333 10.25L8.66667 13L14.1667 7.33333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-check-b" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.8 10.3L8.7 13L14.2 7.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-icone-garantia" viewBox="0 0 32 32" fill="none"><path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#00FFFF" fill-opacity="0.3"/><path d="M16 7L23 9.8V14.8C23 19.3 20 22.9 16 24.6C12 22.9 9 19.3 9 14.8V9.8L16 7Z" stroke-width="1.8" stroke-linejoin="round" stroke="#141414"/><path d="M12.8 16L15.1 18.3L19.5 13.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol></defs></svg>
-<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v2","campaignId":"ofan27-leads"};(function () {
+<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v2","gtm":"GTM-56D2T4ST","campaignId":"ofan27-leads"};(function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   root.classList.remove('no-js');
@@ -298,21 +298,32 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
+      /* Redirect só quando as DUAS coisas terminarem: (a) o Lead do pixel (metaLead: Resource Timing ou LEAD_ESPERA_MS) e
+         (b) o eventCallback do GTM. Sem o GTM carregado (bloqueador), não espera por ele. Limite total: REDIRECT_MAX_MS. */
       var foi = false, gtmOk = false, fbOk = false;
-      function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
-      function ir() { gtmOk = true; seguir(); }
+      function seguir(forcar) { if (foi || (!forcar && (!gtmOk || !fbOk))) return; foi = true; location.assign(url); }
+      function ir() { gtmOk = true; seguir(); }
+      var gtmCarregado = !!(window.google_tag_manager && cfg.gtm && window.google_tag_manager[cfg.gtm]);
+      if (!gtmCarregado) gtmOk = true;
+      setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
       if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
+      var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
       metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
-        eventCallback: ir, eventTimeout: 2000,
-        event_id: leadEid, user_data: { email: email, phone_number: telE164 }
+        event_id: leadEid,
+        user_data: {
+          email: email, phone_number: telE164,
+          first_name: nomePartes[0] || '', last_name: nomePartes.slice(1).join(' '), fullname: nomeNorm
+        },
+        eventCallback: ir, eventTimeout: REDIRECT_MAX_MS
       });
-      setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
+    var REDIRECT_MAX_MS = 2000; // limite total entre o sucesso do AC e o redirect
     /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
        eventID), só no sucesso do AC. O fbq não tem callback: pronto() libera o redirect quando a requisição do Lead ao
        facebook.com/tr TERMINA (entrada de Resource Timing, que só aparece quando a resposta chega; GET com ev=Lead, ou

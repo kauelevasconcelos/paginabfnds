@@ -596,7 +596,12 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
     `<gtmBrowserId>_<id da carga><contador>` (`gtmBrowserId` no localStorage). Um script antes do GTM gera o do PageView e
     faz `{event:'ofan_meta_pageview', event_id}` no dataLayer + `window.ofanMeta.pageviewEventId`; o pixel usa o mesmo valor.
     No sucesso do AC o `generate_lead` leva também `event_id` (= eventID do fbq Lead, também em `window.ofanMeta.leadEventId`)
-    e `user_data: {email (trim, minúsculas), phone_number (E.164 +55…)}`. Ordem do envio mantida: fbq Lead → push → espera → redirect.
+    e `user_data: {email (trim, minúsculas), phone_number (E.164 +55…), first_name (1ª palavra), last_name (o resto, vazio se
+    só um nome), fullname}` (nome com trim, minúsculas e espaços simples). Ordem do envio mantida: fbq Lead → push → espera → redirect.
+  - **Redirect espera o pixel E o GTM** (10/12/2026): sai quando o Lead do pixel terminou (Resource Timing ou 1500 ms) **e** o
+    `eventCallback` do GTM foi chamado; sem o GTM carregado (`google_tag_manager['GTM-56D2T4ST']`, id em `OFAN_FORM.gtm`), não espera
+    por ele; limite total `REDIRECT_MAX_MS` = 2000 ms. Com o container vazio o callback vem em 0–2 ms. Medido (AC simulado, pixel
+    interceptado): push → redirect ~50 ms em rede rápida, ~610 ms com 600 ms de resposta do pixel (Slow 4G), 1510 ms com o pixel sem resposta.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
 - **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)

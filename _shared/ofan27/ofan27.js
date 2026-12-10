@@ -200,23 +200,35 @@
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
+      /* Redirect só quando as DUAS coisas terminarem: (a) o Lead do pixel (metaLead: Resource Timing ou LEAD_ESPERA_MS) e
+         (b) o eventCallback do GTM. Sem o GTM carregado (bloqueador), não espera por ele. Limite total: REDIRECT_MAX_MS. */
       var foi = false, gtmOk = false, fbOk = false;
-      function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
+      function seguir(forcar) { if (foi || (!forcar && (!gtmOk || !fbOk))) return; foi = true; location.assign(url); }
       function ir() { gtmOk = true; seguir(); }
+      var gtmCarregado = !!(window.google_tag_manager && cfg.gtm && window.google_tag_manager[cfg.gtm]);
+      if (!gtmCarregado) gtmOk = true;
+      setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
       // eventID do Lead: o mesmo valor vai ao fbq Lead, ao generate_lead (event_id) e a window.ofanMeta.leadEventId,
-      // para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas) e telefone E.164 (+55…), como foi ao AC.
+      // para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas), telefone E.164 (+55…) como foi ao AC,
+      // e o nome (trim, minúsculas, espaços simples): first_name = 1ª palavra, last_name = o resto (vazio se só um nome).
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
       if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
+      var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
       metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
-        eventCallback: ir, eventTimeout: 2000,
-        event_id: leadEid, user_data: { email: email, phone_number: telE164 }
+        event_id: leadEid,
+        user_data: {
+          email: email, phone_number: telE164,
+          first_name: nomePartes[0] || '', last_name: nomePartes.slice(1).join(' '), fullname: nomeNorm
+        },
+        eventCallback: ir, eventTimeout: REDIRECT_MAX_MS
       });
-      setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
+    var REDIRECT_MAX_MS = 2000; // limite total entre o sucesso do AC e o redirect
     /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
        eventID), só no sucesso do AC. O fbq não tem callback: pronto() libera o redirect quando a requisição do Lead ao
        facebook.com/tr TERMINA (entrada de Resource Timing, que só aparece quando a resposta chega; GET com ev=Lead, ou

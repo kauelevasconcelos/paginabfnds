@@ -173,7 +173,7 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
 </footer>
 <div class="cta-fixo" aria-hidden="true"><a class="btn " href="#pre-matricula">Fazer minha pré-matrícula</a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.83333 10.25L8.66667 13L14.1667 7.33333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-check-b" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.8 10.3L8.7 13L14.2 7.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-faq-aberto" viewBox="0 0 40 40" fill="none"><path d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40Z" fill="#141414"/><path d="M13 20H27" stroke-width="2.4" stroke-linecap="round" stroke="#00FFFF"/></symbol><symbol id="i-faq-fechado" viewBox="0 0 40 40" fill="none"><path d="M20 40C31.0457 40 40 31.0457 40 20C40 8.9543 31.0457 0 20 0C8.9543 0 0 8.9543 0 20C0 31.0457 8.9543 40 20 40Z" fill="#00FFFF"/><path d="M13 20H27M20 13V27" stroke-width="2.4" stroke-linecap="round" stroke="#141414"/></symbol><symbol id="i-icone-garantia" viewBox="0 0 32 32" fill="none"><path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#00FFFF" fill-opacity="0.3"/><path d="M16 7L23 9.8V14.8C23 19.3 20 22.9 16 24.6C12 22.9 9 19.3 9 14.8V9.8L16 7Z" stroke-width="1.8" stroke-linejoin="round" stroke="#141414"/><path d="M12.8 16L15.1 18.3L19.5 13.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-selo-escudo" viewBox="0 0 140 140" fill="none"><path d="M70 140C108.66 140 140 108.66 140 70C140 31.3401 108.66 0 70 0C31.3401 0 0 31.3401 0 70C0 108.66 31.3401 140 70 140Z" fill="#00FFFF" fill-opacity="0.14"/><path d="M70 30L100 42V64C100 83.5 87.2 99.6 70 107C52.8 99.6 40 83.5 40 64V42L70 30Z" fill="#00FFFF"/><path d="M57 70L66.5 79.5L84 61" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol></defs></svg>
-<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v3","campaignId":"ofan27-leads"};window.OFAN_ZODIAK=[[400,"/pc-lpm-ofan27v1/fonts/zodiak-400-5d8f3167.woff2"],[700,"/pc-lpm-ofan27v1/fonts/zodiak-700-b93aeb9e.woff2"],[800,"/pc-lpm-ofan27v1/fonts/zodiak-800-74c51580.woff2"]];(function () {
+<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v3","gtm":"GTM-56D2T4ST","campaignId":"ofan27-leads"};window.OFAN_ZODIAK=[[400,"/pc-lpm-ofan27v1/fonts/zodiak-400-5d8f3167.woff2"],[700,"/pc-lpm-ofan27v1/fonts/zodiak-700-b93aeb9e.woff2"],[800,"/pc-lpm-ofan27v1/fonts/zodiak-800-74c51580.woff2"]];(function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   root.classList.remove('no-js');
@@ -361,21 +361,32 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
+      /* Redirect só quando as DUAS coisas terminarem: (a) o Lead do pixel (metaLead: Resource Timing ou LEAD_ESPERA_MS) e
+         (b) o eventCallback do GTM. Sem o GTM carregado (bloqueador), não espera por ele. Limite total: REDIRECT_MAX_MS. */
       var foi = false, gtmOk = false, fbOk = false;
-      function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
-      function ir() { gtmOk = true; seguir(); }
+      function seguir(forcar) { if (foi || (!forcar && (!gtmOk || !fbOk))) return; foi = true; location.assign(url); }
+      function ir() { gtmOk = true; seguir(); }
+      var gtmCarregado = !!(window.google_tag_manager && cfg.gtm && window.google_tag_manager[cfg.gtm]);
+      if (!gtmCarregado) gtmOk = true;
+      setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
       if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
+      var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
       metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
-        eventCallback: ir, eventTimeout: 2000,
-        event_id: leadEid, user_data: { email: email, phone_number: telE164 }
+        event_id: leadEid,
+        user_data: {
+          email: email, phone_number: telE164,
+          first_name: nomePartes[0] || '', last_name: nomePartes.slice(1).join(' '), fullname: nomeNorm
+        },
+        eventCallback: ir, eventTimeout: REDIRECT_MAX_MS
       });
-      setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
+    var REDIRECT_MAX_MS = 2000; // limite total entre o sucesso do AC e o redirect
     /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
        eventID), só no sucesso do AC. O fbq não tem callback: pronto() libera o redirect quando a requisição do Lead ao
        facebook.com/tr TERMINA (entrada de Resource Timing, que só aparece quando a resposta chega; GET com ev=Lead, ou
