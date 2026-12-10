@@ -38,6 +38,10 @@ const CONFIG = {
   // Envio: fetch para proc.php?jsonp=true (como o embed do AC); só depois da resposta de sucesso faz o push de
   // LEAD_EVENT no dataLayer e vai para OBRIGADO. Sem JS, o form faz o POST nativo para o proc.php.
   ac: { FORM_ID: '119', FORM_U: '6B1851939CEBA', FORM_OR: 'f721b188-2d82-4473-9aba-b0da1639369e' },
+  // Nome genérico do evento do PageView da Meta no dataLayer (o hub.aloud.com.br vai receber outras campanhas; 10/12/2026)
+  // e a oferta, que vai nele, no push inicial do dataLayer e no generate_lead. Campanha nova no hub: trocar só OFERTA.
+  META_PAGEVIEW_EVENT: 'hub_meta_pageview',
+  OFERTA: 'ofan27',
   OBRIGADO: '/confirmacao-ofanv1/',   // página de obrigado (pasta confirmacao-ofanv1/, com a pesquisa de qualificação)
   LEAD_EVENT: 'generate_lead',        // evento do dataLayer só no sucesso do AC (a v80 não tem evento próprio)
   CAMPAIGN_ID: 'ofan27-leads',        // campaign_id da URL do obrigado e do sessionStorage (conversion_data da pesquisa; JV, 09/12/2026)
@@ -522,13 +526,14 @@ function page({ slug, modelo, continua }) {
 <link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>${modelo === 'B' || !continua ? `
 <link rel="preload" href="${asset('switzer-700')}" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="preload" as="image" href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
-<script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'ofan27',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
-<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (ofan_meta_pageview) e a
-     window.ofanMeta, para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
+<script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'${CONFIG.OFERTA}',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
+<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (CONFIG.META_PAGEVIEW_EVENT, com a oferta)
+     e a window.ofanMeta / window.hubMeta (mesmos valores), para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
 <script data-cfasync="false">(function(w){var P='${CONFIG.metaPixel}',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
 try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
 w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
-w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.dataLayer.push({event:'ofan_meta_pageview',event_id:e});})(window);</script>
+w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.hubMeta=w.hubMeta||{};w.hubMeta.pageviewEventId=e;
+w.dataLayer.push({event:'${CONFIG.META_PAGEVIEW_EVENT}',event_id:e,oferta:'${CONFIG.OFERTA}'});})(window);</script>
 <!-- Google Tag Manager -->
 <script data-cfasync="false">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -569,7 +574,7 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
-<script data-cfasync="false">window.OFAN_FORM=${JSON.stringify({ obrigado: CONFIG.OBRIGADO, evento: CONFIG.LEAD_EVENT, formId: String(CONFIG.ac.FORM_ID || ''), pagina: v, gtm: CONFIG.gtm, campaignId: CONFIG.CAMPAIGN_ID })};${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
+<script data-cfasync="false">window.OFAN_FORM=${JSON.stringify({ obrigado: CONFIG.OBRIGADO, evento: CONFIG.LEAD_EVENT, formId: String(CONFIG.ac.FORM_ID || ''), pagina: v, gtm: CONFIG.gtm, campaignId: CONFIG.CAMPAIGN_ID, oferta: CONFIG.OFERTA })};${continua ? `window.OFAN_ZODIAK=${JSON.stringify([400, 700, 800].map((w) => [w, asset('zodiak-' + w)]))};` : ''}${js}</script>
 </body>
 </html>
 `;

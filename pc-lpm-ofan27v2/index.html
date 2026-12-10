@@ -10,12 +10,13 @@
 <link rel="preload" href="/pc-lpm-ofan27v1/fonts/switzer-700-defae3d8.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp" imagesrcset="/pc-lpm-ofan27v1/img/matheus-600-05e758e0.webp 600w, /pc-lpm-ofan27v1/img/matheus-900-12edc738.webp 900w, /pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp 1136w, /pc-lpm-ofan27v1/img/matheus-1600-76535e37.webp 1600w, /pc-lpm-ofan27v1/img/matheus-2160-c3f37ce0.webp 2160w" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'ofan27v2',oferta:'ofan27',modelo:'A',dobra:'unica'});</script>
-<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (ofan_meta_pageview) e a
-     window.ofanMeta, para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
+<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (CONFIG.META_PAGEVIEW_EVENT, com a oferta)
+     e a window.ofanMeta / window.hubMeta (mesmos valores), para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
 <script data-cfasync="false">(function(w){var P='463718029855153',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
 try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
 w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
-w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.dataLayer.push({event:'ofan_meta_pageview',event_id:e});})(window);</script>
+w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.hubMeta=w.hubMeta||{};w.hubMeta.pageviewEventId=e;
+w.dataLayer.push({event:'hub_meta_pageview',event_id:e,oferta:'ofan27'});})(window);</script>
 <!-- Google Tag Manager -->
 <script data-cfasync="false">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -110,7 +111,7 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
   </div>
 </footer>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-check" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.83333 10.25L8.66667 13L14.1667 7.33333" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-check-b" viewBox="0 0 20 20" fill="none"><path d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#00FFFF"/><path d="M5.8 10.3L8.7 13L14.2 7.3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol><symbol id="i-icone-garantia" viewBox="0 0 32 32" fill="none"><path d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z" fill="#00FFFF" fill-opacity="0.3"/><path d="M16 7L23 9.8V14.8C23 19.3 20 22.9 16 24.6C12 22.9 9 19.3 9 14.8V9.8L16 7Z" stroke-width="1.8" stroke-linejoin="round" stroke="#141414"/><path d="M12.8 16L15.1 18.3L19.5 13.7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/></symbol></defs></svg>
-<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v2","gtm":"GTM-56D2T4ST","campaignId":"ofan27-leads"};(function () {
+<script data-cfasync="false">window.OFAN_FORM={"obrigado":"/confirmacao-ofanv1/","evento":"generate_lead","formId":"119","pagina":"ofan27v2","gtm":"GTM-56D2T4ST","campaignId":"ofan27-leads","oferta":"ofan27"};(function () {
   'use strict';
   var doc = document, root = doc.documentElement;
   root.classList.remove('no-js');
@@ -307,14 +308,17 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
       if (!gtmCarregado) gtmOk = true;
       setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
-      if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
+      if (leadEid) {
+        window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid;
+        window.hubMeta = window.hubMeta || {}; window.hubMeta.leadEventId = leadEid;
+      }
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
       var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
       var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
       metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
+        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: cfg.oferta || 'ofan27',
         event_id: leadEid,
         user_data: {
           email: email, phone_number: telE164,

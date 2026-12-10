@@ -208,18 +208,21 @@
       var gtmCarregado = !!(window.google_tag_manager && cfg.gtm && window.google_tag_manager[cfg.gtm]);
       if (!gtmCarregado) gtmOk = true;
       setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
-      // eventID do Lead: o mesmo valor vai ao fbq Lead, ao generate_lead (event_id) e a window.ofanMeta.leadEventId,
-      // para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas), telefone E.164 (+55…) como foi ao AC,
+      // eventID do Lead: o mesmo valor vai ao fbq Lead, ao generate_lead (event_id) e a window.ofanMeta.leadEventId
+      // (e window.hubMeta.leadEventId, nome genérico do hub), para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas), telefone E.164 (+55…) como foi ao AC,
       // e o nome (trim, minúsculas, espaços simples): first_name = 1ª palavra, last_name = o resto (vazio se só um nome).
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
-      if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
+      if (leadEid) {
+        window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid;
+        window.hubMeta = window.hubMeta || {}; window.hubMeta.leadEventId = leadEid;
+      }
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
       var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
       var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
       metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
-        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
+        event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: cfg.oferta || 'ofan27',
         event_id: leadEid,
         user_data: {
           email: email, phone_number: telE164,

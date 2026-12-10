@@ -594,8 +594,14 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
     `teste-ofan27-claude@aloud.com.br`; nenhum envio ao AC): desconsiderar.
   - **eventID exposto ao GTM (10/12/2026, para o CAPI do time de mídia deduplicar):** formato
     `<gtmBrowserId>_<id da carga><contador>` (`gtmBrowserId` no localStorage). Um script antes do GTM gera o do PageView e
-    faz `{event:'ofan_meta_pageview', event_id}` no dataLayer + `window.ofanMeta.pageviewEventId`; o pixel usa o mesmo valor.
-    No sucesso do AC o `generate_lead` leva também `event_id` (= eventID do fbq Lead, também em `window.ofanMeta.leadEventId`)
+    faz `{event:'hub_meta_pageview', event_id, oferta:'ofan27'}` no dataLayer (antes do `gtm.js`) +
+    `window.ofanMeta.pageviewEventId` e `window.hubMeta.pageviewEventId` (mesmo valor); o pixel usa o mesmo valor.
+    **Nome genérico desde 10/12/2026** (pedido do time de mídia: o `hub.` vai receber outras campanhas): até então o evento
+    era `ofan_meta_pageview`, sem `oferta`. O nome e a oferta vêm do `CONFIG` do build (`META_PAGEVIEW_EVENT`, `OFERTA`; a
+    `OFERTA` vale também para o push inicial e o `generate_lead`, via `OFAN_FORM.oferta`): campanha nova no hub = trocar a `OFERTA`.
+    `window.ofanMeta` foi mantido para não quebrar nada; `window.hubMeta` tem os mesmos valores.
+    No sucesso do AC o `generate_lead` leva também `event_id` (= eventID do fbq Lead, também em `window.ofanMeta.leadEventId`
+    e `window.hubMeta.leadEventId`), `oferta`
     e `user_data: {email (trim, minúsculas), phone_number (E.164 +55…), first_name (1ª palavra), last_name (o resto, vazio se
     só um nome), fullname}` (nome com trim, minúsculas e espaços simples). Ordem do envio mantida: fbq Lead → push → espera → redirect.
   - **Redirect espera o pixel E o GTM** (10/12/2026): sai quando o Lead do pixel terminou (Resource Timing ou 1500 ms) **e** o
