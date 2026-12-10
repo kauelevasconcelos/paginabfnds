@@ -622,14 +622,22 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 
 ## Caixa viral do Kit do Aluno (página do Pomodoro, 10/12/2026, PROVISÓRIA)
 
-**Endereço: `https://aloud.com.br/welcome`** (10/12/2026). Worker **`kit-do-aluno-router`** (`workers/kit-do-aluno-router/`,
-`node test.mjs` 21 casos), publicado sem rotas (versão `ec73434e`); rota `aloud.com.br/welcome*` (id `e95e2824bd034002840ff81d3f23fa2d`,
-zona aloud.com.br `6fb5a47d…`) criada pela API (as 3 rotas `crm.`/`crm-dev.` da zona ficaram intactas). `/welcome` → 301 `/welcome/`;
-`/welcome/` → `pages.dev/kit-do-aluno/`; `/welcome/desktop/` e `/welcome/mobile/` → as duas páginas (sem barra → 301 com barra);
-outros `/welcome/…` → 404; `/welcome-x` e afins → WordPress. `Cache-Control: no-cache`. A zona injeta só a detecção de bots e o
-link oculto `/cdn-cgi/content` (Rocket Loader não reescreve). Rollback: `DELETE` da rota (o `/welcome` volta ao 404 do WordPress).
-O endereço antigo `hub.aloud.com.br/kit-do-aluno[/desktop|/mobile]` faz 301 para o novo (`functions/_middleware.js`, só no host `hub.`;
-no pages.dev a pasta continua abrindo, e é de lá que o Worker busca). **Desde 10/12/2026 são os dois HTML recebidos,
+**Endereço: `https://aloud.com.br/welcome`** (10/12/2026), **sempre sem nada no fim** (pedido do usuário: nada de `/desktop/`).
+Worker **`kit-do-aluno-router`** (`workers/kit-do-aluno-router/`, `node test.mjs` 26 casos; versão `46729491`, publicado com
+`wrangler deploy` sem rotas no `wrangler.jsonc`); rota `aloud.com.br/welcome*` (id `e95e2824bd034002840ff81d3f23fa2d`, zona
+aloud.com.br `6fb5a47d…`) criada pela API (as 3 rotas `crm.`/`crm-dev.` da zona ficaram intactas).
+- `/welcome` (e `/welcome/index.html`) serve direto, sem redirect, `pages.dev/kit-do-aluno/mobile/` para celular e `…/desktop/` para o
+  resto, com a query string. Celular = `Sec-CH-UA-Mobile: ?1` ou User-Agent com `Mobi`/`iPhone`/`iPod`/`Android…Mobile`/etc.;
+  iPad e tablets Android ficam com o desktop. `Vary: User-Agent, Sec-CH-UA-Mobile`, `Cache-Control: no-cache`.
+- `/welcome/` e `/welcome/desktop|mobile[/]` (endereços usados por algumas horas em 10/12/2026) → 301 `/welcome` com a query string;
+  outros `/welcome/…` → 404; `/welcome-x` e afins → WordPress.
+- A zona injeta só a detecção de bots e o link oculto `/cdn-cgi/content` (Rocket Loader não reescreve).
+- Rollback: `DELETE` da rota (o `/welcome` volta ao 404 do WordPress).
+- O endereço antigo `hub.aloud.com.br/kit-do-aluno[/…]` faz 301 para `https://aloud.com.br/welcome` (`functions/_middleware.js`, só no
+  host `hub.`; no pages.dev a pasta continua abrindo, e é de lá que o Worker busca). O `kit-do-aluno/index.html` (redirecionador
+  pela largura) só é usado no pages.dev.
+
+**Desde 10/12/2026 são os dois HTML recebidos,
 sem nenhuma alteração** (pedido do usuário: a versão responsiva que juntava os dois, com `KIT_CONFIG` e botão travado até a
 metade do vídeo, saiu; está no commit `cea0301`):
 - `kit-do-aluno/desktop/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-desktop.html` (byte a byte).
