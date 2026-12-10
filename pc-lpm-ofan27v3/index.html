@@ -17,6 +17,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-56D2T4ST');</script>
 <!-- End Google Tag Manager -->
+<!-- Meta Pixel (mesma configuração da tag do GTM-P9ZJRS9R da Black: consent grant, init, trackSingle com eventID) -->
+<script data-cfasync="false">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+(function(w){var P='463718029855153',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
+try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
+w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};
+fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party_collection:'true'},{eventID:w.OFAN_PIXEL.eid()});})(window);</script>
+<!-- End Meta Pixel -->
 <title>Oferta de Ano Novo – A Aloud te dá o dobro – OFAN27V3 – Matheus Werner</title>
 <meta name="description" content="Ano novo, inglês em dobro, com a sua fluência garantida em contrato. Faça a sua pré-matrícula na Oferta de Ano Novo da Aloud.">
 <meta name="robots" content="noindex, nofollow">
@@ -38,6 +48,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-56D2T4ST" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=463718029855153&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 <div class="faixa" role="note">Ano Novo · Vagas limitadas</div>
 <div class="hdr-s"><header class="hdr" role="banner">
@@ -346,14 +357,43 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
-      var foi = false;
-      function ir() { if (foi) return; foi = true; location.assign(url); }
+      var foi = false, gtmOk = false, fbOk = false;
+      function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
+      function ir() { gtmOk = true; seguir(); }
+      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
         eventCallback: ir, eventTimeout: 2000
       });
       setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
+    }
+    /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
+       eventID), só no sucesso do AC. pronto() libera o redirect quando a requisição ao facebook.com/tr termina ou em 300 ms;
+       sem o fbevents.js (bloqueado), libera na hora. */
+    function metaLead(email, ph, nome, pronto) {
+      var feito = false, obs = null;
+      function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
+      try {
+        var px = window.OFAN_PIXEL, fbq = window.fbq;
+        if (!px || typeof fbq !== 'function') return fim();
+        var partes = nome.trim().toLowerCase().split(/\s+/), am = { em: email, ph: ph };
+        if (partes[0]) am.fn = partes[0];
+        if (partes.length > 1) am.ln = partes[partes.length - 1];
+        var carregado = !!fbq.callMethod;
+        if (carregado && window.PerformanceObserver) {
+          try {
+            obs = new PerformanceObserver(function (l) {
+              l.getEntries().forEach(function (e) { if (/facebook\.com\/tr/.test(e.name) && /ev=Lead/.test(e.name)) fim(); });
+            });
+            obs.observe({ type: 'resource' });
+          } catch (x) { obs = null; }
+        }
+        fbq('init', px.id, am);
+        fbq('trackSingle', px.id, 'Lead', {}, { eventID: px.eid() });
+        if (!carregado) return fim();
+        setTimeout(fim, 300);
+      } catch (x) { fim(); }
     }
     function falha(msg, tipo, detalhe) {
       reset();

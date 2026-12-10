@@ -200,14 +200,43 @@
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
-      var foi = false;
-      function ir() { if (foi) return; foi = true; location.assign(url); }
+      var foi = false, gtmOk = false, fbOk = false;
+      function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
+      function ir() { gtmOk = true; seguir(); }
+      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
         eventCallback: ir, eventTimeout: 2000
       });
       setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
+    }
+    /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
+       eventID), só no sucesso do AC. pronto() libera o redirect quando a requisição ao facebook.com/tr termina ou em 300 ms;
+       sem o fbevents.js (bloqueado), libera na hora. */
+    function metaLead(email, ph, nome, pronto) {
+      var feito = false, obs = null;
+      function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
+      try {
+        var px = window.OFAN_PIXEL, fbq = window.fbq;
+        if (!px || typeof fbq !== 'function') return fim();
+        var partes = nome.trim().toLowerCase().split(/\s+/), am = { em: email, ph: ph };
+        if (partes[0]) am.fn = partes[0];
+        if (partes.length > 1) am.ln = partes[partes.length - 1];
+        var carregado = !!fbq.callMethod;
+        if (carregado && window.PerformanceObserver) {
+          try {
+            obs = new PerformanceObserver(function (l) {
+              l.getEntries().forEach(function (e) { if (/facebook\.com\/tr/.test(e.name) && /ev=Lead/.test(e.name)) fim(); });
+            });
+            obs.observe({ type: 'resource' });
+          } catch (x) { obs = null; }
+        }
+        fbq('init', px.id, am);
+        fbq('trackSingle', px.id, 'Lead', {}, { eventID: px.eid() });
+        if (!carregado) return fim();
+        setTimeout(fim, 300);
+      } catch (x) { fim(); }
     }
     function falha(msg, tipo, detalhe) {
       reset();
