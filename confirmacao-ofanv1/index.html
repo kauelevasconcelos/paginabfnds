@@ -7,6 +7,59 @@
 <title>Confirmação · O Dobro · Aloud</title>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600,700,800,900&display=swap">
+<!-- Lead da URL → cookies + sessionStorage, ANTES do GTM (10/12/2026). Cookies no formato da tag HTML do GTM-P9ZJRS9R
+     que os grava na v80 (e-mail em minúsculas; telefone sem espaço, hífen, parênteses e "+", com 55 na frente; 400 dias;
+     path=/), mas host-only e SameSite=Lax. O sessionStorage aloud_funnel_v1 é a reserva que a pesquisa já lê; depois o
+     e-mail, o telefone e o phone_country_flag saem da URL (UTMs e campaign_id ficam). Sem e-mail/telefone na URL, nada muda. -->
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(location.search);
+    var email = String(p.get('email') || '').trim().toLowerCase();
+    var phone = String(p.get('phone') || '').trim();
+    var pais = String(p.get('phone_country_flag') || '').trim().toUpperCase();
+    if (/^%[A-Z_]+%$/.test(email)) email = '';
+    if (/^%[A-Z_]+%$/.test(phone)) phone = '';
+    if (!email && !phone) return;
+    var exp = new Date(Date.now() + 3456E4 * 1E3).toUTCString();
+    function cookie(nome, valor) {
+      if (valor && /^[^\s;,]+$/.test(valor)) document.cookie = nome + '=' + valor + '; SameSite=Lax; Secure; expires=' + exp + '; path=/';
+    }
+    function telGtm(a) {
+      a = a.replace(/\s/g, '').replace(/-/g, '').replace(/\(|\)/g, '').normalize('NFD').replace(/[̀-ͯ]/g, '');
+      if (!a) return '';
+      if (a.indexOf('0') === 0) a = a.substring(1);
+      if (a.indexOf('+') === 0) a = a.substring(1);
+      return a.indexOf('55') === 0 ? a.replace(/^55(0\d+)/, '55$1') : '55' + a;
+    }
+    cookie('cookie_email', email);
+    cookie('cookie_telefone', phone ? telGtm(phone) : '');
+    try {
+      var rec = {};
+      try { rec = JSON.parse(sessionStorage.getItem('aloud_funnel_v1') || '{}') || {}; } catch (x) { rec = {}; }
+      var utm = rec.utm && typeof rec.utm === 'object' ? rec.utm : {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
+        var v = String(p.get(k) || '').trim(); if (v && !/^%[A-Z_]+%$/.test(v)) utm[k] = v;
+      });
+      rec.ts = Date.now();
+      if (email) rec.email = email;
+      if (phone) rec.phone = phone;
+      if (pais) rec.country_iso = pais;
+      if (p.get('campaign_id')) rec.campaign_id = String(p.get('campaign_id')).trim();
+      rec.utm = utm;
+      sessionStorage.setItem('aloud_funnel_v1', JSON.stringify(rec));
+      // só tira da URL se a reserva ficou gravada (a pesquisa lê dela quando a URL não tem e-mail/telefone)
+      if (JSON.parse(sessionStorage.getItem('aloud_funnel_v1')).ts === rec.ts && history.replaceState) {
+        var fica = location.search.replace(/^\?/, '').split('&').filter(function (s) {
+          var k = s.split('=')[0]; try { k = decodeURIComponent(k); } catch (x) {}
+          return s && k !== 'email' && k !== 'phone' && k !== 'phone_country_flag';
+        });
+        history.replaceState(history.state, '', location.pathname + (fica.length ? '?' + fica.join('&') : '') + location.hash);
+      }
+    } catch (x) {}
+  } catch (x) {}
+})();
+</script>
 <!-- Google Tag Manager (mesmo contêiner da página de confirmação atual). Só carrega com a página publicada, nunca em arquivo local. -->
 <script>
 if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) {

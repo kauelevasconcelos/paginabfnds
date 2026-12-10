@@ -561,17 +561,21 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
     Valores = o que foi enviado ao AC (campos 281/283/282/284/285, `email` sem espaços, `phone` = `+55`+DDD+número), com
     `encodeURIComponent`; UTM vazia vai vazia; sem UTM nenhuma o `utm_source` é o do field 281 (`direto` ou o domínio do
     referrer). `phone_country_flag=br` e o formato do phone são os que o AC devolveu no redirect real do form 119. O
-    `sessionStorage` `aloud_funnel_v1` continua gravado (reserva: a pesquisa lê a URL primeiro). Não tirar os parâmetros
-    com `replaceState` sem pedido. O `_headers` manda `Referrer-Policy: strict-origin-when-cross-origin` e
+    `sessionStorage` `aloud_funnel_v1` continua gravado (reserva: a pesquisa lê a URL primeiro). No obrigado, `email`,
+    `phone` e `phone_country_flag` saem da URL com `replaceState` antes do GTM (ver o obrigado abaixo). O `_headers` manda `Referrer-Policy: strict-origin-when-cross-origin` e
     `X-Robots-Tag: noindex, nofollow` em `/confirmacao-ofanv1/*`.
   - **GTM-P9ZJRS9R (versão 15) não lê e-mail/telefone da URL:** o `lead_qualificado` (GA4 + Meta) dispara com
     `survey_completed` + caminho com "confirmacao" + `mql_income` = true e pega e-mail/telefone dos cookies
     `cookie_email`/`cookie_telefone`, gravados por uma tag HTML no `gtm.formSubmit` lendo o form do Elementor
-    (`input#form-field-email`, `name="phone"`) com `domain=.cronogramadosfluentes.com.br`: no `hub.` esses cookies não existem.
-    Quem lê a URL é a pesquisa (`survey-gate-normalized`).
+    (`input#form-field-email`, `name="phone"`) com `domain=.cronogramadosfluentes.com.br`. No `hub.` quem grava é o script
+    inline do obrigado (abaixo). Quem lê a URL é a pesquisa (`survey-gate-normalized`).
   - Testado em 08/12/2026 com o AC simulado (sucesso, erro do AC, erro de rede, HTTP 500) e GTM/pixels bloqueados.
-- **Obrigado `https://hub.aloud.com.br/confirmacao-ofanv1/`** (pasta `confirmacao-ofanv1/`, HTML recebido pronto, sem
-  mudanças): pesquisa de qualificação (`survey-gate-normalized` da aloud-etl, `surveyId` `ppt-lpm-cdf-v1`) que lê o lead do
+- **Obrigado `https://hub.aloud.com.br/confirmacao-ofanv1/`** (pasta `confirmacao-ofanv1/`, HTML recebido pronto; única
+  mudança, 10/12/2026: script inline no `<head>`, antes do GTM, que lê `email`/`phone` da URL e grava `cookie_email` (minúsculas)
+  e `cookie_telefone` (sem espaço, hífen, parênteses e `+`, com 55 na frente), como a tag do GTM-P9ZJRS9R, mas host-only,
+  `path=/`, 400 dias, `SameSite=Lax; Secure`; atualiza o `sessionStorage` `aloud_funnel_v1` e tira `email`, `phone` e
+  `phone_country_flag` da URL com `replaceState` (UTMs e `campaign_id` ficam). A pesquisa lê o lead uma vez, ao abrir:
+  URL, senão o `sessionStorage` (30 min). Sem e-mail/telefone na URL, o script não faz nada): pesquisa de qualificação (`survey-gate-normalized` da aloud-etl, `surveyId` `ppt-lpm-cdf-v1`) que lê o lead do
   `sessionStorage` (ou de `?email=`/`?phone=`); sem lead, mostra "sessão expirada". GTM `GTM-P9ZJRS9R` (a regra
   `lead_qualificado` dele exige "confirmacao" na URL e o evento `survey_completed`). Fonte Switzer do Fontshare (CDN).
   `CAMPAIGN_ID` do build = `ofan27-leads` (URL e sessionStorage). TODO: conferir o `surveyId`.
