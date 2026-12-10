@@ -54,14 +54,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta-col{grid-area:cta;width:100%;margin-top:22px}
 
 .headline{display:flex;flex-direction:column;gap:6px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
-.h1{font-size:clamp(30px,9.2vw,40px);line-height:1;color:#fff;white-space:nowrap}
-.h2{font-size:clamp(36px,11vw,48px);line-height:1.05;color:var(--cyan);white-space:nowrap}
+.h1{font-size:clamp(25px,7.6vw,32px);line-height:1;color:#fff;white-space:nowrap}
+.h2{font-size:clamp(30px,9vw,38px);line-height:1.05;color:var(--cyan);white-space:nowrap}
 .hl{display:inline-block;background:var(--hl);color:var(--ink);border-radius:.12em;padding:0 .08em;line-height:1.05}
-.sub{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:17px;line-height:1.3}
+.sub{margin-top:16px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.3}
 .sub i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--cyan);color:var(--ink)}
 .sub svg{width:14px;height:14px}
 .ver{margin-top:18px;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:transparent;
-  border:1px solid rgba(255,255,255,.55);color:#ddd;font-weight:500;font-size:16px;cursor:pointer;transition:background-color .15s,border-color .15s}
+  border:1px solid rgba(255,255,255,.55);color:#ddd;font-weight:500;font-size:15px;cursor:pointer;transition:background-color .15s,border-color .15s}
 .ver:hover{background:rgba(255,255,255,.06);border-color:#fff}
 .ver svg{width:18px;height:18px;transition:transform .2s}
 .ver .d{display:none}
@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* Botão do Pomodoro: travado (com a barra de progresso do vídeo) → liberado */
 .cta{position:relative;isolation:isolate;overflow:hidden;width:100%;height:58px;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  border-radius:999px;text-decoration:none;font-weight:800;font-size:16px;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;border:1px solid transparent;
+  border-radius:999px;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;border:1px solid transparent;
   transition:background-color .3s,color .3s,box-shadow .3s,transform .12s}
 .cta svg{flex:none;width:20px;height:20px}
 .cta .lock{display:none}
@@ -122,16 +122,16 @@ footer{border-top:1px solid rgba(255,255,255,.08);background:var(--bg)}
   .video-col{width:auto;margin:0}
   .video{width:auto;height:clamp(500px,calc(100svh - 240px),760px);max-width:none}
   .headline{gap:10px}
-  .h1{font-size:clamp(50px,4.4vw,63px)}
-  .h2{font-size:clamp(60px,5.2vw,75px)}
-  .sub{font-size:clamp(22px,2vw,28px);margin-top:18px}
-  .sub i{width:32px;height:32px}
+  .h1{font-size:clamp(40px,3.5vw,50px)}
+  .h2{font-size:clamp(48px,4.2vw,60px)}
+  .sub{font-size:clamp(18px,1.6vw,22px);margin-top:16px}
+  .sub i{width:28px;height:28px}
   .sub svg{width:18px;height:18px}
-  .ver{height:52px;font-size:18px;padding:0 24px;margin-top:22px}
+  .ver{height:50px;font-size:16px;padding:0 24px;margin-top:22px}
   .ver .m{display:none}
   .ver .d{display:block}
   .ver:hover svg{transform:translateX(3px)}
-  .cta{width:auto;height:62px;padding:0 34px;font-size:18px}
+  .cta{width:auto;height:58px;padding:0 32px;font-size:16px}
   .hint{text-align:left;padding-left:34px}
   .video .play b{width:96px;height:96px}
   .video .play b svg{width:34px;height:34px}
@@ -139,7 +139,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);background:var(--bg)}
   .foot-in{width:min(1360px,calc(100% - 80px));flex-direction:row;gap:32px 48px;text-align:left;height:96px;padding:0;font-size:12px}
   .foot-in .links{margin-left:auto}
 }
-@media (max-width:360px){.main{padding-left:6px;padding-right:6px}.h1{font-size:28px}.h2{font-size:33px}.cta{font-size:14.5px}}
+@media (max-width:360px){.main{padding-left:6px;padding-right:6px}.h1{font-size:24px}.h2{font-size:28px}.cta{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
