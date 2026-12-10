@@ -6,6 +6,8 @@
 // hoje vazia (as B da D-007, v33/v35/v37, ficaram aqui até 26/11/2026, quando o depoimento foi autorizado). Produção = paginabfnds-v1.pages.dev, o alias
 // main.paginabfnds-v1.pages.dev e as URLs de deployment (<hash de 8 hex>.paginabfnds-v1.pages.dev). Os previews de
 // branch (<branch>.paginabfnds-v1.pages.dev) continuam abrindo. Para liberar uma página, tire-a da lista.
+// Papel 3: no hub.aloud.com.br, /kit-do-aluno[/…] faz 301 para https://aloud.com.br/welcome/[desktop/|mobile/] com a query
+// string (a página do Kit do Aluno mudou de endereço em 10/12/2026; o Worker kit-do-aluno-router busca no pages.dev, sem loop).
 // Qualquer outra requisição segue normalmente; em caso de erro também segue (nunca derruba o site).
 const BLOCKED = new Set(['/claude.md']);
 const BLOCKED_PREFIXES = ['/workers', '/_shared', '/scripts'];
@@ -25,6 +27,11 @@ export async function onRequest({ request, next }) {
         status: 404,
         headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' },
       });
+    }
+    if (url.hostname.toLowerCase() === 'hub.aloud.com.br' && matches(path, ['/kit-do-aluno'])) {
+      const sub = path.slice('/kit-do-aluno'.length).replace(/^\//, '').replace(/\/?index\.html$/, '');
+      const dest = sub === 'desktop' || sub === 'mobile' ? sub + '/' : '';
+      return new Response(null, { status: 301, headers: { Location: 'https://aloud.com.br/welcome/' + dest + url.search } });
     }
   } catch {}
   return next();
