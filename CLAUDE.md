@@ -592,6 +592,11 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
     mesmo eventID lá) e o obrigado não tem outro Lead (o do GTM-P9ZJRS9R só dispara em envio de formulário).
   - 10 Leads de teste reais em 10/12/2026 (10:19–10:23 BRT, v1, `utm_source=teste-claude`, AM com
     `teste-ofan27-claude@aloud.com.br`; nenhum envio ao AC): desconsiderar.
+  - **eventID exposto ao GTM (10/12/2026, para o CAPI do time de mídia deduplicar):** formato
+    `<gtmBrowserId>_<id da carga><contador>` (`gtmBrowserId` no localStorage). Um script antes do GTM gera o do PageView e
+    faz `{event:'ofan_meta_pageview', event_id}` no dataLayer + `window.ofanMeta.pageviewEventId`; o pixel usa o mesmo valor.
+    No sucesso do AC o `generate_lead` leva também `event_id` (= eventID do fbq Lead, também em `window.ofanMeta.leadEventId`)
+    e `user_data: {email (trim, minúsculas), phone_number (E.164 +55…)}`. Ordem do envio mantida: fbq Lead → push → espera → redirect.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
 - **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)

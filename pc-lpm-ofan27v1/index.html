@@ -9,6 +9,12 @@
 <link rel="preload" href="/pc-lpm-ofan27v1/fonts/switzer-500-8ef49e2f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp" imagesrcset="/pc-lpm-ofan27v1/img/matheus-600-05e758e0.webp 600w, /pc-lpm-ofan27v1/img/matheus-900-12edc738.webp 900w, /pc-lpm-ofan27v1/img/matheus-1136-49a24766.webp 1136w, /pc-lpm-ofan27v1/img/matheus-1600-76535e37.webp 1600w, /pc-lpm-ofan27v1/img/matheus-2160-c3f37ce0.webp 2160w" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'ofan27v1',oferta:'ofan27',modelo:'A',dobra:'continua'});</script>
+<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (ofan_meta_pageview) e a
+     window.ofanMeta, para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
+<script data-cfasync="false">(function(w){var P='463718029855153',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
+try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
+w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
+w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.dataLayer.push({event:'ofan_meta_pageview',event_id:e});})(window);</script>
 <!-- Google Tag Manager -->
 <script data-cfasync="false">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -21,10 +27,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-(function(w){var P='463718029855153',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
-try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
-w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};
-fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party_collection:'true'},{eventID:w.OFAN_PIXEL.eid()});})(window);</script>
+(function(w){var px=w.OFAN_PIXEL;
+fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{first_party_collection:'true'},{eventID:px.pageviewEid});})(window);</script>
 <!-- End Meta Pixel -->
 <title>Oferta de Ano Novo – A Aloud te dá o dobro – OFAN27V1 – Matheus Werner</title>
 <meta name="description" content="2 anos de acesso à plataforma da Aloud, um acesso extra de 2 anos para presentear e 1 ano de conversação ao vivo ilimitada. Com garantia de fluência em contrato.">
@@ -489,12 +493,16 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
       var url = urlObrigado(fd, cfg);
       var foi = false, gtmOk = false, fbOk = false;
       function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
-      function ir() { gtmOk = true; seguir(); }
-      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), function () { fbOk = true; seguir(); });
+      function ir() { gtmOk = true; seguir(); }
+      var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
+      if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
+      var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
+      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
-        eventCallback: ir, eventTimeout: 2000
+        eventCallback: ir, eventTimeout: 2000,
+        event_id: leadEid, user_data: { email: email, phone_number: telE164 }
       });
       setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
@@ -504,12 +512,12 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
        beacon/fetch, que sobrevivem à navegação) ou em LEAD_ESPERA_MS. Sem o fbevents.js (bloqueado), libera na hora.
        Com 300 ms o Lead era cancelado pelo redirect em rede lenta (Slow 4G, 10/12/2026); com 1500 ms chega em Slow 4G. */
     var LEAD_ESPERA_MS = 1500;
-    function metaLead(email, ph, nome, pronto) {
+    function metaLead(email, ph, nome, eid, pronto) {
       var feito = false, obs = null, t0 = window.performance && performance.now ? performance.now() : 0;
       function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
       try {
         var px = window.OFAN_PIXEL, fbq = window.fbq;
-        if (!px || typeof fbq !== 'function') return fim();
+        if (!px || !eid || typeof fbq !== 'function') return fim();
         var partes = nome.trim().toLowerCase().split(/\s+/), am = { em: email, ph: ph };
         if (partes[0]) am.fn = partes[0];
         if (partes.length > 1) am.ln = partes[partes.length - 1];
@@ -526,7 +534,7 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
           } catch (x) { obs = null; }
         }
         fbq('init', px.id, am);
-        fbq('trackSingle', px.id, 'Lead', {}, { eventID: px.eid() });
+        fbq('trackSingle', px.id, 'Lead', {}, { eventID: eid });
         if (!carregado) return fim();
         setTimeout(fim, LEAD_ESPERA_MS);
       } catch (x) { fim(); }

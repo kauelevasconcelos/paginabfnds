@@ -203,11 +203,17 @@
       var foi = false, gtmOk = false, fbOk = false;
       function seguir() { if (foi || !gtmOk || !fbOk) return; foi = true; location.assign(url); }
       function ir() { gtmOk = true; seguir(); }
-      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), function () { fbOk = true; seguir(); });
+      // eventID do Lead: o mesmo valor vai ao fbq Lead, ao generate_lead (event_id) e a window.ofanMeta.leadEventId,
+      // para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas) e telefone E.164 (+55…), como foi ao AC.
+      var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
+      if (leadEid) { window.ofanMeta = window.ofanMeta || {}; window.ofanMeta.leadEventId = leadEid; }
+      var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
+      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: 'ofan27',
-        eventCallback: ir, eventTimeout: 2000
+        eventCallback: ir, eventTimeout: 2000,
+        event_id: leadEid, user_data: { email: email, phone_number: telE164 }
       });
       setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
@@ -217,12 +223,12 @@
        beacon/fetch, que sobrevivem à navegação) ou em LEAD_ESPERA_MS. Sem o fbevents.js (bloqueado), libera na hora.
        Com 300 ms o Lead era cancelado pelo redirect em rede lenta (Slow 4G, 10/12/2026); com 1500 ms chega em Slow 4G. */
     var LEAD_ESPERA_MS = 1500;
-    function metaLead(email, ph, nome, pronto) {
+    function metaLead(email, ph, nome, eid, pronto) {
       var feito = false, obs = null, t0 = window.performance && performance.now ? performance.now() : 0;
       function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
       try {
         var px = window.OFAN_PIXEL, fbq = window.fbq;
-        if (!px || typeof fbq !== 'function') return fim();
+        if (!px || !eid || typeof fbq !== 'function') return fim();
         var partes = nome.trim().toLowerCase().split(/\s+/), am = { em: email, ph: ph };
         if (partes[0]) am.fn = partes[0];
         if (partes.length > 1) am.ln = partes[partes.length - 1];
@@ -239,7 +245,7 @@
           } catch (x) { obs = null; }
         }
         fbq('init', px.id, am);
-        fbq('trackSingle', px.id, 'Lead', {}, { eventID: px.eid() });
+        fbq('trackSingle', px.id, 'Lead', {}, { eventID: eid });
         if (!carregado) return fim();
         setTimeout(fim, LEAD_ESPERA_MS);
       } catch (x) { fim(); }

@@ -523,6 +523,12 @@ function page({ slug, modelo, continua }) {
 <link rel="preload" href="${asset('switzer-700')}" as="font" type="font/woff2" crossorigin>` : ''}
 <link rel="preload" as="image" href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'ofan27',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
+<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (ofan_meta_pageview) e a
+     window.ofanMeta, para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
+<script data-cfasync="false">(function(w){var P='${CONFIG.metaPixel}',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
+try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
+w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
+w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.dataLayer.push({event:'ofan_meta_pageview',event_id:e});})(window);</script>
 <!-- Google Tag Manager -->
 <script data-cfasync="false">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -535,10 +541,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-(function(w){var P='${CONFIG.metaPixel}',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
-try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
-w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};
-fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party_collection:'true'},{eventID:w.OFAN_PIXEL.eid()});})(window);</script>
+(function(w){var px=w.OFAN_PIXEL;
+fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{first_party_collection:'true'},{eventID:px.pageviewEid});})(window);</script>
 <!-- End Meta Pixel -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
