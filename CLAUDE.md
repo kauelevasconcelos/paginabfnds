@@ -622,14 +622,13 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 
 ## Caixa viral do Kit do Aluno (página do Pomodoro, 10/12/2026, PROVISÓRIA)
 
-Pasta **`kit-do-aluno/`** (só `index.html`), servida em `https://hub.aloud.com.br/kit-do-aluno/` e no pages.dev (sem Worker).
-Uma página só, responsiva, que junta os dois HTML recebidos (`caixa-viral-kit-do-aluno-v3-desktop.html` e `-mobile`, fora do
-git, na pasta `Página Caixa/`). Copy: doc "[ALOUD] Página - Caixa viral do Kit do Aluno". Sem GTM nem pixel; `noindex, nofollow`.
-- Desktop (≥960px): título, texto, "Veja como funciona" e botão à esquerda, vídeo 9:16 à direita. Celular: título → texto →
-  "Veja como funciona" → vídeo → botão.
-- **Tudo o que é provisório fica no `window.KIT_CONFIG` no topo do `<head>`** (cada valor com `// TODO`): `POMODORO_URL`
-  (destino do botão; a query string da página é repassada), `VIDEO` (YouTube ou .mp4), `VIDEO_POSTER`, `CTA_AT`, `TERMOS_URL`,
-  `PRIVACIDADE_URL`.
-- **Botão travado até a metade do vídeo** (`CTA_AT: 0.5`; `0` = sempre liberado): cinza com cadeado e barra de progresso do
-  vídeo; clique travado leva ao vídeo. Ao liberar: `dataLayer` `kit_aluno_cta_liberado` e localStorage `kit-aluno:cta` (quem já
-  liberou vê o botão liberado). **Com `VIDEO` vazio o botão já vem liberado** (hoje é assim: o vídeo ainda não chegou).
+Servida em `https://hub.aloud.com.br/kit-do-aluno/` e no pages.dev (sem Worker). **Desde 10/12/2026 são os dois HTML recebidos,
+sem nenhuma alteração** (pedido do usuário: a versão responsiva que juntava os dois, com `KIT_CONFIG` e botão travado até a
+metade do vídeo, saiu; está no commit `cea0301`):
+- `kit-do-aluno/desktop/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-desktop.html` (byte a byte).
+- `kit-do-aluno/mobile/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-mobile (1).html` (byte a byte).
+- `kit-do-aluno/index.html`: só um redirecionador (`location.replace`, `noindex`) para `desktop/` (tela ≥960px) ou `mobile/`,
+  com a query string e o hash. As duas páginas não trocam sozinhas entre si.
+- Configuração = o `CONFIG` no `<script>` do fim de cada arquivo (`pomodoroUrl`, `videoUrl`, `termosUrl`, `privacidadeUrl`, hoje
+  `#`/vazio). Os arquivos originais não têm `noindex`, GTM nem pixel. Para trocar: substituir os dois arquivos de novo (copiar, não editar).
+Copy: doc "[ALOUD] Página - Caixa viral do Kit do Aluno".
