@@ -468,6 +468,9 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
 - **Rocket Loader da zona aloud.com.br reescreve os scripts no `hub.`** (`type="…-text/javascript"`, adia o dataLayer e o GTM).
   Os 3 scripts das páginas têm `data-cfasync="false"` (no build) para ele ignorá-los. A zona também injeta o Zaraz
   (`/cdn-cgi/zaraz`), `/cdn-cgi/challenge-platform` e troca o `mailto:` do rodapé pelo Email Obfuscation.
+- **Zaraz não dispara no `hub.` (desde 10/12/2026):** gatilho "Bloquear hub" (`{{ system.page.url.hostname }}` igual a
+  `hub.aloud.com.br`) como gatilho de bloqueio no Facebook Pixel 2957378547833561 e no Google Ads 311446904 (na ação e na
+  ferramenta). O `s.js` do Zaraz ainda carrega, mas nenhuma ação roda; no resto da zona (ex.: `indica.`) segue igual.
 - **Indexação do `hub.`:** `_headers` manda `X-Robots-Tag: noindex` em `https://hub.aloud.com.br/*` (só nesse host; o pages.dev
   e o cronogramadosfluentes não recebem). O `robots.txt` da raiz do repositório (regras do robots.txt do WordPress do
   cronogramadosfluentes em 08/12/2026 + `Disallow: /pc-lpm-ofan27`; tirar essa linha ao liberar a indexação) é servido no `hub.`,
@@ -573,7 +576,18 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   `lead_qualificado` dele exige "confirmacao" na URL e o evento `survey_completed`). Fonte Switzer do Fontshare (CDN).
   `CAMPAIGN_ID` do build = `ofan27-leads` (URL e sessionStorage). TODO: conferir o `surveyId`.
 - **⚠️ O `GTM-56D2T4ST` está publicado vazio** (versão 1, 0 tags, conferido em 08/12/2026): as LPs não medem nada pelo GTM
-  até o container ser configurado.
+  até o container ser configurado (continua vazio em 10/12/2026).
+- **Pixel da Meta 463718029855153 no HTML das 4 LPs** (10/12/2026, `CONFIG.metaPixel` do build): PageView no `<head>` e
+  Lead só no sucesso do AC (`ofan27.js`). **Depende da liberação do domínio `aloud.com.br` na Meta:** o pixel tem lista de
+  domínios permitidos (Permissões de tráfego) e para `aloud.com.br` a Meta devolve `blockReason: traffic_permissions`, então
+  nenhum evento sai do `hub.` até o domínio ser incluído (liberado pela Meta em 10/12/2026: o PageView chega).
+  - **Lead x redirect (corrigido em 10/12/2026, commit `034b520`):** o redirect para o obrigado só sai quando a requisição
+    do Lead ao `facebook.com/tr` termina (Resource Timing: GET com `ev=Lead`, ou beacon/fetch) ou em `LEAD_ESPERA_MS` = 1500 ms;
+    sem o `fbevents.js`, não espera. Com o limite antigo de 300 ms o Lead era cancelado em Slow 4G (o GET ainda pendente
+    no redirect). Teste com rede real: 200 em todos os envios, Slow 4G em ~600 ms. Não há reserva no obrigado (Lead com o
+    mesmo eventID lá) e o obrigado não tem outro Lead (o do GTM-P9ZJRS9R só dispara em envio de formulário).
+  - 10 Leads de teste reais em 10/12/2026 (10:19–10:23 BRT, v1, `utm_source=teste-claude`, AM com
+    `teste-ofan27-claude@aloud.com.br`; nenhum envio ao AC): desconsiderar.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
 - **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)
