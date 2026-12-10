@@ -369,10 +369,13 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
       setTimeout(ir, 2500); // se o GTM não carregou (bloqueado), segue para o obrigado mesmo assim
     }
     /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
-       eventID), só no sucesso do AC. pronto() libera o redirect quando a requisição ao facebook.com/tr termina ou em 300 ms;
-       sem o fbevents.js (bloqueado), libera na hora. */
+       eventID), só no sucesso do AC. O fbq não tem callback: pronto() libera o redirect quando a requisição do Lead ao
+       facebook.com/tr TERMINA (entrada de Resource Timing, que só aparece quando a resposta chega; GET com ev=Lead, ou
+       beacon/fetch, que sobrevivem à navegação) ou em LEAD_ESPERA_MS. Sem o fbevents.js (bloqueado), libera na hora.
+       Com 300 ms o Lead era cancelado pelo redirect em rede lenta (Slow 4G, 10/12/2026); com 1500 ms chega em Slow 4G. */
+    var LEAD_ESPERA_MS = 1500;
     function metaLead(email, ph, nome, pronto) {
-      var feito = false, obs = null;
+      var feito = false, obs = null, t0 = window.performance && performance.now ? performance.now() : 0;
       function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
       try {
         var px = window.OFAN_PIXEL, fbq = window.fbq;
@@ -384,7 +387,10 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
         if (carregado && window.PerformanceObserver) {
           try {
             obs = new PerformanceObserver(function (l) {
-              l.getEntries().forEach(function (e) { if (/facebook\.com\/tr/.test(e.name) && /ev=Lead/.test(e.name)) fim(); });
+              l.getEntries().forEach(function (e) {
+                if (!/facebook\.com\/tr/.test(e.name) || e.startTime < t0) return;
+                if (/[?&]ev=Lead(&|$)/.test(e.name) || /^(beacon|fetch|xmlhttprequest)$/.test(e.initiatorType)) fim();
+              });
             });
             obs.observe({ type: 'resource' });
           } catch (x) { obs = null; }
@@ -392,7 +398,7 @@ fbq('consent','grant');fbq('init',P);fbq('trackSingle',P,'PageView',{first_party
         fbq('init', px.id, am);
         fbq('trackSingle', px.id, 'Lead', {}, { eventID: px.eid() });
         if (!carregado) return fim();
-        setTimeout(fim, 300);
+        setTimeout(fim, LEAD_ESPERA_MS);
       } catch (x) { fim(); }
     }
     function falha(msg, tipo, detalhe) {
