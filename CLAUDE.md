@@ -593,7 +593,7 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   cronogramadosfluentes). O `lead_qualificado` do P9ZJRS9R (regra: "confirmacao" na URL + `survey_completed` + `mql_income`)
   portanto não roda mais aqui: medir a qualificação da OFAN é com o 56D2T4ST. Fonte Switzer do Fontshare (CDN).
   `CAMPAIGN_ID` do build = `ofan27-leads` (URL e sessionStorage). TODO: conferir o `surveyId`.
-- **`GTM-56D2T4ST` publicado na versão 4** (conferido em 11/12/2026; até 10/12 estava vazio): Google tag G-CNBLEJEEQX no
+- **`GTM-56D2T4ST`** (versão 4 conferida em 11/12/2026; até 10/12 estava vazio; a versão 6, do mesmo dia, tem também o pixel da Meta: ver abaixo): Google tag G-CNBLEJEEQX no
   `gtm.init` (`send_page_view:false`, `server_container_url` `https://servidor.cronogramadosfluentes.com.br`), evento GA4
   **`hub_lead`** no evento `generate_lead` do dataLayer (event_id, form_id, page_version, oferta, UTMs, `_fbp`/`_fbc`, user_data)
   e evento GA4 `hub_pageview` no `hub_meta_pageview`/`ofan_meta_pageview`. Nenhuma condição de URL e nenhuma tag para
@@ -603,33 +603,40 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   rolagem, clique e aba fechada = 0 hits): o `replaceState` da URL roda antes do GTM, os links externos são de domínios da
   lista de cross-domain (não contam como saída) e não há vídeo. A qualificação da pesquisa não é medida pelo GTM até o time
   criar a tag para o `survey_completed`.
-- **Pixel da Meta 463718029855153 no HTML das 4 LPs** (10/12/2026, `CONFIG.metaPixel` do build): PageView no `<head>` e
-  Lead só no sucesso do AC (`ofan27.js`). **Depende da liberação do domínio `aloud.com.br` na Meta:** o pixel tem lista de
-  domínios permitidos (Permissões de tráfego) e para `aloud.com.br` a Meta devolve `blockReason: traffic_permissions`, então
-  nenhum evento sai do `hub.` até o domínio ser incluído (liberado pela Meta em 10/12/2026: o PageView chega).
-  - **Lead x redirect (corrigido em 10/12/2026, commit `034b520`):** o redirect para o obrigado só sai quando a requisição
-    do Lead ao `facebook.com/tr` termina (Resource Timing: GET com `ev=Lead`, ou beacon/fetch) ou em `LEAD_ESPERA_MS` = 1500 ms;
-    sem o `fbevents.js`, não espera. Com o limite antigo de 300 ms o Lead era cancelado em Slow 4G (o GET ainda pendente
-    no redirect). Teste com rede real: 200 em todos os envios, Slow 4G em ~600 ms. Não há reserva no obrigado (Lead com o
-    mesmo eventID lá) e o obrigado não tem outro Lead (o do GTM-P9ZJRS9R só dispara em envio de formulário).
+- **Pixel da Meta 463718029855153: SÓ pelo GTM-56D2T4ST desde 11/12/2026** (decisão do time de mídia). Até então ficava no HTML
+  das 4 LPs (PageView no `<head>`, `<noscript>` e Lead no `ofan27.js`; commit anterior a esta mudança). Agora o HTML não tem
+  `fbq`, `fbevents.js` nem `<noscript>` do pixel. **Depende da liberação do domínio `aloud.com.br` na Meta** (Permissões de
+  tráfego do pixel; liberado em 10/12/2026).
+  - **GTM versão 6** (conferido no `gtm.js` publicado em 11/12/2026): tag do pixel (template `tmSimo-GTM-WebTemplate`) com
+    **PageView no `gtm.init`** (todas as páginas que carregam o container, inclusive o obrigado), eventID gerado pela própria
+    tag (variável de template), **não** o `event_id` do `hub_meta_pageview`: o eid do PageView difere do do dataLayer (mesmo
+    `gtmBrowserId` no começo, final diferente). As tags de Lead do container são do Typeform e da `lpm-cta-comercial` (outro
+    pixel, 1788436378670064) e um `lead_qualificado` no `survey_completed`. **Pendente (time de mídia): tag de Lead no
+    `generate_lead` e PageView no `hub_meta_pageview`, as duas com o `event_id` do dataLayer** (e advanced matching pelo
+    `user_data`). Até lá **as LPs OFAN não mandam Lead para a Meta**. O container também dispara, no `gtm.formSubmit` (no
+    clique de envio, antes da resposta do AC), GA4 `generate_lead` e conversão do Google Ads 311446904.
+  - Antes de 11/12/2026, com o pixel no HTML e o PageView do GTM no `gtm.init`, a LP mandava **2 PageViews** por visita (eids
+    diferentes, sem deduplicação): conferido em 11/12/2026 numa visita ao `hub.` (o obrigado mandava 1, do GTM).
   - 10 Leads de teste reais em 10/12/2026 (10:19–10:23 BRT, v1, `utm_source=teste-claude`, AM com
     `teste-ofan27-claude@aloud.com.br`; nenhum envio ao AC): desconsiderar.
-  - **eventID exposto ao GTM (10/12/2026, para o CAPI do time de mídia deduplicar):** formato
-    `<gtmBrowserId>_<id da carga><contador>` (`gtmBrowserId` no localStorage). Um script antes do GTM gera o do PageView e
-    faz `{event:'hub_meta_pageview', event_id, oferta:'ofan27'}` no dataLayer (antes do `gtm.js`) +
-    `window.ofanMeta.pageviewEventId` e `window.hubMeta.pageviewEventId` (mesmo valor); o pixel usa o mesmo valor.
+  - **eventID exposto ao GTM (para o pixel/CAPI do time de mídia deduplicar):** formato
+    `<gtmBrowserId>_<id da carga><contador>` (`gtmBrowserId` no localStorage; gerador em `window.OFAN_PIXEL.eid()`, nome
+    mantido). Um script antes do GTM gera o do PageView e faz `{event:'hub_meta_pageview', event_id, oferta:'ofan27'}` no
+    dataLayer (antes do `gtm.js`) + `window.ofanMeta.pageviewEventId` e `window.hubMeta.pageviewEventId` (mesmo valor).
     **Nome genérico desde 10/12/2026** (pedido do time de mídia: o `hub.` vai receber outras campanhas): até então o evento
     era `ofan_meta_pageview`, sem `oferta`. O nome e a oferta vêm do `CONFIG` do build (`META_PAGEVIEW_EVENT`, `OFERTA`; a
     `OFERTA` vale também para o push inicial e o `generate_lead`, via `OFAN_FORM.oferta`): campanha nova no hub = trocar a `OFERTA`.
     `window.ofanMeta` foi mantido para não quebrar nada; `window.hubMeta` tem os mesmos valores.
-    No sucesso do AC o `generate_lead` leva também `event_id` (= eventID do fbq Lead, também em `window.ofanMeta.leadEventId`
-    e `window.hubMeta.leadEventId`), `oferta`
+    No sucesso do AC o `generate_lead` leva `event_id` (eventID do Lead, também em `window.ofanMeta.leadEventId` e
+    `window.hubMeta.leadEventId`), `form_id`, `page_version`, `oferta`, `eventCallback`, `eventTimeout`
     e `user_data: {email (trim, minúsculas), phone_number (E.164 +55…), first_name (1ª palavra), last_name (o resto, vazio se
-    só um nome), fullname}` (nome com trim, minúsculas e espaços simples). Ordem do envio mantida: fbq Lead → push → espera → redirect.
-  - **Redirect espera o pixel E o GTM** (10/12/2026): sai quando o Lead do pixel terminou (Resource Timing ou 1500 ms) **e** o
-    `eventCallback` do GTM foi chamado; sem o GTM carregado (`google_tag_manager['GTM-56D2T4ST']`, id em `OFAN_FORM.gtm`), não espera
-    por ele; limite total `REDIRECT_MAX_MS` = 2000 ms. Com o container vazio o callback vem em 0–2 ms. Medido (AC simulado, pixel
-    interceptado): push → redirect ~50 ms em rede rápida, ~610 ms com 600 ms de resposta do pixel (Slow 4G), 1510 ms com o pixel sem resposta.
+    só um nome), fullname}` (nome com trim, minúsculas e espaços simples).
+  - **Redirect = `eventCallback` do GTM** (11/12/2026; antes esperava também o Lead do pixel no `facebook.com/tr`): `eventTimeout`
+    = `REDIRECT_MAX_MS` = 2000 ms, com um `setTimeout` do mesmo valor como limite de segurança; sem o GTM carregado
+    (`google_tag_manager['GTM-56D2T4ST']`, id em `OFAN_FORM.gtm`), redireciona logo depois do push. Medido em 11/12/2026 nas 4 LPs
+    (AC simulado, `facebook.com/tr` e todos os trackers interceptados): push → callback 3–5 ms, push → redirect 9–13 ms em rede
+    rápida e em Slow 4G; sem GTM, 6 ms. Visita: 1 PageView (do GTM), nenhum `fbq` do HTML; envio: nenhum Lead ao `/tr`; erro do
+    AC e campos inválidos: sem `generate_lead` e sem redirect.
 - GTM `GTM-56D2T4ST` (o do aloud.com.br, como a MGM e o Professor Alouder; até 08/12/2026 era o `GTM-P9ZJRS9R` da v80), `page_version` `ofan27v1`…`ofan27v4`, `noindex, nofollow` (por enquanto).
 - **Histórias (v1, 08/12/2026):** os 5 depoimentos usam os mesmos vídeos do YouTube das outras LPs (BF26 V4, v80, v136,
   raiz: Christian `R4WuD2NHO4I`, Georgia `Mpqsd1_4Kg8`, Julyandro `g1t658g2Cz8`, Cleiton `BoDwbtnmFVY`, Lueinny `qw11V7SRJNU`)

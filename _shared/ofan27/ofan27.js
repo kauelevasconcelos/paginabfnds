@@ -200,16 +200,15 @@
         }));
       } catch (x) {}
       var url = urlObrigado(fd, cfg);
-      /* Redirect só quando as DUAS coisas terminarem: (a) o Lead do pixel (metaLead: Resource Timing ou LEAD_ESPERA_MS) e
-         (b) o eventCallback do GTM. Sem o GTM carregado (bloqueador), não espera por ele. Limite total: REDIRECT_MAX_MS. */
-      var foi = false, gtmOk = false, fbOk = false;
-      function seguir(forcar) { if (foi || (!forcar && (!gtmOk || !fbOk))) return; foi = true; location.assign(url); }
-      function ir() { gtmOk = true; seguir(); }
+      /* Redirect pelo eventCallback do GTM (o pixel da Meta é do GTM desde 11/12/2026: a página não dispara Lead nem espera
+         o facebook.com/tr). eventTimeout = REDIRECT_MAX_MS; o setTimeout é o limite de segurança (GTM carregado mas sem
+         chamar o callback). Sem o GTM carregado (bloqueador), redireciona logo depois do push. */
+      var foi = false;
+      function ir() { if (foi) return; foi = true; location.assign(url); }
       var gtmCarregado = !!(window.google_tag_manager && cfg.gtm && window.google_tag_manager[cfg.gtm]);
-      if (!gtmCarregado) gtmOk = true;
-      setTimeout(function () { seguir(true); }, REDIRECT_MAX_MS);
-      // eventID do Lead: o mesmo valor vai ao fbq Lead, ao generate_lead (event_id) e a window.ofanMeta.leadEventId
-      // (e window.hubMeta.leadEventId, nome genérico do hub), para o GTM-56D2T4ST deduplicar o CAPI. user_data = e-mail (trim, minúsculas), telefone E.164 (+55…) como foi ao AC,
+      setTimeout(ir, REDIRECT_MAX_MS);
+      // eventID do Lead: vai ao generate_lead (event_id) e a window.ofanMeta.leadEventId (e window.hubMeta.leadEventId,
+      // nome genérico do hub), para o GTM-56D2T4ST (pixel e CAPI). user_data = e-mail (trim, minúsculas), telefone E.164 (+55…) como foi ao AC,
       // e o nome (trim, minúsculas, espaços simples): first_name = 1ª palavra, last_name = o resto (vazio se só um nome).
       var px = window.OFAN_PIXEL, leadEid = px && px.eid ? px.eid() : '';
       if (leadEid) {
@@ -219,7 +218,6 @@
       var telE164 = String(fd.get('phone') || '+55' + digitos).replace(/[^\d+]/g, '');
       var nomeNorm = String(fd.get('fullname') || '').trim().toLowerCase().replace(/\s+/g, ' ');
       var nomePartes = nomeNorm ? nomeNorm.split(' ') : [];
-      metaLead(email, '55' + digitos, String(fd.get('fullname') || ''), leadEid, function () { fbOk = true; seguir(); });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: cfg.evento || 'generate_lead', form_id: cfg.formId, page_version: cfg.pagina, oferta: cfg.oferta || 'ofan27',
@@ -230,41 +228,9 @@
         },
         eventCallback: ir, eventTimeout: REDIRECT_MAX_MS
       });
+      if (!gtmCarregado) ir();
     }
     var REDIRECT_MAX_MS = 2000; // limite total entre o sucesso do AC e o redirect
-    /* Lead da Meta (pixel do <head>, window.OFAN_PIXEL): mesma tag da Black (init com advanced matching + trackSingle com
-       eventID), só no sucesso do AC. O fbq não tem callback: pronto() libera o redirect quando a requisição do Lead ao
-       facebook.com/tr TERMINA (entrada de Resource Timing, que só aparece quando a resposta chega; GET com ev=Lead, ou
-       beacon/fetch, que sobrevivem à navegação) ou em LEAD_ESPERA_MS. Sem o fbevents.js (bloqueado), libera na hora.
-       Com 300 ms o Lead era cancelado pelo redirect em rede lenta (Slow 4G, 10/12/2026); com 1500 ms chega em Slow 4G. */
-    var LEAD_ESPERA_MS = 1500;
-    function metaLead(email, ph, nome, eid, pronto) {
-      var feito = false, obs = null, t0 = window.performance && performance.now ? performance.now() : 0;
-      function fim() { if (feito) return; feito = true; try { if (obs) obs.disconnect(); } catch (x) {} pronto(); }
-      try {
-        var px = window.OFAN_PIXEL, fbq = window.fbq;
-        if (!px || !eid || typeof fbq !== 'function') return fim();
-        var partes = nome.trim().toLowerCase().split(/\s+/), am = { em: email, ph: ph };
-        if (partes[0]) am.fn = partes[0];
-        if (partes.length > 1) am.ln = partes[partes.length - 1];
-        var carregado = !!fbq.callMethod;
-        if (carregado && window.PerformanceObserver) {
-          try {
-            obs = new PerformanceObserver(function (l) {
-              l.getEntries().forEach(function (e) {
-                if (!/facebook\.com\/tr/.test(e.name) || e.startTime < t0) return;
-                if (/[?&]ev=Lead(&|$)/.test(e.name) || /^(beacon|fetch|xmlhttprequest)$/.test(e.initiatorType)) fim();
-              });
-            });
-            obs.observe({ type: 'resource' });
-          } catch (x) { obs = null; }
-        }
-        fbq('init', px.id, am);
-        fbq('trackSingle', px.id, 'Lead', {}, { eventID: eid });
-        if (!carregado) return fim();
-        setTimeout(fim, LEAD_ESPERA_MS);
-      } catch (x) { fim(); }
-    }
     function falha(msg, tipo, detalhe) {
       reset();
       aviso.textContent = msg; aviso.hidden = false;

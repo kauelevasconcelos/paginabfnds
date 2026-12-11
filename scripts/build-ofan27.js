@@ -27,9 +27,8 @@ const ASSET_BASE = '/' + ASSET_DIR + '/';
 const CONFIG = {
   dominio: 'https://hub.aloud.com.br',                  // domínio personalizado do Pages (branch main)
   gtm: 'GTM-56D2T4ST',                                    // GTM do aloud.com.br (o mesmo da MGM e do Professor Alouder)
-  // Pixel da Meta das campanhas (o mesmo da Black, que o carrega pelo GTM-P9ZJRS9R). Aqui vai direto no HTML porque o
-  // GTM-56D2T4ST está vazio (10/12/2026). PageView no <head>; Lead no ofan27.js, só no sucesso do AC.
-  metaPixel: '463718029855153',
+  // Pixel da Meta (463718029855153): desde 11/12/2026 SÓ pelo GTM-56D2T4ST (decisão do time de mídia). O HTML não tem
+  // fbq nem fbevents.js; a página só gera os event_id e faz os pushes hub_meta_pageview e generate_lead para o GTM/CAPI.
   robots: 'noindex, nofollow',                            // TODO: liberar indexação? (MGM/Professor usam noindex)
   // Form do ActiveCampaign da OFAN (119, 08/12/2026). Vazio = o form valida, mas NÃO envia ao AC
   // (console.warn + mensagem de erro de envio).
@@ -535,11 +534,11 @@ function page({ slug, modelo, continua }) {
 <link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>${modelo === 'B' || !continua ? `
 <link rel="preload" href="${asset('switzer-700')}" as="font" type="font/woff2" crossorigin>` : ''}
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'${CONFIG.OFERTA}',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
-<!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (CONFIG.META_PAGEVIEW_EVENT, com a oferta)
-     e a window.ofanMeta / window.hubMeta (mesmos valores), para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->
-<script data-cfasync="false">(function(w){var P='${CONFIG.metaPixel}',n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
+<!-- eventID da Meta (antes do GTM): vai ao dataLayer (CONFIG.META_PAGEVIEW_EVENT, com a oferta) e à window.ofanMeta / window.hubMeta
+     (mesmos valores), para o GTM-56D2T4ST (pixel e CAPI). O pixel não está no HTML. Formato: <gtmBrowserId>_<id da carga><contador>. -->
+<script data-cfasync="false">(function(w){var n=0,pl=String(Date.now())+(100000+Math.floor(Math.random()*900000)),b;
 try{b=localStorage.getItem('gtmBrowserId');if(!b){b=String(Date.now())+(100000+Math.floor(Math.random()*900000));localStorage.setItem('gtmBrowserId',b)}}catch(x){b=pl}
-w.OFAN_PIXEL={id:P,eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
+w.OFAN_PIXEL={eid:function(){return b+'_'+pl+(++n)}};var e=w.OFAN_PIXEL.pageviewEid=w.OFAN_PIXEL.eid();
 w.ofanMeta=w.ofanMeta||{};w.ofanMeta.pageviewEventId=e;w.hubMeta=w.hubMeta||{};w.hubMeta.pageviewEventId=e;
 w.dataLayer.push({event:'${CONFIG.META_PAGEVIEW_EVENT}',event_id:e,oferta:'${CONFIG.OFERTA}'});})(window);</script>
 <!-- Google Tag Manager -->
@@ -549,14 +548,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','${CONFIG.gtm}');</script>
 <!-- End Google Tag Manager -->
-<!-- Meta Pixel (mesma configuração da tag do GTM-P9ZJRS9R da Black: consent grant, init, trackSingle com eventID) -->
-<script data-cfasync="false">!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-(function(w){var px=w.OFAN_PIXEL;
-fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{first_party_collection:'true'},{eventID:px.pageviewEid});})(window);</script>
-<!-- End Meta Pixel -->
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${CONFIG.robots}">
@@ -578,7 +569,6 @@ fbq('consent','grant');fbq('init',px.id);fbq('trackSingle',px.id,'PageView',{fir
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${CONFIG.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${CONFIG.metaPixel}&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#pre-matricula">Pular para a pré-matrícula</a>
 ${corpo}
 ${sprite(usados)}
