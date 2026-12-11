@@ -357,7 +357,9 @@
     };
     window.addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(verHeader); } }, { passive: true });
     window.addEventListener('resize', verHeader);
-    verHeader();
+    // 1ª verificação no próximo frame (antes da 1ª pintura): chamada direta aqui, no fim do <body>, media o header e as seções
+    // antes do 1º layout e forçava um layout síncrono da página inteira (reflow forçado de ~40 ms no Lighthouse; 11/12/2026)
+    pend = true; requestAnimationFrame(verHeader);
   }
 
   /* ---------- FAQ (accordion acessível) ---------- */

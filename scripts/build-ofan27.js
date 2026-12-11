@@ -235,7 +235,12 @@ function VideoCelular({ video, usados }) {
   const local = video && assetFiles[video + '.mp4'];
   const src = local || video;
   const poster = local && assetFiles[video + '-poster'];
-  const capa = poster ? `<img class="cel__capa" src="${poster}" width="720" height="1280" alt="" loading="lazy" decoding="async">` : '';
+  // capa em 540/720/1080w (AVIF + WebP; 11/12/2026). Exibida com object-fit:cover numa caixa de 437×797 (desktop) ou 300×547
+  // (celular): a imagem desenhada tem 1,0256 × a largura da caixa (449px / 308px). O 720w WebP é o arquivo de antes (também é o
+  // poster do <video>); 540w e 1080w e os AVIF saíram do frame de 0,5 s do Manifesto_story.mp4 original (mesmo enquadramento).
+  const capaVar = (ext) => [540, 720, 1080].map((w) => `${w === 720 && ext === 'webp' ? poster : asset('manifesto-poster-' + w + '.' + ext)} ${w}w`).join(', ');
+  const capaSizes = '(min-width:1024px) 449px, 308px';
+  const capa = poster ? `<picture><source type="image/avif" srcset="${capaVar('avif')}" sizes="${capaSizes}"><img class="cel__capa" src="${poster}" srcset="${capaVar('webp')}" sizes="${capaSizes}" width="720" height="1280" alt="" loading="lazy" decoding="async"></picture>` : '';
   const play = video
     ? `<button class="cel__play" type="button" data-video="${esc(src)}"${poster ? ` data-poster="${poster}"` : ''} aria-label="Assistir ao manifesto do Teacher Matheus">${icon('play', '', usados)}</button>`
     : `<span class="cel__play" aria-hidden="true">${icon('play', '', usados)}</span>`;
@@ -307,7 +312,8 @@ function Prova({ usados, cta }) {
 /* Histórias: cada card recebe video/foto; sem eles fica o placeholder do Figma (fundo #1c1c1c + play) */
 function Historias({ usados, cta }) {
   const cards = CONFIG.historias.map((h, i) => {
-    const foto = h.foto ? `<img src="${asset(h.foto)}" alt="${esc(h.nome)}" loading="lazy" decoding="async" width="320" height="400">` : '';
+    // 320×400 no celular (cartão de 270px); no desktop o cartão desenha 240×300 (226×300 com cover): 240w (11/12/2026)
+    const foto = h.foto ? `<img src="${asset(h.foto)}" srcset="${asset(h.foto + '-240')} 240w, ${asset(h.foto)} 320w" sizes="(min-width:1024px) 240px, 270px" alt="${esc(h.nome)}" loading="lazy" decoding="async" width="320" height="400">` : '';
     const play = h.video
       ? `<button class="hcard__play" type="button" data-video="${esc(h.video)}" aria-label="Assistir à história de ${esc(h.nome)}">${icon('play-ciano', '', usados)}</button>`
       : `<span class="hcard__play" aria-hidden="true">${icon('play-ciano', '', usados)}</span>`;
@@ -521,11 +527,13 @@ function page({ slug, modelo, continua }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- foto do Matheus (LCP) antes de tudo; imagesrcset/imagesizes = os do <img>. Nas dobras únicas ela fica abaixo do form até
+     1023px (fora da 1ª tela; lá o LCP é texto), então nelas o preload é só do desktop (11/12/2026) -->
+<link rel="preload" as="image"${continua ? '' : ' media="(min-width:1024px)"'} href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="preload" href="${asset('switzer-800')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('switzer-500')}" as="font" type="font/woff2" crossorigin>${modelo === 'B' || !continua ? `
 <link rel="preload" href="${asset('switzer-700')}" as="font" type="font/woff2" crossorigin>` : ''}
-<link rel="preload" as="image" href="${asset('matheus-1136')}" imagesrcset="${[600, 900, 1136, 1600, 2160].map((w) => `${asset('matheus-' + w)} ${w}w`).join(', ')}" imagesizes="(min-width:1024px) min(1136px, 59.2vw), (min-width:768px) 640px, min(120vw, 620px)" fetchpriority="high">
 <script data-cfasync="false">window.dataLayer=window.dataLayer||[];window.dataLayer.push({page_version:'${v}',oferta:'${CONFIG.OFERTA}',modelo:'${modelo}',dobra:'${continua ? 'continua' : 'unica'}'});</script>
 <!-- eventID da Meta (antes do GTM): o PageView do pixel abaixo usa o mesmo valor que vai ao dataLayer (CONFIG.META_PAGEVIEW_EVENT, com a oferta)
      e a window.ofanMeta / window.hubMeta (mesmos valores), para o GTM-56D2T4ST deduplicar o CAPI. Formato: <gtmBrowserId>_<id da carga><contador>. -->

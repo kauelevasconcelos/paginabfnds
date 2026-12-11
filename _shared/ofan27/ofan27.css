@@ -46,7 +46,7 @@
   --raio-form:15px;
   --raio-grifo:8px;
   /* fontes */
-  --f-sans:'Switzer',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --f-sans:'Switzer','Switzer Fallback',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   --f-serif:'Zodiak','Zodiak Fallback',Georgia,'Times New Roman',serif;
   /* layout: 1360px de conteúdo (margem de 280px em 1920) */
   --conteudo:1360px;
@@ -65,6 +65,14 @@
 @font-face{font-family:'Switzer';src:url(@F:switzer-600) format('woff2');font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url(@F:switzer-700) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:'Switzer';src:url(@F:switzer-800) format('woff2');font-weight:800 900;font-style:normal;font-display:swap}
+/* Reserva da Switzer enquanto ela não chega (11/12/2026, CLS): Arial (Windows, Mac, iOS) ou Roboto (Android) com as métricas
+   verticais da Switzer (ascent .98, descent .25, line gap .09 do hhea/OS2) e a largura média medida no texto das 4 páginas
+   (400-600: 100%; 700: 96,4%; 800-900, quase só maiúsculas: 94,1%). Os overrides são divididos pelo size-adjust, que também os
+   escala. Mesma unicode-range do subconjunto da Switzer: com ela carregada nada muda (todos os caracteres das páginas estão nela);
+   fora do subconjunto continua a fonte do sistema */
+@font-face{font-family:'Switzer Fallback';src:local('Arial'),local('ArialMT'),local('Roboto'),local('Roboto-Regular');font-weight:400 600;size-adjust:100%;ascent-override:98%;descent-override:25%;line-gap-override:9%;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122}
+@font-face{font-family:'Switzer Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');font-weight:700;size-adjust:96.4%;ascent-override:101.66%;descent-override:25.93%;line-gap-override:9.34%;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122}
+@font-face{font-family:'Switzer Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Roboto Bold'),local('Roboto-Bold');font-weight:800 900;size-adjust:94.1%;ascent-override:104.14%;descent-override:26.57%;line-gap-override:9.56%;unicode-range:U+0020-007E,U+00A0-00FF,U+0152-0153,U+2013-2014,U+2018-201E,U+2022,U+2026,U+20AC,U+2122}
 
 /* Georgia com as métricas da Zodiak (medidas no navegador em 08/12/2026): enquanto a Zodiak não chega, o texto já quebra
    nas mesmas linhas, então a troca não faz o FAQ e os cards pularem. Sem Georgia (Android), cai na serif do sistema */
@@ -180,7 +188,9 @@ b,strong{font-weight:700}
 .hero__2x,.hero__fita{position:absolute;pointer-events:none;user-select:none;font-weight:800;color:transparent;white-space:nowrap;z-index:0}
 /* 2× fica dentro do .hero__foto, atrás do Matheus (no celular, recortado pelo bloco da foto; decisão da design, 08/12/2026,
    sem frame mobile no Figma). Traço e opacidade iguais aos do desktop */
-.hero__2x{left:50%;top:min(35vw,183px);transform:translate(-50%,-50%);font-size:min(98vw,470px);line-height:1.128;letter-spacing:-.04em;opacity:.1;-webkit-text-stroke:4px var(--cor-acento-ciano)}
+/* caixa fixa (11/12/2026, CLS): largura = a do "2×" na Switzer 800 (1,07202em, medida no navegador), altura = entrelinha (line-height
+   fixo; altura explícita em em arredondava 1/64px diferente) e texto à esquerda; a posição não depende mais da fonte (antes a caixa media o texto e andava ~50px quando a Switzer chegava) */
+.hero__2x{left:50%;top:min(35vw,183px);transform:translate(-50%,-50%);width:1.07202em;text-align:left;font-size:min(98vw,470px);line-height:1.128;letter-spacing:-.04em;opacity:.1;-webkit-text-stroke:4px var(--cor-acento-ciano)}
 .hero__fita{display:none;left:-59px;font-size:200px;line-height:300px;letter-spacing:-8px;-webkit-text-stroke:2px rgba(255,255,255,.12)}
 .hero__in{position:relative;display:flex;flex-direction:column;z-index:2}
 .hero__txt{order:1;position:relative;z-index:2;display:flex;flex-direction:column;gap:20px}

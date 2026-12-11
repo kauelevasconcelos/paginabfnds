@@ -481,6 +481,17 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   "Rolagem dos CTAs"); o e-mail do rodapé fica entre `<!--email_off-->` para a zona não injetar o
   `email-decode.min.js`. O que mais pesa no `hub.` é injetado pela zona: `challenge-platform` (~370 ms de CPU) e o beacon do
   Web Analytics. A raiz `https://hub.aloud.com.br/` serve o `index.html` da raiz do repositório (pré-matrícula, GTM-P9ZJRS9R).
+- **Ajustes finos de desempenho (11/12/2026), sem mudança visual** (sobreposição antes × depois em 1920 e 390: v2–v4 idênticas
+  pixel a pixel; na v1 só mudam os pixels da capa do manifesto e das fotos das histórias no desktop, por causa da variante escolhida):
+  - CLS: `'Switzer Fallback'` (Arial/Roboto locais com as métricas verticais da Switzer, `size-adjust` medido e a mesma
+    `unicode-range` do subconjunto) em `--f-sans`; o `.hero__2x` tem largura fixa (`1.07202em` = o "2×" na Switzer 800) e texto
+    à esquerda, então não anda quando a fonte chega. Com a fonte atrasada 1,5 s: CLS 0,016–0,029 → 0–0,0005. Se trocar o texto
+    ou a fonte do 2×, meça a largura de novo; não ponha `height` em em nele (arredonda 1/64px diferente da entrelinha).
+  - Capa do manifesto em 540/720/1080w (AVIF + WebP, `<picture>`, `sizes` 449px/308px = largura desenhada com cover); o 720w WebP
+    é o arquivo antigo (também `data-poster`). Histórias com 240w para o desktop (cartão desenha 240×300).
+  - Preload da foto do Matheus é o 1º item do `<head>`; nas dobras únicas (v2, v4) tem `media="(min-width:1024px)"` (abaixo
+    disso a foto fica sob o form, fora da 1ª tela, e o LCP é texto). No celular o LCP da v1/v3 é a foto (antes era o 2×).
+  - `verHeader()` da 1ª carga roda num `requestAnimationFrame` (chamado direto no fim do `<body>` forçava um layout síncrono).
 - **Fontes com subconjunto** (08/12/2026, `subset-font`/harfbuzz, recursos OpenType mantidos): só U+0020–007E, U+00A0–00FF,
   U+0152–0153, U+2013–2014, U+2018–201E, U+2022, U+2026, U+20AC e U+2122 (Switzer 92 → 54 KB nos 5 pesos). Texto novo com
   caractere fora disso aparece na fonte do sistema: gerar o subconjunto de novo a partir dos originais do Fontshare (novo hash).
