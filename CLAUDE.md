@@ -587,11 +587,16 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   `path=/`, 400 dias, `SameSite=Lax; Secure`; atualiza o `sessionStorage` `aloud_funnel_v1` e tira `email`, `phone` e
   `phone_country_flag` da URL com `replaceState` (UTMs e `campaign_id` ficam). A pesquisa lê o lead uma vez, ao abrir:
   URL, senão o `sessionStorage` (30 min). Sem e-mail/telefone na URL, o script não faz nada): pesquisa de qualificação (`survey-gate-normalized` da aloud-etl, `surveyId` `ppt-lpm-cdf-v1`) que lê o lead do
-  `sessionStorage` (ou de `?email=`/`?phone=`); sem lead, mostra "sessão expirada". GTM `GTM-P9ZJRS9R` (a regra
-  `lead_qualificado` dele exige "confirmacao" na URL e o evento `survey_completed`). Fonte Switzer do Fontshare (CDN).
+  `sessionStorage` (ou de `?email=`/`?phone=`); sem lead, mostra "sessão expirada". **GTM `GTM-56D2T4ST`** (o container do hub,
+  o mesmo das 4 LPs; head + noscript), desde 11/12/2026 por confirmação do time de mídia; até então era o `GTM-P9ZJRS9R` da
+  Black, que não pode voltar nesta página (ele continua nas páginas da Black/v80 e no `/confirmacao-bf26v1/` do
+  cronogramadosfluentes). O `lead_qualificado` do P9ZJRS9R (regra: "confirmacao" na URL + `survey_completed` + `mql_income`)
+  portanto não roda mais aqui: medir a qualificação da OFAN é com o 56D2T4ST. Fonte Switzer do Fontshare (CDN).
   `CAMPAIGN_ID` do build = `ofan27-leads` (URL e sessionStorage). TODO: conferir o `surveyId`.
-- **⚠️ O `GTM-56D2T4ST` está publicado vazio** (versão 1, 0 tags, conferido em 08/12/2026): as LPs não medem nada pelo GTM
-  até o container ser configurado (continua vazio em 10/12/2026).
+- **`GTM-56D2T4ST` publicado na versão 4** (conferido em 11/12/2026; até 10/12 estava vazio): Google tag G-CNBLEJEEQX no
+  `gtm.init` (`send_page_view:false`, `server_container_url` `https://servidor.cronogramadosfluentes.com.br`), evento GA4
+  `generate_lead` (event_id, form_id, page_version, oferta, UTMs, `_fbp`/`_fbc`, user_data) e evento GA4 `hub_pageview` no
+  `hub_meta_pageview`/`ofan_meta_pageview`. Nenhuma tag para `survey_completed`/`mql_income` (o obrigado não manda nada com ele).
 - **Pixel da Meta 463718029855153 no HTML das 4 LPs** (10/12/2026, `CONFIG.metaPixel` do build): PageView no `<head>` e
   Lead só no sucesso do AC (`ofan27.js`). **Depende da liberação do domínio `aloud.com.br` na Meta:** o pixel tem lista de
   domínios permitidos (Permissões de tráfego) e para `aloud.com.br` a Meta devolve `blockReason: traffic_permissions`, então

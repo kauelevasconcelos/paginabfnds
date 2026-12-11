@@ -7,7 +7,7 @@
 <title>Confirmação · O Dobro · Aloud</title>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600,700,800,900&display=swap">
-<!-- Lead da URL → cookies + sessionStorage, ANTES do GTM (10/12/2026). Cookies no formato da tag HTML do GTM-P9ZJRS9R
+<!-- Lead da URL → cookies + sessionStorage, ANTES do GTM (10/12/2026). Cookies no formato da tag HTML do container da Black
      que os grava na v80 (e-mail em minúsculas; telefone sem espaço, hífen, parênteses e "+", com 55 na frente; 400 dias;
      path=/), mas host-only e SameSite=Lax. O sessionStorage aloud_funnel_v1 é a reserva que a pesquisa já lê; depois o
      e-mail, o telefone e o phone_country_flag saem da URL (UTMs e campaign_id ficam). Sem e-mail/telefone na URL, nada muda. -->
@@ -60,10 +60,11 @@
   } catch (x) {}
 })();
 </script>
-<!-- Google Tag Manager (mesmo contêiner da página de confirmação atual). Só carrega com a página publicada, nunca em arquivo local. -->
+<!-- Google Tag Manager: GTM-56D2T4ST, o container do hub (o mesmo das 4 LPs; confirmado pelo time de mídia em 11/12/2026; até então
+     era o da Black). Só carrega com a página publicada, nunca em arquivo local. -->
 <script>
 if (/^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname)) {
-  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-P9ZJRS9R');
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-56D2T4ST');
 }
 </script>
 <style>
@@ -129,6 +130,7 @@ footer .dev{margin:0;font-weight:700;font-size:11px;letter-spacing:1px;text-tran
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-56D2T4ST" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="wrap">
   <!-- Pesquisa de qualificação: mesmo componente da página de confirmação atual -->
   <div id="thankyou-quiz-root"></div>
