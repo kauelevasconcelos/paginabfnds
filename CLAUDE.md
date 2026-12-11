@@ -595,8 +595,14 @@ Figma `K8QKZDQ74unoAIVMJDghgO`, página "LPs da OFAN". **Páginas geradas**: nã
   `CAMPAIGN_ID` do build = `ofan27-leads` (URL e sessionStorage). TODO: conferir o `surveyId`.
 - **`GTM-56D2T4ST` publicado na versão 4** (conferido em 11/12/2026; até 10/12 estava vazio): Google tag G-CNBLEJEEQX no
   `gtm.init` (`send_page_view:false`, `server_container_url` `https://servidor.cronogramadosfluentes.com.br`), evento GA4
-  `generate_lead` (event_id, form_id, page_version, oferta, UTMs, `_fbp`/`_fbc`, user_data) e evento GA4 `hub_pageview` no
-  `hub_meta_pageview`/`ofan_meta_pageview`. Nenhuma tag para `survey_completed`/`mql_income` (o obrigado não manda nada com ele).
+  **`hub_lead`** no evento `generate_lead` do dataLayer (event_id, form_id, page_version, oferta, UTMs, `_fbp`/`_fbc`, user_data)
+  e evento GA4 `hub_pageview` no `hub_meta_pageview`/`ofan_meta_pageview`. Nenhuma condição de URL e nenhuma tag para
+  `survey_completed`/`mql_income`/`lead_qualificado`. Stream G-CNBLEJEEQX (gtag v14): medição avançada só com page_view em
+  mudança de histórico, cliques de saída e vídeo (rolagem, formulários e downloads desligados). **No obrigado da OFAN o
+  56D2T4ST não envia nada** (conferido em 11/12/2026 com as requisições interceptadas, não bloqueadas antes de sair: 40 s,
+  rolagem, clique e aba fechada = 0 hits): o `replaceState` da URL roda antes do GTM, os links externos são de domínios da
+  lista de cross-domain (não contam como saída) e não há vídeo. A qualificação da pesquisa não é medida pelo GTM até o time
+  criar a tag para o `survey_completed`.
 - **Pixel da Meta 463718029855153 no HTML das 4 LPs** (10/12/2026, `CONFIG.metaPixel` do build): PageView no `<head>` e
   Lead só no sucesso do AC (`ofan27.js`). **Depende da liberação do domínio `aloud.com.br` na Meta:** o pixel tem lista de
   domínios permitidos (Permissões de tráfego) e para `aloud.com.br` a Meta devolve `blockReason: traffic_permissions`, então
