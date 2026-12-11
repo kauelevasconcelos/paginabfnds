@@ -662,7 +662,10 @@ aloud.com.br `6fb5a47d…`) criada pela API (as 3 rotas `crm.`/`crm-dev.` da zon
 **Desde 10/12/2026 são os dois HTML recebidos,
 sem nenhuma alteração** (pedido do usuário: a versão responsiva que juntava os dois, com `KIT_CONFIG` e botão travado até a
 metade do vídeo, saiu; está no commit `cea0301`):
-- `kit-do-aluno/desktop/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-desktop.html` (byte a byte).
+- `kit-do-aluno/desktop/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-desktop.html` com **uma** mudança (11/12/2026,
+  pedido do usuário: "informações mais juntas no desktop"): `.main` com `width: min(1180px, calc(100% - 80px))` (antes 1360px,
+  como o header/rodapé), então texto e vídeo ficam ~100px um do outro em vez de ~300px no 1920. Abaixo de ~1220px nada muda.
+  Ao substituir o arquivo por um novo, reaplicar se o novo não resolver isso.
 - `kit-do-aluno/mobile/index.html` = `Página Caixa/caixa-viral-kit-do-aluno-v3-mobile (1).html` (byte a byte).
 - `kit-do-aluno/index.html`: só um redirecionador (`location.replace`, `noindex`) para `desktop/` (tela ≥960px) ou `mobile/`,
   com a query string e o hash. As duas páginas não trocam sozinhas entre si.
